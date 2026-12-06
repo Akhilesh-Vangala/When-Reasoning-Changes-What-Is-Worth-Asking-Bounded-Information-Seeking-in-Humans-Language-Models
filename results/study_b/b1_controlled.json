@@ -1,0 +1,437 @@
+{
+  "status": "exploratory, post hoc: specification chosen after the B1 results were seen; the planned B1 result (b1_summary.json, primary_tests.json) is unchanged",
+  "specification": "OLS, guesses (unsolved = 16) ~ maxeig + n_supplied + log2_remaining; Simple and Max-EIG games; standard errors clustered by position. Study A's specification for people (results/study_a).",
+  "note": "estimate = extra guesses after Max-EIG histories, holding the number of supplied guesses and the codes they leave fixed. Positive = the human cost of complex feedback; 0 = no cost.",
+  "solve_rate_rule": "intervals and p-values only for people and for models solving at least half of their free-play games (gpt-oss, Haiku, Opus); point estimates for the others",
+  "controlled": {
+    "humans": {
+      "label": "people",
+      "eligible_for_inference": true,
+      "solve_rate_by_condition": {
+        "Simple": 0.932,
+        "Max-EIG": 0.95
+      },
+      "raw_maxeig_minus_simple": 1.29,
+      "controlled": {
+        "estimate": 2.411,
+        "se": 0.612,
+        "ci95": [
+          1.211,
+          3.61
+        ],
+        "p": 8.197e-05,
+        "games": 286,
+        "positions": 113
+      },
+      "controlled_clustered_by_participant": {
+        "estimate": 2.411,
+        "se": 0.545,
+        "ci95": [
+          1.343,
+          3.479
+        ],
+        "p": 9.666e-06,
+        "games": 286,
+        "positions": 113
+      }
+    },
+    "claude-haiku-5-5": {
+      "label": "Claude Haiku 5.5",
+      "eligible_for_inference": true,
+      "solve_rate_by_condition": {
+        "Simple": 1.0,
+        "Max-EIG": 1.0
+      },
+      "raw_maxeig_minus_simple": -0.56,
+      "controlled": {
+        "estimate": 0.045,
+        "se": 0.145,
+        "ci95": [
+          -0.241,
+          0.33
+        ],
+        "p": 0.7596,
+        "games": 1130,
+        "positions": 113
+      }
+    },
+    "claude-opus-5-5": {
+      "label": "Claude Opus 5.5",
+      "eligible_for_inference": true,
+      "solve_rate_by_condition": {
+        "Simple": 1.0,
+        "Max-EIG": 1.0
+      },
+      "raw_maxeig_minus_simple": -0.79,
+      "controlled": {
+        "estimate": -0.098,
+        "se": 0.094,
+        "ci95": [
+          -0.282,
+          0.086
+        ],
+        "p": 0.297,
+        "games": 1130,
+        "positions": 113
+      }
+    },
+    "gpt-oss-120b": {
+      "label": "gpt-oss-120b",
+      "eligible_for_inference": true,
+      "solve_rate_by_condition": {
+        "Simple": 1.0,
+        "Max-EIG": 0.993
+      },
+      "raw_maxeig_minus_simple": 0.23,
+      "controlled": {
+        "estimate": 0.993,
+        "se": 0.252,
+        "ci95": [
+          0.499,
+          1.487
+        ],
+        "p": 8.231e-05,
+        "games": 1130,
+        "positions": 113
+      }
+    },
+    "olmo2-32b": {
+      "label": "OLMo-2-32B",
+      "eligible_for_inference": false,
+      "solve_rate_by_condition": {
+        "Simple": 0.095,
+        "Max-EIG": 0.075
+      },
+      "raw_maxeig_minus_simple": 0.02,
+      "controlled": {
+        "estimate": 0.24,
+        "games": 1130,
+        "note": "point estimate only (below the solve-rate rule)"
+      }
+    },
+    "phi-4": {
+      "label": "Phi-4",
+      "eligible_for_inference": false,
+      "solve_rate_by_condition": {
+        "Simple": 0.327,
+        "Max-EIG": 0.182
+      },
+      "raw_maxeig_minus_simple": 1.94,
+      "controlled": {
+        "estimate": 3.739,
+        "games": 1130,
+        "note": "point estimate only (below the solve-rate rule)"
+      }
+    },
+    "qwen3-32b": {
+      "label": "Qwen3-32B",
+      "eligible_for_inference": false,
+      "solve_rate_by_condition": {
+        "Simple": 0.564,
+        "Max-EIG": 0.414
+      },
+      "raw_maxeig_minus_simple": 1.86,
+      "controlled": {
+        "estimate": 3.39,
+        "games": 1130,
+        "note": "point estimate only (below the solve-rate rule)"
+      }
+    }
+  },
+  "reference": {
+    "ideal_player": {
+      "controlled": {
+        "estimate": -0.191,
+        "se": 0.147,
+        "ci95": [
+          -0.479,
+          0.097
+        ],
+        "p": 0.194,
+        "games": 113,
+        "positions": 113
+      },
+      "raw_maxeig_minus_simple": -0.59,
+      "note": "greedy maximum-EIG continuation from each position (the B1 'ideal' column)"
+    },
+    "history_ignoring_player": {
+      "controlled": {
+        "estimate": 0.142,
+        "se": 0.137,
+        "ci95": [
+          -0.127,
+          0.41
+        ],
+        "p": 0.3016,
+        "games": 113,
+        "positions": 113
+      },
+      "raw_maxeig_minus_simple": -0.03,
+      "note": "the same player started from scratch on each position's secret, ignoring the supplied history: what an agent unaffected by the history scores"
+    }
+  },
+  "gpt_oss_vs_people": {
+    "people": 2.411,
+    "gpt_oss": 0.993,
+    "people_bootstrap_ci95": [
+      1.084,
+      3.582
+    ],
+    "gpt_oss_bootstrap_ci95": [
+      0.512,
+      1.505
+    ],
+    "difference": {
+      "estimate": -1.418,
+      "ci95": [
+        -2.657,
+        -0.017
+      ]
+    },
+    "share_of_people": {
+      "estimate": 0.412,
+      "ci95": [
+        0.193,
+        0.982
+      ]
+    },
+    "method": "paired bootstrap: positions resampled within condition (20000 resamples); both refit on the same resampled positions"
+  },
+  "gpt_oss_robustness": {
+    "rows": {
+      "humans": {
+        "focal": 2.411,
+        "unsolved_scored_20": 2.395,
+        "unsolved_scored_25": 2.376,
+        "paper_specification": 2.307,
+        "without_one_code_positions": 2.401,
+        "cubic_in_log2_remaining": 2.868,
+        "supplied_as_categories": 2.315,
+        "mixed_model": 2.366
+      },
+      "gpt-oss-120b": {
+        "focal": 0.993,
+        "unsolved_scored_20": 1.023,
+        "unsolved_scored_25": 1.06,
+        "paper_specification": 0.827,
+        "without_one_code_positions": 0.939,
+        "cubic_in_log2_remaining": 1.179,
+        "supplied_as_categories": 1.015,
+        "mixed_model": 0.993
+      }
+    },
+    "gpt_oss_range_over_alternatives": [
+      0.827,
+      1.179
+    ],
+    "note": "paper_specification: guesses as made, unsolved not imputed, ~ condition + initial entropy (nats), no control for the number of supplied guesses; without_one_code_positions drops positions with one code left; mixed_model adds a random intercept per position"
+  },
+  "unsolved_scoring": {
+    "rows": {
+      "humans": {
+        "label": "people",
+        "controlled_unsolved_16": 2.411,
+        "controlled_unsolved_20": 2.395,
+        "controlled_unsolved_25": 2.376,
+        "solve_rate_by_condition": {
+          "Simple": 0.932,
+          "Max-EIG": 0.95
+        },
+        "one_code_solve_rate": 0.957,
+        "unsolved_share": 0.059
+      },
+      "claude-haiku-5-5": {
+        "label": "Claude Haiku 5.5",
+        "controlled_unsolved_16": 0.045,
+        "controlled_unsolved_20": 0.045,
+        "controlled_unsolved_25": 0.045,
+        "solve_rate_by_condition": {
+          "Simple": 1.0,
+          "Max-EIG": 1.0
+        },
+        "one_code_solve_rate": 1.0,
+        "unsolved_share": 0.0
+      },
+      "claude-opus-5-5": {
+        "label": "Claude Opus 5.5",
+        "controlled_unsolved_16": -0.098,
+        "controlled_unsolved_20": -0.098,
+        "controlled_unsolved_25": -0.098,
+        "solve_rate_by_condition": {
+          "Simple": 1.0,
+          "Max-EIG": 1.0
+        },
+        "one_code_solve_rate": 1.0,
+        "unsolved_share": 0.0
+      },
+      "gpt-oss-120b": {
+        "label": "gpt-oss-120b",
+        "controlled_unsolved_16": 0.993,
+        "controlled_unsolved_20": 1.023,
+        "controlled_unsolved_25": 1.06,
+        "solve_rate_by_condition": {
+          "Simple": 1.0,
+          "Max-EIG": 0.993
+        },
+        "one_code_solve_rate": 0.989,
+        "unsolved_share": 0.004
+      },
+      "olmo2-32b": {
+        "label": "OLMo-2-32B",
+        "controlled_unsolved_16": 0.24,
+        "controlled_unsolved_20": 0.452,
+        "controlled_unsolved_25": 0.718,
+        "solve_rate_by_condition": {
+          "Simple": 0.095,
+          "Max-EIG": 0.075
+        },
+        "one_code_solve_rate": 0.095,
+        "unsolved_share": 0.915
+      },
+      "phi-4": {
+        "label": "Phi-4",
+        "controlled_unsolved_16": 3.739,
+        "controlled_unsolved_20": 4.958,
+        "controlled_unsolved_25": 6.483,
+        "solve_rate_by_condition": {
+          "Simple": 0.327,
+          "Max-EIG": 0.182
+        },
+        "one_code_solve_rate": 0.221,
+        "unsolved_share": 0.746
+      },
+      "qwen3-32b": {
+        "label": "Qwen3-32B",
+        "controlled_unsolved_16": 3.39,
+        "controlled_unsolved_20": 4.366,
+        "controlled_unsolved_25": 5.585,
+        "solve_rate_by_condition": {
+          "Simple": 0.564,
+          "Max-EIG": 0.414
+        },
+        "one_code_solve_rate": 0.421,
+        "unsolved_share": 0.512
+      }
+    },
+    "note": "point estimates; for models that rarely solve, the size depends on the score given to unsolved games, so only the sign is read"
+  },
+  "hazard": {
+    "rows": {
+      "humans": {
+        "log_odds_maxeig": -0.821,
+        "se": 0.22,
+        "p": 0.000187
+      },
+      "claude-haiku-5-5": {
+        "log_odds_maxeig": -0.058,
+        "se": 0.184,
+        "p": 0.7537
+      },
+      "claude-opus-5-5": {
+        "log_odds_maxeig": 0.521,
+        "se": 0.313,
+        "p": 0.09647
+      },
+      "gpt-oss-120b": {
+        "log_odds_maxeig": -0.747,
+        "se": 0.197,
+        "p": 0.0001537
+      },
+      "olmo2-32b": {
+        "log_odds_maxeig": -0.617,
+        "note": "point estimate only"
+      },
+      "phi-4": {
+        "log_odds_maxeig": -1.499,
+        "note": "point estimate only"
+      },
+      "qwen3-32b": {
+        "log_odds_maxeig": -0.915,
+        "note": "point estimate only"
+      }
+    },
+    "uncontrolled_in_b1_summary": {
+      "humans": -0.468,
+      "claude-haiku-5-5": 0.473,
+      "claude-opus-5-5": 1.202,
+      "gpt-oss-120b": -0.115
+    },
+    "note": "negative = slower to solve after Max-EIG histories (the human direction). The B1 table's hazard has no position controls; Max-EIG histories leave fewer codes, which speeds solving, so without controls that advantage hides part of the cost."
+  },
+  "capability": {
+    "rows": [
+      {
+        "model": "Phi-4",
+        "eig_relative_to_max": 0.478,
+        "free_play_solve_rate": 0.19,
+        "controlled": 3.739,
+        "eligible_for_inference": false
+      },
+      {
+        "model": "OLMo-2-32B",
+        "eig_relative_to_max": 0.585,
+        "free_play_solve_rate": 0.03,
+        "controlled": 0.24,
+        "eligible_for_inference": false
+      },
+      {
+        "model": "Qwen3-32B",
+        "eig_relative_to_max": 0.686,
+        "free_play_solve_rate": 0.44,
+        "controlled": 3.39,
+        "eligible_for_inference": false
+      },
+      {
+        "model": "gpt-oss-120b",
+        "eig_relative_to_max": 0.848,
+        "free_play_solve_rate": 0.98,
+        "controlled": 0.993,
+        "eligible_for_inference": true
+      },
+      {
+        "model": "Claude Haiku 5.5",
+        "eig_relative_to_max": 0.904,
+        "free_play_solve_rate": 1.0,
+        "controlled": 0.045,
+        "eligible_for_inference": true
+      },
+      {
+        "model": "Claude Opus 5.5",
+        "eig_relative_to_max": 0.942,
+        "free_play_solve_rate": 1.0,
+        "controlled": -0.098,
+        "eligible_for_inference": true
+      }
+    ],
+    "spearman_with_query_quality": {
+      "rho": -0.829,
+      "p_exact": 0.05833,
+      "permutations": 720
+    },
+    "spearman_with_solve_rate": {
+      "rho": -0.638,
+      "p_exact": 0.2,
+      "permutations": 720
+    },
+    "note": "descriptive only: six models that differ in family, size and reasoning setting; three estimates are point estimates from models below the solve-rate rule"
+  },
+  "self_check": {
+    "raw_contrasts_match_b1_summary": [
+      "claude-haiku-5-5",
+      "claude-opus-5-5",
+      "gpt-oss-120b",
+      "humans",
+      "olmo2-32b",
+      "phi-4",
+      "qwen3-32b"
+    ],
+    "people_participant_clustered_matches_study_a": {
+      "max_eig_minus_simple": 2.41,
+      "ci95": [
+        1.34,
+        3.48
+      ],
+      "p": 0.0
+    }
+  }
+}

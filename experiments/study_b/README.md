@@ -9,6 +9,7 @@ run where it is served (`experiments/hpc/serve_and_run.sbatch`) or, for the Clau
 | `make_splits.py` | draws the symmetry-distinct state families and assigns the fixed splits | `data/splits/` |
 | `play_games.py` | B1: continues the 132 Experiment 1 positions and plays free games | `b1/` |
 | `analyze_b1.py` | B1 analysis: signature effect, hazard and mixed models, free-play measures, capability, aid arm | `b1_summary.json` |
+| `b1_controlled.py` | B1, exploratory: the effect with Study A's controls for every agent, reference players, gpt-oss vs people, robustness, unsolved scoring | `b1_controlled.json` |
 | `fit_llm_human_models.py` | B1b: the Study A human models fitted to each model's free play, with blocks, resamples and the cache-seed check | `b1b/`, `b1b_<model>_T0*.json` |
 | `probe_battery.py` | B2: probe battery (classify, single-clue classify, identify) on the state families | `battery/` |
 | `fit_process_models.py` | B3: process-model fits, error profile, family-bootstrap intervals, product-rule check, M1a confirmation | `process_fits/` |

@@ -100,6 +100,51 @@ and needs more guesses (11.64 vs. 10.50, 13.18 vs. 12.37, 13.65 vs. 13.05); Max-
 The aided replies are longer and more often reach the reply cap before naming a guess: re-asks on 9.0–14.5% of
 turns (T0: 4.5–7.3%) and 54 invalid turns of 15,734 (T0: 7 of 14,710).
 
+## B1, exploratory: the effect with Study A's controls (`b1_controlled.json`)
+
+Post hoc: this specification was chosen after the B1 results above were seen, and the planned B1 result is
+unchanged. Max-EIG histories leave fewer codes than Simple ones, so the raw contrast gives every player that
+advantage (the ideal player is 0.59 guesses faster after them). Study A removes it for people by controlling for the
+number of supplied guesses and log2 of the codes they leave: people's 1.29 becomes 2.41. Here the same regression is
+fitted to every agent on the same 113 Simple and Max-EIG positions (unsolved = 16; standard errors clustered by
+position, so people's interval is wider than Study A's participant-clustered 2.41 [1.34, 3.48], which the script
+also reproduces). Script: `experiments/study_b/b1_controlled.py`.
+
+| | Raw (table above) | Controlled: extra guesses after Max-EIG [95% CI] | p | Hazard with the same controls: log odds of solving per turn after Max-EIG |
+|---|---|---|---|---|
+| People | 1.29 | **2.41 [1.21, 3.61]** | < 0.001 | −0.82 (p < 0.001) |
+| gpt-oss-120b | 0.23 | **0.99 [0.50, 1.49]** | < 0.001 | −0.75 (p < 0.001) |
+| Claude Haiku 5.5 | −0.56 | 0.05 [−0.24, 0.33] | 0.76 | −0.06 (p = 0.75) |
+| Claude Opus 5.5 | −0.79 | −0.10 [−0.28, 0.09] | 0.30 | +0.52 (p = 0.10) |
+| Ideal player (reference) | −0.59 | −0.19 [−0.48, 0.10] | 0.19 | |
+| Ideal player ignoring the supplied history (reference) | −0.03 | 0.14 [−0.13, 0.41] | 0.30 | |
+| Qwen3-32B (below the rule) | 1.86 | 3.39 | | −0.92 |
+| Phi-4 (below the rule) | 1.94 | 3.74 | | −1.50 |
+| OLMo-2-32B (below the rule) | 0.02 | 0.24 | | −0.62 |
+
+- **gpt-oss shows part of the human cost.** It needs 0.99 extra guesses after Max-EIG histories, 0.41
+  [0.19, 0.98] of people's effect; its difference from people is −1.42 [−2.66, −0.02] (paired bootstrap over
+  positions, 20,000 resamples). The estimate stays between 0.83 and 1.18 under seven alternative specifications:
+  unsolved scored 20 or 25 (1.02, 1.06), Cheyette et al.'s regression (0.83), without one-code positions (0.94),
+  supplied guesses as categories (1.02), a cubic in log2 codes left (1.18), a random intercept per position (0.99).
+- **Haiku and Opus show none.** Both are within 0.1 guesses of zero, and Opus is indistinguishable from the ideal
+  player. Their faster play after Max-EIG histories in the table above is the advantage those histories give every
+  player.
+- **Models below the solve-rate rule** (point estimates only). Qwen3-32B and Phi-4 are slower after Max-EIG
+  histories, but they leave 51% and 75% of games unsolved, so the size depends on the score given to an unsolved
+  game (unsolved = 16 / 20 / 25: Qwen3 3.39 / 4.37 / 5.59; Phi-4 3.74 / 4.96 / 6.48). Only the direction is read.
+  OLMo-2-32B leaves 92% unsolved; its estimate is uninformative.
+- **Hazard check.** With the same controls, people and gpt-oss solve more slowly per turn after Max-EIG histories,
+  and Haiku and Opus do not. Without them (table above), gpt-oss's hazard is −0.12: the codes a Max-EIG history
+  removes make solving easier, which hides the cost.
+- **Why not "relative to ideal".** That column in the table above is the raw contrast plus 0.59 for every agent,
+  since all play the same positions. A player that ignored the history entirely would score about +0.56 on it, so
+  it is not a test of the human cost; the controlled estimate is.
+- **Capability** (descriptive). Across the six models, the controlled estimate is lower for models with better
+  free-play queries (Spearman −0.83, exact p = 0.058 over all 720 orderings; by free-play solve rate −0.64,
+  p = 0.20). Six models that differ in family, size and reasoning setting, three of them below the rule, do not
+  support a trend claim.
+
 ## B1b: the human models fitted to model free play (`b1b_<model>_T0[_converged].json`)
 
 The three Study A models are fitted once to each eligible model's solved free-play games (one agent; each person's
