@@ -4,12 +4,13 @@
 
 The paper's four figures and one supplementary figure:
   fig1_overview             the task, the three studies and how the prediction test is built (a schematic)
-  fig2_humans_vs_models     B1 and B1b, one row per agent: the human signature effect, histories that leave one
-                            code, and the bounded model's advantage on free play against the 39 people's
+  fig2_humans_vs_models     B1 and B1b, one row per agent: the human signature effect (planned raw contrast and, exploratory,
+                            with Study A's control), histories that leave one code, the bounded model's advantage on
+                            free play against the 39 people's, and the share of one-color free-play guesses
   fig3_evidence_use         B2/B3 (top): judgment errors by number of clues, process models on held-out families;
                             C-a (bottom): what the structured aid changes, the noise of evidence use by prompt
-  fig4_prediction_test      C-c and C-b: calibration of the predicted change in usefulness, MSPE of each rival minus
-                            the support map, choice shift against the measured change
+  fig4_prediction_test      C-c and C-b: calibration of the predicted change in usefulness (with the post hoc ordering
+                            check), MSPE of each rival minus the support map, choice shift against the measured change
   figS1_human_reproduction  Study A: E1 guesses after the supplied history, per-person AIC differences, held-out people
 
 Intervals that only the figures show are recomputed here from the records, resampling the unit of the study:
@@ -108,10 +109,15 @@ def cluster_boot(units, n_boot=N_BOOT, seed=0):
     return np.random.default_rng(seed).integers(len(units), size=(n_boot, len(units)))
 
 
+PAGE_WIDTH, PAD = 7.0, 0.02  # inches: the CogSci template's text width; the margin kept around the drawing
+
+
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})  # reproducible bytes
-    fig.savefig(OUT / f"{name}.png", bbox_inches="tight", dpi=220)
+    width = fig.get_tightbbox(fig.canvas.get_renderer()).width + 2 * PAD
+    assert width <= PAGE_WIDTH, f"{name} is {width:.2f} in wide; the page is {PAGE_WIDTH} in"
+    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", pad_inches=PAD, metadata={"CreationDate": None})  # reproducible bytes
+    fig.savefig(OUT / f"{name}.png", bbox_inches="tight", pad_inches=PAD, dpi=220)
     plt.close(fig)
     print("wrote", name)
 
@@ -214,7 +220,7 @@ def fig1_overview():
     ax.text(cx0 + 0.02, 1.45, r"$\Gamma = [U(q_1,T_3) - U(q_2,T_3)]$", fontsize=7, color=INK, va="top")
     ax.text(cx0 + 0.02, 1.22, r"$\qquad - \,[U(q_1,T_0) - U(q_2,T_0)]$", fontsize=7, color=INK, va="top")
     ax.text(cx0 + 0.02, 0.88, "U: the chance the model names the secret\nafter seeing the query's answer.\n"
-            "Γ was predicted for 360 pairs and locked\non OSF before any data were collected.",
+            "Γ was predicted for 360 pairs and locked\nbefore any confirmation data (OSF a4mhn).",
             fontsize=6.2, color=INK2, va="top", linespacing=1.3)
     save(fig, "fig1_overview")
 
@@ -293,38 +299,54 @@ def figS1_human_reproduction():
 # ---------------------------------------------------------------- B1
 def fig2_humans_vs_models():
     s = load("study_b/b1_summary.json")
+    bc = load("study_b/b1_controlled.json")
     rows = [("People", "humans"), ("gpt-oss-120b", "gpt-oss-120b"), ("Claude Haiku 5.5", "claude-haiku-5-5"),
-            ("Claude Opus 5.5", "claude-opus-5-5"), ("Qwen3-32B", "qwen3-32b"), ("Phi-4", "phi-4"),
-            ("OLMo-2-32B", "olmo2-32b")]
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(FULL_WIDTH, HEIGHT + 0.25), sharey=True,
-                                  gridspec_kw={"wspace": 0.1, "width_ratios": [1.15, 0.8, 1]})
+            ("Claude Opus 5.5", "claude-opus-5-5"), ("Ideal player", "ideal"), ("Qwen3-32B", "qwen3-32b"),
+            ("Phi-4", "phi-4"), ("OLMo-2-32B", "olmo2-32b")]
+    fig, (a, b, c, d) = plt.subplots(1, 4, figsize=(FULL_WIDTH, HEIGHT + 0.6), sharey=True,
+                                     gridspec_kw={"wspace": 0.2, "width_ratios": [1.3, 0.62, 0.9, 0.62]})
     ys = np.arange(len(rows))[::-1]
-    ideal = s["humans"]["ideal_effect"]
+    off = 0.17  # A: the controlled estimate above the row's center, the planned raw contrast below it
     for y, (label, key) in zip(ys, rows):
-        d = s[key]
-        kind = "people" if key == "humans" else "model" if d.get("eligible_for_inference") else "below"
+        if key == "ideal":  # greedy maximum-EIG continuation of each position; deterministic, so no interval on raw
+            ref = bc["reference"]["ideal_player"]
+            raw = s["humans"]["ideal_effect"]
+            assert abs(raw - ref["raw_maxeig_minus_simple"]) < 0.011, (raw, ref["raw_maxeig_minus_simple"])
+            e = ref["controlled"]["estimate"]
+            point(a, e, y + off, INK, xerr=ci_err(e, ref["controlled"]["ci95"]))
+            point(a, raw, y - off, MUTED, marker="D", size=2.8)
+            point(b, 1, y, INK)
+            point(d, 100 * s["ideal_free_play"]["distinct_colors_per_guess"]["1"], y, INK)
+            continue
+        dd, ct = s[key], bc["controlled"][key]
+        kind = "people" if key == "humans" else "model" if dd.get("eligible_for_inference") else "below"
         color, hollow = {"people": (PEOPLE, False), "model": (MODEL, False), "below": (MUTED, True)}[kind]
-        if kind == "below":
-            point(a, d["descriptive"]["maxeig_minus_simple"], y, color, hollow=True)
+        if kind == "below":  # point estimates only (solve-rate rule)
+            raw = dd["descriptive"]["maxeig_minus_simple"]
+            point(a, raw, y - off, MUTED, marker="D", size=2.8)
+            point(a, ct["controlled"]["estimate"], y + off, color, hollow=True)
         else:
-            est = d["signature_effect_maxeig_minus_simple"]
-            point(a, est, y, color, xerr=ci_err(est, d["ci95"]))
-        point(b, d["one_code_subset"]["mean_guesses"], y, color, hollow=hollow)
-    for ax in (a, b, c):
-        group_rule(ax, 2.5, "")
-    a.text(2.32, 2.43, "below the solve-rate rule", ha="right", va="top", fontsize=6.3, color=MUTED, style="italic")
+            raw = dd["signature_effect_maxeig_minus_simple"]
+            point(a, raw, y - off, MUTED, marker="D", size=2.8, xerr=ci_err(raw, dd["ci95"]))
+            e = ct["controlled"]["estimate"]
+            point(a, e, y + off, color, xerr=ci_err(e, ct["controlled"]["ci95"]))
+        assert raw == ct["raw_maxeig_minus_simple"], (key, raw)
+        point(b, dd["one_code_subset"]["mean_guesses"], y, color, hollow=hollow)
+        fp = s["humans_free_play_E3"] if key == "humans" else dd["free_play"]
+        point(d, 100 * fp["distinct_colors_per_guess"]["1"], y, color, hollow=hollow)
+    rule = ys[4] - 0.5  # between the ideal player and the models below the solve-rate rule
+    group_rule(a, rule, "below the solve-rate rule")
+    for ax in (b, c, d):
+        group_rule(ax, rule, "")
     zero_line(a)
-    a.axvline(ideal, color=MUTED, linewidth=0.8, zorder=1)
-    a.text(ideal, len(rows) - 0.42, "ideal player", ha="center", va="bottom", fontsize=6.4, color=INK2)
-    a.text(2.35, len(rows) - 0.42, "human direction →", ha="right", va="bottom", fontsize=6.3, color=MUTED, style="italic")
+    a.text(4.05, len(rows) - 0.42, "human direction →", ha="right", va="bottom", fontsize=6.3, color=MUTED, style="italic")
     a.set_yticks(ys, [r[0] for r in rows])
     a.set_ylim(-0.6, len(rows) - 0.1)
-    a.set_xlim(-1.25, 2.4)
+    a.set_xlim(-1.3, 4.1)
     a.set_xlabel("Extra guesses after Max-EIG\nvs. Simple histories")
     a.set_title("A  The human signature effect")
     grid(a, "x")
     b.axvline(1, color=MUTED, linewidth=0.8, zorder=1)
-    b.text(1.4, len(rows) - 0.42, "ideal", ha="left", va="bottom", fontsize=6.4, color=INK2)
     b.set_xlim(0, 16.5)
     b.set_xlabel("Guesses to solve\n(unsolved = 16)")
     b.set_title("B  One code left")
@@ -345,23 +367,33 @@ def fig2_humans_vs_models():
     c.plot([np.median(ppl)] * 2, [ys[0] - 0.32, ys[0] + 0.32], color=INK, linewidth=1.3, zorder=4)
     c.text(np.median(ppl), ys[0] + 0.36, "median", ha="center", va="bottom", fontsize=6.2, color=INK2)
     for y, (label, key) in zip(ys, rows):
-        if key != "humans" and s[key].get("eligible_for_inference"):
+        if key not in ("humans", "ideal") and s[key].get("eligible_for_inference"):
             bb = load(f"study_b/b1b_{key}_T0_converged.json")
             e = bb["pooled"]["dAIC_per_decision"]["vs_unbounded"]
             point(c, e, y, MODEL, xerr=ci_err(e, bb["bootstrap_over_games"]["dAIC_per_decision_ci95"]["vs_unbounded"]))
     c.text(2.6, 1.0, "not fitted\n(below the rule)", ha="center", va="center", fontsize=6.3, color=MUTED, style="italic")
     zero_line(c)
     c.set_xlim(-0.25, 5.4)
-    c.set_xlabel("Bounded model's AIC advantage over\nthe ideal observer, per decision")
-    c.set_title("C  The human model on free play")
+    c.set_xlabel("Bounded model's AIC advantage\nover ideal observer, per decision")
+    c.set_title("C  Human model fit")
     c.tick_params(axis="y", length=0)
     grid(c, "x")
+    d.set_xlim(0, 21)
+    d.set_xticks([0, 10, 20])
+    d.set_xlabel("One-color guesses\n(% of free play)")
+    d.set_title("D  Simplest queries")
+    d.tick_params(axis="y", length=0)
+    grid(d, "x")
     handles = [plt.Line2D([], [], marker="o", color=PEOPLE, linestyle="", markersize=4.2),
                plt.Line2D([], [], marker="o", color=MODEL, linestyle="", markersize=4.2),
-               plt.Line2D([], [], marker="o", color=MUTED, markerfacecolor="white", linestyle="", markersize=4.2)]
+               plt.Line2D([], [], marker="o", color=MUTED, markerfacecolor="white", linestyle="", markersize=4.2),
+               plt.Line2D([], [], marker="o", color=INK, linestyle="", markersize=4.2),
+               plt.Line2D([], [], marker="o", color=INK2, markerfacecolor="white", linestyle="", markersize=4.2),
+               plt.Line2D([], [], marker="D", color=MUTED, linestyle="", markersize=2.8)]
     fig.legend(handles, ["People", "Models that solve at least half their free-play games",
-                         "Models below that rule (descriptive)"], loc="lower center", ncol=3,
-               bbox_to_anchor=(0.5, -0.14), handletextpad=0.3, columnspacing=1.6)
+                         "Models below that rule (point estimates)", "Ideal player (greedy maximum EIG)",
+                         "A, upper: with Study A's control (exploratory)", "A, lower: planned measure (raw contrast)"],
+               loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.2), handletextpad=0.3, columnspacing=1.4)
     save(fig, "fig2_humans_vs_models")
 
 
@@ -468,7 +500,7 @@ def panels_ca(a, b):
              loc="upper center", ncol=1, bbox_to_anchor=(0.45, -0.17), handletextpad=0.3)
     grid(a, "x")
 
-    conds = [("T0", "Standard"), ("T1", "Length-\nmatched"), ("T2", "Generic\ncheck"), ("T3", "Structured\naid")]
+    conds = [("T0", "Stan-\ndard"), ("T1", "Length-\nmatched"), ("T2", "Generic\ncheck"), ("T3", "Struc-\ntured aid")]
     for i, (cnd, _) in enumerate(conds):
         nus = [json.loads(Path(f).read_text())["fits"]["M2s"]["params"]["nu"]
                for f in glob.glob(str(R / f"study_b/process_fits/boot_qwen3-32b_{cnd}/rep_*.json"))]
@@ -477,7 +509,7 @@ def panels_ca(a, b):
         point(b, i, e, MODEL, yerr=[[e - lo], [hi - e]])
     sh = ca["parameter_shifts"]["T3-T0"]["M2s.nu"]
     note(b, 0.02, 0.99, minus(f"aid minus standard: +{sh['difference']:.2f} [{sh['ci95'][0]:.2f}, {sh['ci95'][1]:.2f}]"))
-    b.set_xticks(range(len(conds)), [lab for _, lab in conds])
+    b.set_xticks(range(len(conds)), [lab for _, lab in conds], fontsize=6.4)
     b.set_xlim(-0.5, len(conds) - 0.5)
     b.set_ylim(0.3, 0.75)
     b.set_ylabel("Noise of evidence use (M2s)")
@@ -487,7 +519,8 @@ def panels_ca(a, b):
 
 def fig3_evidence_use():
     fig = plt.figure(figsize=(FULL_WIDTH, 5.6))
-    gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 1], height_ratios=[1, 1.2], wspace=0.7, hspace=0.55)
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 1], height_ratios=[1, 1.2], wspace=0.7, hspace=0.55,
+                          left=0.27, right=0.88)  # row labels of C sit left of the axes, notes of B right of them
     a, b, c, d = (fig.add_subplot(gs[i, j]) for i in range(2) for j in range(2))
     panels_b3(a, b)
     panels_ca(c, d)
@@ -526,7 +559,9 @@ def fig4_prediction_test():
     boots = cluster_boot(fams, n_boot=2000)
     sel = [np.concatenate([members[i] for i in bt]) for bt in boots]
     cal = sc["by_predictor"]["support_map"]
+    order = load("study_c/cc_null_informativeness.json")["predictors"]["support_map"]  # post hoc ordering check
     assert abs(np.polyfit(pred, obs, 1)[0] - cal["calibration_slope"]) < 1e-9
+    assert abs(np.corrcoef(pred, obs)[0, 1] - order["r"]) < 5e-4
     assert abs(np.polyfit(obs, shift, 1)[0] - cb["primary_measured_gamma"]["slope"]) < 1e-9
     assert len(rows) == sc["pairs_scored"]
 
@@ -546,12 +581,13 @@ def fig4_prediction_test():
         point(a, mx, my, MODEL, yerr=ci_err(my, np.percentile(bs, [2.5, 97.5])))
     zero_line(a, vertical=False)
     a.set_xlim(-0.0005, lim)
-    a.set_ylim(-0.05, 0.05)
+    a.set_ylim(-0.05, 0.065)
     a.set_xlabel("Predicted Γ (support map)")
     a.set_ylabel("Observed Γ (mean of 90 pairs)")
     a.set_title("A  Calibration")
     note(a, 0.03, 0.99, minus(f"slope, all 360 pairs: {cal['calibration_slope']:.2f}\n"
-                              f"[{cal['calibration_slope_ci95'][0]:.2f}, {cal['calibration_slope_ci95'][1]:.2f}]"))
+                              f"[{cal['calibration_slope_ci95'][0]:.2f}, {cal['calibration_slope_ci95'][1]:.2f}]\n"
+                              f"post hoc r: {order['r']:.2f}\n[{order['ci95'][0]:.2f}, {order['ci95'][1]:.2f}]"))
     grid(a, "both")
 
     rivals = [("difficulty_regression", "Difficulty regression"), ("reporting_only", "Reporting only"),
