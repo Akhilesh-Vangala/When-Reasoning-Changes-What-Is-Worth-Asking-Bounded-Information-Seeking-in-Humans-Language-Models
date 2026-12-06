@@ -20,7 +20,7 @@ File and folder suffixes:
 | `study_b/process_recovery*/` | B3 recovery replicates (planned design; at the fitted values) |
 | `study_b/usefulness_choice/`, `study_b/native_choice/` | Native question choice: records and analysis. Usefulness and choice records under T0 and T3 for Study C, on the calibration families and on the confirmation pairs (`*_c_confirmation*`) |
 | `study_b/battery/*_T1–T3_*`, `study_b/process_fits/*T1–T3*` | Study C aid conditions: probe-battery records, process-model fits and family-bootstrap resamples |
-| `study_c/` | C-a aid effects (`ca_aid_effects.json`); reply-cap pilot; C-c calibration (`cc_calibration.json`), power analysis (`cc_power.json`) and preregistered score (`cc_score.json`); C-b choice shift on the confirmation pairs (preregistered) and on the calibration pairs (exploratory); post hoc design check (`cc_noise_check.json`) |
+| `study_c/` | C-a aid effects (`ca_aid_effects.json`); reply-cap pilot; C-c calibration (`cc_calibration.json`), power analysis (`cc_power.json`) and preregistered score (`cc_score.json`); C-b choice shift on the confirmation pairs (preregistered) and on the calibration pairs (exploratory); post hoc design check (`cc_noise_check.json`) and whether the H3 null is informative about order (`cc_null_informativeness.json`) |
 | `primary_tests.json` | Holm correction across the course's primary tests (below) |
 | `figures/` | the paper's four figures (design; people vs. models; evidence use and the aid; the preregistered tests) and one supplementary figure (Study A), as PDF and PNG. Captions are in `figures/README.md` |
 

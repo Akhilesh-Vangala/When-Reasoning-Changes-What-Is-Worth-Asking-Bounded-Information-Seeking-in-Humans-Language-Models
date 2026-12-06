@@ -51,12 +51,14 @@ run experiments/study_b/recover_process_models.py summarize
 run experiments/study_b/recover_process_models.py summarize --fitted qwen3-32b_T0
 run experiments/study_b/native_choice.py --model qwen3-32b
 # Study C: C-a, the exploratory choice-shift look on the calibration pairs, the preregistered score (it checks the
-# lock's hashes first) and choice shift, the post hoc design check, and Holm across the primary tests
+# lock's hashes first) and choice shift, the post hoc design check and ordering check, and Holm
+# across the primary tests
 run experiments/study_c/aid_effects.py
 run experiments/study_c/choice_shift.py --split support_calibration choice_calibration
 run experiments/study_c/prediction_test.py score
 run experiments/study_c/choice_shift.py --split c_confirmation
 run experiments/study_c/noise_check.py
+run experiments/study_c/null_informativeness.py
 run experiments/primary_tests.py
 # Figures for the paper and poster (results/figures/)
 run experiments/make_figures.py

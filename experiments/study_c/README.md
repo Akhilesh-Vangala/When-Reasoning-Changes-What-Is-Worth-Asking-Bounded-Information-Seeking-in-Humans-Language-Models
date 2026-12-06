@@ -12,13 +12,15 @@ length-matched (T1) prompts; a generic "check your work" prompt (T2) is an extra
 | `draw_families.py` | fresh confirmation families (none related to an earlier family) | `data/splits/families_c_v1.json` |
 | `choice_shift.py` | C-b: do the model's question choices follow the aid's change in usefulness? | `cb_choice_shift_*.json` |
 | `noise_check.py` | post hoc: Γ's sampling noise on the calibration and confirmation pairs, and the power the realized design had | `cc_noise_check.json` |
+| `null_informativeness.py` | post hoc: whether the locked predictions order the pairs by Γ at all, and the power of that check | `cc_null_informativeness.json` |
 
 The model runs use `experiments/study_b/probe_battery.py` (C-a) and `experiments/study_b/usefulness_choice.py`
 (usefulness and choices; `--families` and `--pairs-file` for the confirmation).
 
 Order: C-a battery and fits → cap pilot (kept the 6,144-token cap) → `calibrate` → `power --r2 0.20` →
 `draw_families --n 120` → `select` → `lock --samples 8` (commit, then OSF) → confirmation runs under T0 and T3 →
-`score` and `choice_shift.py --split c_confirmation` → `noise_check.py` (post hoc) → `experiments/primary_tests.py`
+`score` and `choice_shift.py --split c_confirmation` → `noise_check.py` and `null_informativeness.py` (post hoc) →
+`experiments/primary_tests.py`
 (Holm across B1, B3 and C-b).
 
 Confirmation run, per condition c in T0, T3 (registry cap, so no `--max-tokens`). Parts i = 0 … n−1 ran in

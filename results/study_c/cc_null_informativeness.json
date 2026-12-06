@@ -1,0 +1,93 @@
+{
+  "status": "post hoc; not part of the locked analysis; changes no preregistered result",
+  "question": "do the locked predictions order the confirmation pairs by measured Gamma at all?",
+  "pairs": 360,
+  "families": 120,
+  "bootstrap": "10000 family resamples",
+  "predictors": {
+    "support_map": {
+      "r": -0.102,
+      "ci95": [
+        -0.248,
+        0.062
+      ],
+      "r_within_strata": -0.053,
+      "ci95_within_strata": [
+        -0.21,
+        0.115
+      ],
+      "sd_of_prediction": 0.00256
+    },
+    "fitted_M2s": {
+      "r": -0.11,
+      "ci95": [
+        -0.251,
+        0.048
+      ],
+      "r_within_strata": -0.068,
+      "ci95_within_strata": [
+        -0.213,
+        0.086
+      ],
+      "sd_of_prediction": 0.00338
+    },
+    "fitted_M1a": {
+      "r": -0.053,
+      "ci95": [
+        -0.163,
+        0.072
+      ],
+      "r_within_strata": -0.009,
+      "ci95_within_strata": [
+        -0.121,
+        0.112
+      ],
+      "sd_of_prediction": 0.0103
+    },
+    "difficulty_regression": {
+      "r": 0.077,
+      "ci95": [
+        -0.038,
+        0.188
+      ],
+      "r_within_strata": 0.064,
+      "ci95_within_strata": [
+        -0.05,
+        0.178
+      ],
+      "sd_of_prediction": 0.00182
+    },
+    "reporting_only": {
+      "r": -0.106,
+      "ci95": [
+        -0.255,
+        0.062
+      ],
+      "r_within_strata": -0.06,
+      "ci95_within_strata": [
+        -0.221,
+        0.117
+      ],
+      "sd_of_prediction": 0.00174
+    },
+    "ideal_noise": {
+      "r": -0.01,
+      "ci95": [
+        -0.108,
+        0.087
+      ],
+      "r_within_strata": -0.002,
+      "ci95_within_strata": [
+        -0.1,
+        0.097
+      ],
+      "sd_of_prediction": 0.000319
+    }
+  },
+  "reference": {
+    "reliability_of_measured_gamma": 0.261,
+    "expected_r_at_smallest_effect": 0.228,
+    "power_of_this_check": 0.983,
+    "note": "reliability = true / observed variance of Gamma (corrected values of the design check); power: chance that r is significantly above 0 (one-sided, alpha 0.0125, Fisher z) for a predictor explaining 20% of Gamma's true variance, simulated with the realized noise"
+  }
+}

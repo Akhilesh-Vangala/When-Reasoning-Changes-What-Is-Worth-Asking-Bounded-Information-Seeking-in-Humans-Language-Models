@@ -31,12 +31,15 @@ capped at 6,144 tokens.
   - The support map predicts the aid's change in usefulness (Γ) no better than any of the four rivals. On every
     comparison it is slightly worse; no difference is reliable.
   - Γ does vary across pairs beyond sampling noise (true SD about 0.04), but no predictor anticipates how.
-- **C-b (H4, preregistered): not supported.** Qwen3's own question choices do not shift toward the queries the
-  aid makes more useful (slope −0.63 [−2.50, 1.32]).
+- **C-b (H4, preregistered): not supported.** Qwen3's own question choices show no sign of shifting toward the
+  queries the aid makes more useful (slope −0.63 [−2.50, 1.32]). Both measures are noisy, so a modest link cannot
+  be excluded.
 - **Design check (post hoc).**
   - Γ was noisier, and its true spread smaller, than the power analysis assumed.
   - At the planned smallest effect the realized design had power of about 0.50, not 0.864.
-  - The H3 point estimates favor the rivals, so the null is not a near miss.
+- **Is the H3 null informative? (post hoc)** Yes, about order. No predictor orders the pairs by the aid's effect
+  (support map: r = −0.10 [−0.25, 0.06]). A predictor of the planned strength would show about +0.23, and this check
+  had power 0.98 to detect it.
 
 ## C-a: how the aid changes evidence use (`ca_aid_effects.json`)
 
@@ -179,7 +182,7 @@ Calibration-slope intervals come from 2,000 family resamples. The largest quarte
 
 The plan expected this outcome. Calibration had shown that the process models do not predict baseline usefulness
 across queries and that Γ is measured with low reliability. The design was sized so that a null would be
-informative (but see the design check).
+informative (but see the design check, and the post hoc ordering check after it).
 
 ## C-b: do the model's own choices follow the change in usefulness? (`cb_choice_shift_c_confirmation.json`; H4, preregistered)
 
@@ -230,6 +233,31 @@ analysis used, has 0.065 and 0.053; the two differ only by resampling noise.
   the H4 slope is negative.
 - The noise-corrected MSPE above uses the locked noise estimate, as the locked code fixes.
 
+## Is the H3 null informative? (post hoc; `cc_null_informativeness.json`; not part of the locked analysis)
+
+From the saved records (`experiments/study_c/null_informativeness.py`). The script checks that its Γ equals the
+locked output. Intervals: 10,000 family resamples.
+
+**Do the locked predictions order the pairs by Γ at all?** H3's test scores the size of the errors, so a predictor
+that orders pairs correctly but predicts changes that are too small could still lose. This check asks only about
+order: the correlation between each predictor's locked Γ̂ and measured Γ. A predictor at the plan's smallest effect
+(one that explains 20% of Γ's true variance) would show r ≈ +0.23 here, because measured Γ has reliability 0.26
+(corrected values of the design check). Simulated with the realized noise, this check detects such a predictor
+with probability 0.98 (one-sided, α = 0.0125 as in the plan).
+
+| Predictor | r with measured Γ | Within strata |
+|---|---|---|
+| support map (primary) | −0.10 [−0.25, 0.06] | −0.05 [−0.21, 0.12] |
+| M2s fitted to the batteries (secondary) | −0.11 [−0.25, 0.05] | −0.07 [−0.21, 0.09] |
+| M1a fitted to the batteries (exploratory) | −0.05 [−0.16, 0.07] | −0.01 [−0.12, 0.11] |
+| difficulty regression | +0.08 [−0.04, 0.19] | +0.06 [−0.05, 0.18] |
+| reporting only | −0.11 [−0.26, 0.06] | −0.06 [−0.22, 0.12] |
+| ideal + noise | −0.01 [−0.11, 0.09] | −0.00 [−0.10, 0.10] |
+
+Uniform gain predicts 0 for every pair, so it has no order. **No predictor orders the pairs by the aid's effect.**
+Every upper bound is below the +0.23 that a predictor of the planned strength would show. So the null of H3 is
+informative about order, even though the MSPE test itself had power of only about 0.50.
+
 ## Disclosures and departures from the plan
 
 1. **Conditions.** T2 (generic check) is an extra control, reported as secondary. The detailed plan's T4
@@ -257,3 +285,5 @@ analysis used, has 0.065 and 0.053; the two differ only by resampling noise.
 8. **Hash check.** The plan says `score` checks the hashes in the lock; the locked code checks only the six code
    hashes. The other eight (families, pairs, calibration, plan, prompts, model registry) were checked separately
    before scoring, and all 14 matched.
+9. **Ordering check.** The section "Is the H3 null informative?" was written after the results were known. It is
+   post hoc and changes no preregistered result.
