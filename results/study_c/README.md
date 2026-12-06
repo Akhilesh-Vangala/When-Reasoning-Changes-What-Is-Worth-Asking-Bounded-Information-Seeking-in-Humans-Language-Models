@@ -194,7 +194,7 @@ reasoner.
 
 **Test.** The OLS slope of the choice shift (Δ logit P(choose q1), with 0.5 added to the counts) on measured Γ,
 one-sided, with 10,000 family-bootstrap resamples. **Slope −0.63 [−2.50, 1.32], p = 0.75; H4 is not supported.**
-- Rank correlation: about 0 (−0.001 in the locked script, which breaks ties by order; +0.007 with tie-aware ranks).
+- Rank correlation: about 0 (−0.001).
 - Split-half reliability of measured Γ: 0.17, or 0.30 after the Spearman–Brown correction. The slope corrected
   for it is −2.13, still negative.
 - Slope on the support map's Γ̂ (secondary): 5.3 [−51.1, 62.5], p = 0.44.

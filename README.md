@@ -153,4 +153,5 @@ python experiments/study_a/fit_human_models.py fit --participant 0 --procedure c
 ## References
 
 - Cheyette, S. J., Callaway, F., Bramley, N. R., Nelson, J. D., & Tenenbaum, J. B. (2025). Representational constraints shape human information-seeking. *PsyArXiv*. https://doi.org/10.31234/osf.io/w4b3y
+- Cheyette, S. J., Callaway, F., Bramley, N. R., Nelson, J. D., & Tenenbaum, J. B. (2025). Human active learning rationally trades off informativity and interpretability. Author-hosted version, accessed October 16, 2026. https://samcheyette.com/papers/cheyette_information_seeking_2025.pdf (the source of the paper's model-comparison values: mean ΔAIC 82.5 and 72.3, 37 of 39 people; the PsyArXiv preprint does not report them)
 - Rothe, A., Lake, B. M., & Gureckis, T. M. (2018). Do people ask good questions? *Computational Brain & Behavior, 1*, 69–89.

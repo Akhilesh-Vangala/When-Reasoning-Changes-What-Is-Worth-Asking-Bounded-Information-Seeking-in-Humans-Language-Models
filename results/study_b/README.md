@@ -32,8 +32,10 @@ models in standard and reasoning modes, which these two cover.
    descriptively. The rule was stated after the solve rates were seen and before any contrast was run.
 2. **Two fitting procedures for the human models** (B1b), as in Study A: the paper's greedy search and converged
    fits (primary). People and models are always compared within one procedure.
-3. **Not done** (in the detailed plan but not the proposal): a small probe-battery subset for the panel models, and
-   hand-coding of probe errors as arithmetic vs. logic.
+3. **Not done** (in the detailed plan but not the proposal): a small probe-battery subset for the panel models,
+   hand-coding of probe errors as arithmetic vs. logic, and difficulty rivals in B3 (the proposal compares only the
+   exact-inference, noisy-evidence and representational-approximation accounts; difficulty baselines are the rivals
+   of Study C's preregistered test).
 
 ## B1: the human signature effect (`b1_summary.json`)
 
@@ -293,8 +295,8 @@ randomized (no scores shown); 370 choices parsed, 14 not.
   folds): the best readout is a step, always the query with the higher value apart from lapses.
 - Its choices follow informativeness and structure, not how useful a query actually is to it: in 29% of pairs the
   simpler query was more useful to Qwen3 itself, and its own predicted usefulness is not reliably better than side
-  bias. In this pair design the more complex query never has the lower EIG or V* (ties: EIG in 2 of 48 pairs, V* in
-  8), so those predictors cannot be separated from each other.
+  bias. In this pair design the more complex query never has the lower EIG or V*, so those predictors cannot be
+  separated from each other.
 
 ## Exploratory, not in the proposal: two error rates per clue (M1a)
 
@@ -334,8 +336,8 @@ two error rates: ν_x for ruling out a code the clue allows and ν_r for keeping
 4. **Decoding of the Claude models.** The API takes no sampling parameters, so their temperature is the provider
    default rather than the fixed 0.7 of the open-weight models; Opus 5.5 cannot switch thinking off and runs at low
    effort (`configs/model_registry.json`).
-5. **Not done:** the small probe-battery subset for the panel models and hand-coding of probe errors (Rules,
-   item 3).
+5. **Not done:** the small probe-battery subset for the panel models, hand-coding of probe errors and difficulty
+   rivals in B3 (Rules, item 3).
 6. **Added and labeled exploratory:** the two-rate model M1a, with its pre-stated confirmation on fresh families.
 7. **Native choice.** In the Experiment 2 pair design the more complex query is never the less informative one, so
    EIG and V* cannot be separated as predictors of choice. The plan's "difficulty covariates" are not a separate

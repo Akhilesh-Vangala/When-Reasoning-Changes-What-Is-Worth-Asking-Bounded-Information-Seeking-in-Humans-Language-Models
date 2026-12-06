@@ -16,7 +16,8 @@ Effect measure: guesses after the supplied history, unsolved games counted as 16
                      of naming the secret right after the answer, with exact inference)
   aid arm            the depth model under T3 on the same stimuli, next to T0 (descriptive)
 The human-model difference is reported as an estimate with a CI, not a test. Bootstrap intervals use 20,000
-resamples, so their bounds do not move with the random seed at the reported precision.
+resamples; with another seed their bounds move by a few hundredths (over ten seeds, people's lower bound ranged
+0.27-0.31 and the models' bounds moved by 0.01), so the second decimal of a bound is not exact.
 
 Solve-rate rule (stated after the solve rates were seen but before any contrast was run):
 the inferential results (effect CI, hazard check, difference from people) and B1b are reported only for

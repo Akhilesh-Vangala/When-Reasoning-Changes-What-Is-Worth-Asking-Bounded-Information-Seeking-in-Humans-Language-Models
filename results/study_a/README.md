@@ -2,7 +2,9 @@
 
 Data: Cheyette et al., OSF `vjrqu` (E1, E2, E3).
 Every result below is read from the JSON file named in its row (the paper's values, its sample sizes and the
-search settings come from the paper and the code). `bash experiments/reproduce_summaries.sh`
+search settings come from the paper and the code; the model-comparison values, mean ΔAIC 82.5 and 72.3 and 37 of 39
+people, are from the author-hosted version of the paper, as the PsyArXiv preprint does not report them: see References
+in the top-level README). `bash experiments/reproduce_summaries.sh`
 regenerates them from the saved fits; the scripts are listed in `experiments/study_a/README.md`.
 
 ## Behavior

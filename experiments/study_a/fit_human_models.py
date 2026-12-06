@@ -8,7 +8,8 @@
   python experiments/study_a/fit_human_models.py fit --participant 0 --models bounded --half early   (then late; then `halves`)
   python experiments/study_a/fit_human_models.py fit --participant 0 --models bounded --cache-rep 2  (then `cache_seed`):
       refit the bounded model with an independently rebuilt cache (build_cache.py --rep 2)
-Targets (paper, Mastermind): bounded beats unbounded by mean dAIC 82.5 and leaky by 72.3; 37/39 favor bounded.
+Targets (paper, Mastermind; the author-hosted version, see README References): bounded beats unbounded by mean
+dAIC 82.5 and leaky by 72.3; 37/39 favor bounded.
 
 --procedure (every command): greedy = the paper's greedy search (the reproduction, default); converged = the
 converged fits (primary result; rules in mastermind/human_models.py); wide = converged with wider parameter
