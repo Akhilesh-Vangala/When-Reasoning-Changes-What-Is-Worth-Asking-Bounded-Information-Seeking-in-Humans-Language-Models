@@ -1,6 +1,6 @@
 # Preregistration (Study C confirmation)
 
-Committed before any confirmation data were collected, and registered on OSF.
+Committed before any confirmation data were collected, and registered on OSF: https://osf.io/a4mhn (Nov 20, 2026).
 
 | File | Contents |
 |---|---|

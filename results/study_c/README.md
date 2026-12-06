@@ -6,7 +6,7 @@ regenerates the summaries from the saved records and fits. The scripts are liste
 
 The confirmation test (C-c and C-b) was preregistered. The analysis plan and the prediction lock
 (`prereg/analysis_plan.md`, `prereg/prediction_lock.json`, SHA-256 `582604d8…b0406`) were committed and registered
-on OSF before any confirmation data were collected. `prediction_test.py score` checks the six locked code
+on OSF (https://osf.io/a4mhn) before any confirmation data were collected. `prediction_test.py score` checks the six locked code
 hashes before scoring. All 14 locked hashes (code, families, pairs, calibration, plan, prompts and model registry)
 were also checked against the files before scoring, and all matched.
 

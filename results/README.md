@@ -47,10 +47,15 @@ models or B3's two rivals enter the family. That was fixed here, after the data:
 | H4: slope of the choice shift on measured Γ | −0.63 [−2.50, 1.32] | 0.75 | 0.75 | not significant |
 
 **Reading the table:**
-- No eligible model shows the human signature effect.
+- On the planned measure, no eligible model shows the human signature effect. Haiku's and Opus's significant
+  effects are the advantage Max-EIG histories give every player: with Study A's control (exploratory;
+  `study_b/README.md`, B1, exploratory) they are 0.05 and −0.10, while gpt-oss shows part of the human cost (0.99
+  [0.50, 1.49], people 2.41).
 - Qwen3's evidence use is noisy, but the structured account's edge over plain noise is not reliable on held-out
   families.
-- The model's choices do not track the aid's change in usefulness.
+- The model's choices show no sign of tracking the aid's change in usefulness; both measures are noisy, so a modest
+  link cannot be excluded.
 
 H3 (C-c) is the paper's primary test, not one of the course's three. It has its own preregistered Holm correction
-across its four rivals, and it is not supported (`study_c/cc_score.json`).
+across its four rivals, and it is not supported (`study_c/cc_score.json`). A post hoc check on order alone, with
+power 0.98, finds that no predictor orders the pairs by the aid's effect (`study_c/cc_null_informativeness.json`).

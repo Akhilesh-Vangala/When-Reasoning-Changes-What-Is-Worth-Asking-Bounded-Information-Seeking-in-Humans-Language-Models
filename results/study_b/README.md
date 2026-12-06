@@ -20,7 +20,9 @@ Admitted by the floor rule fixed before any B1 run (screening on 20 development 
 
 Files: `screening/<model>_summary.json`; the panel is recorded in `configs/model_selection.json`. Open-weight
 models run on vLLM at temperature 0.7, top-p 0.95; the Claude API takes no sampling parameters, so its defaults
-apply. Both proprietary models are Claude models: the plan asks for one model per family, but also for proprietary
+apply. gpt-oss-120b runs at reasoning effort "low" (the registry setting; its B1 records do not store it, Departures
+item 12). Reply caps: 6,144 tokens for Qwen3-32B and Phi-4, 8,192 for gpt-oss-120b and the Claude models, 2,048 for
+OLMo-2-32B (whose context is 4,096). Both proprietary models are Claude models: the plan asks for one model per family, but also for proprietary
 models in standard and reasoning modes, which these two cover.
 
 ## Rules fixed before the analyses (disclosed)
@@ -50,9 +52,11 @@ player is faster after Max-EIG histories (−0.59).
 | Claude Opus 5.5 | −0.79 [−1.07, −0.51] | −0.20 | −0.785 [−1.07, −0.50] | −2.08 [−3.11, −1.03] | −0.61 [−2.37, −0.29] | +1.20 (p < 0.001) | 1.02 |
 | Ideal player | −0.59 | 0 | | | | | 1 |
 
-- **No eligible model shows the human signature.** People are slower after informative but complex histories;
-  Haiku and Opus are faster after them, like the ideal player; gpt-oss lies between (its difference from people,
-  −1.07 [−2.16, 0.03], just includes 0). On histories that leave a single code, people need 5.87 guesses, the
+- **On this measure, no eligible model shows the human signature.** People are slower after informative but
+  complex histories; Haiku and Opus are faster after them, like the ideal player; gpt-oss lies between (its
+  difference from people, −1.07 [−2.16, 0.03], just includes 0). This raw contrast includes the advantage Max-EIG
+  histories give every player; with Study A's control (exploratory; B1, exploratory, below), gpt-oss shows part of
+  the human cost and Haiku and Opus none. On histories that leave a single code, people need 5.87 guesses, the
   models 1.02–2.49. Ratios between effects of opposite sign (Haiku, Opus) carry little meaning.
 - **People's unsolved games.** People's 23 unsolved games ended before the limit (after 0 to 11 of their own
   guesses), so for them 16 is an imputed value, not a count. Over solved games only, people's effect is 1.58 (models:
@@ -61,7 +65,8 @@ player is faster after Max-EIG histories (−0.59).
   Phi-4 are slower after Max-EIG histories, the human direction: Max-EIG minus Simple 1.86 and 1.94 (over solved
   games 0.97 and 2.18; hazard log odds −0.48 and −0.72), and they solve fewer games after them (Qwen3 0.414 vs. 0.564,
   Phi-4 0.182 vs. 0.327). OLMo-2-32B almost never solves (free play 0.03; Max-EIG minus Simple 0.02). At these solve rates the measure mostly counts
-  unsolved games, which is why the rule keeps them out of inference.
+  unsolved games, which is why the rule keeps them out of inference. Their controlled estimates, and how these
+  depend on the score of an unsolved game, are in B1, exploratory, below.
 - **Invalid turns** (no valid guess after 2 re-asks): none for gpt-oss, Haiku, Opus, Phi-4 or OLMo; Qwen3-32B 7 of
   14,710 turns (4 after Max-EIG, 2 after no history, 1 after Simple). Re-asks were needed on 4.5–7.3% of Qwen3's
   turns and on at most 0.3% of every other model's.
@@ -85,12 +90,12 @@ simplest query, one color, is 18% of their guesses and 45% of their first guesse
 it (at most 5% of guesses, OLMo). Two-color guesses are more common than in people in every model except Qwen3-32B.
 
 **Capability** (`capability` in `b1_summary.json`; descriptive). Among the models that pass the solve-rate rule,
-the signature effect falls as query quality rises (gpt-oss 0.23, Haiku −0.56, Opus −0.79), and none shows the
-human pattern. A human-sized effect appears only below the rule, in the two models that solve some games (Qwen3-32B,
-whose query quality is closest to people's, 0.686 vs. 0.652, and Phi-4), and not in OLMo-2-32B, which almost
-never solves. This is the pattern the plan predicted (human-like at intermediate capability, none for models that
-mostly guess or that approach the ideal player), but it rests on point estimates from models outside the rule, so it
-is not tested here. B1b's per-decision advantage of the bounded model shows no trend with capability (gpt-oss
+the signature effect falls as query quality rises, on the raw contrast (gpt-oss 0.23, Haiku −0.56, Opus −0.79) and
+with Study A's control (0.99, 0.05, −0.10; B1, exploratory, below). Below the rule, Qwen3-32B (whose query quality
+is closest to people's, 0.686 vs. 0.652) and Phi-4 are slower after Max-EIG histories, but the size of their effect
+depends on the score of an unsolved game, and OLMo-2-32B almost never solves. The plan predicted human-like effects
+at intermediate capability and none for models that mostly guess or approach the ideal player. Six models that
+differ in family, size and reasoning setting, three of them below the rule, cannot test this. B1b's per-decision advantage of the bounded model shows no trend with capability (gpt-oss
 0.159, Haiku 0.364, Opus 0.160, converged fits).
 
 **Aid arm** (`aid_arm_T3` in `b1_summary.json`): Qwen3-32B under T3 (structured constraint checking) on the same
@@ -373,6 +378,12 @@ two error rates: ν_x for ruling out a code the clue allows and ν_r for keeping
     people do. Every model's free play reports the structure of its queries (colors per guess, first guesses; the
     free-play table). The Experiment 2-style choice between a simpler and a more informative query was run only
     for the depth model, Qwen3-32B (Native question choice).
+15. **Examples in the prompt.** The rules explain feedback with the secret 1122 (guess 1213), and the answer
+    format shows the code 1234 (`mastermind/prompts.py`). Most models open free play with one of them (first
+    guesses in `b1/<model>_free_T0.jsonl`): gpt-oss-120b opens with 1122 in all 100 games, Claude Opus 5.5 in 96,
+    OLMo-2-32B in 91, Claude Haiku 5.5 in 68 and Phi-4 in 53; Qwen3-32B opens with 1234 in 91 (Phi-4 in 36). The
+    models' first guesses may therefore reflect the examples. No model's first guess uses a single color, except
+    one of Haiku's.
 
 Bootstrap resamples that ran past their time limit on the cluster were rerun with the same seeds; every summary
 uses all of its resamples (200 refits per B1b fit, 1,000 refits for the B3 calibration bootstrap).

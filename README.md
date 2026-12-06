@@ -16,7 +16,8 @@ Mastermind (256 codes), where ideal Bayesian inference is exact.
    predict how the aid changes the usefulness of each question.
 
 This repository contains all three studies. Study C's confirmation test was preregistered: the analysis plan and
-prediction lock in `prereg/` were committed and registered on OSF before any confirmation data were collected.
+prediction lock in `prereg/` were committed and registered on OSF (https://osf.io/a4mhn) before any confirmation
+data were collected.
 
 ## Main results
 
@@ -29,10 +30,18 @@ prediction lock in `prereg/` were committed and registered on OSF before any con
   model is smaller than reported (mean ΔAIC 27.8 vs. 72.3).
 
 **Study B** (`results/study_b/README.md`)
-- **B1:** people need 1.29 [0.29, 2.28] (resampling starting positions) more guesses after informative but complex histories than after simple ones.
-  None of the models that solve at least half their games (gpt-oss-120b, Claude Haiku 5.5, Claude Opus 5.5) shows
-  this (−0.79 to 0.23); Haiku and Opus are faster after them, like the ideal player. Two weaker models show the
-  human direction descriptively.
+- **B1:** people need 1.29 [0.29, 2.28] more guesses after informative but complex histories than after simple
+  ones (resampling starting positions). On this planned measure, none of the models that solve at least half their
+  games (gpt-oss-120b, Claude Haiku 5.5, Claude Opus 5.5) shows the effect (−0.79 to 0.23). But the measure also
+  counts the advantage complex histories give every player: they leave fewer codes, so the ideal player (a greedy
+  maximum-EIG player) is 0.59 guesses faster after them. With Study A's control for this (exploratory, chosen after
+  these results were seen), people need 2.41 [1.21, 3.61] extra guesses, gpt-oss-120b 0.99 [0.50, 1.49] (0.41 of
+  people's effect), and Haiku (0.05) and Opus (−0.10) none, like the ideal player (−0.19). Qwen3-32B and Phi-4 are
+  slower after complex histories too, but they leave most games unsolved, so only the direction is read.
+- **Interpretable queries:** people's simplest query, one color, is 18% of their free-play guesses and 45% of their
+  first guesses; every model uses it in at most 5% of its guesses.
+- **Capability** (descriptive): the effect tends to be smaller in models whose free-play queries are closer to the
+  ideal player's, but six models that differ in family, size and reasoning setting do not support a trend claim.
 - **B1b:** the bounded model fits these models' free play best, but its advantage over the ideal observer is far
   smaller than in people (0.16–0.36 per decision against a human median of 1.49; for Opus the margin depends on
   the representation cache).
@@ -52,14 +61,16 @@ prediction lock in `prereg/` were committed and registered on OSF before any con
     rivals; every point estimate favors the rival.
   - Across 360 pairs in 120 fresh families, the aid's effect varies beyond sampling noise, but no predictor
     anticipates it.
-- **C-b (H4, preregistered): not supported.** The model's own question choices do not follow the aid's change in
-  usefulness (slope −0.63 [−2.50, 1.32]).
+- **C-b (H4, preregistered): not supported.** The model's own question choices show no sign of following the aid's
+  change in usefulness (slope −0.63 [−2.50, 1.32]). Both measures are noisy, so a modest link cannot be excluded.
 - **Design check (post hoc).** The confirmation data were noisier than the power analysis assumed (realized power
-  about 0.50 at the planned smallest effect, not 0.86). Even so, the point estimates point away from the
-  hypotheses.
+  about 0.50 at the planned smallest effect, not 0.86). A post hoc check on order alone, with power 0.98, finds that
+  no predictor orders the pairs by the aid's effect (fitted model: r = −0.10 [−0.25, 0.06]), so the H3 null is
+  informative.
 
 **Primary tests across studies** (`results/README.md`): Holm across B1, B3 and C-b. Only Haiku's and Opus's B1
-effects are significant, and they go in the ideal player's direction, not the human one.
+effects are significant, and they go in the ideal player's direction, not the human one; with Study A's control
+(exploratory) neither differs from zero.
 
 ## What the proposal set out to do, and where it is
 
@@ -70,24 +81,24 @@ proposed; ◐ done with a stated limit.
 |---|---|---|---|
 | A1 | Use the released Mastermind data from three experiments | ✓ | `results/study_a/README.md`, Behavior (E1, E2, E3) |
 | A2 | Reproduce: people solve games faster after simpler guesses | ✓ | Study A, Behavior (E1 regression and signature effect) |
-| A3 | Reproduce: people choose simpler, less informative queries | ✓ | Study A, Behavior (E2) |
+| A3 | Reproduce: people choose simpler, less informative queries | ◐ | Study A, Behavior (E2). Descriptive only: 33 of the 40 people's data were released |
 | A4 | Reproduce the free-play comparison of the bounded model with noisy-inference and ideal-observer accounts | ✓ | Study A, Model comparison (both fitting procedures, held-out people, recovery) |
 | B1 | Open-weight models across capabilities, possibly proprietary ones | ✓ | `results/study_b/README.md`, Models (four open-weight, two proprietary) |
 | B2 | Continue games from the participants' starting positions, after informative but complex and after simpler guesses | ✓ | Study B, B1 |
 | B3 | Play full games, each guess scored against the ideal Bayesian player | ✓ | Study B, B1 free play (EIG and V* of every guess relative to the best) |
 | B4 | Fit the same human model to their play and compare it with the rival accounts by AIC | ◐ | Study B, B1b. Fitted for the three models that solve at least half their games; the rule was set after the solve rates were seen (Departures, item 2) |
-| B5 | Compare the fitted parameters with people's | ✓ | Study B, B1b (α and ΔAIC per decision placed among the 39 people) |
-| B6 | Do the models play better after simpler guesses, as people do? | ✓ | Study B, B1 |
+| B5 | Compare the fitted parameters with people's | ◐ | Study B, B1b (α and ΔAIC per decision placed among the 39 people). For gpt-oss and Haiku the fitted parameters sit at their limits, so the comparison rests on ΔAIC per decision |
+| B6 | Do the models play better after simpler guesses, as people do? | ✓ | Study B, B1 (planned measure) and B1, exploratory (with Study A's control) |
 | B7 | Do they prefer interpretable queries, as people do? | ◐ | Query structure in every model's free play; the Experiment 2-style choice only for Qwen3-32B (Departures, item 14) |
-| B8 | How these patterns change with capability | ✓ | Study B, Capability (descriptive) |
+| B8 | How these patterns change with capability | ◐ | Study B, Capability. Descriptive only: six models that differ in family, size and reasoning setting |
 | B9 | One model in depth: probes of which codes are still possible | ✓ | Study B, B2 (Qwen3-32B) |
 | B10 | Compare exact-inference, noisy-evidence and representational-approximation accounts | ✓ | Study B, B3 |
 | B11 | Parameter and model recovery | ✓ | Study B, B3 recovery (planned design and fitted values) |
 | C1 | A structured aid that checks candidate codes against each clue step by step | ✓ | `results/study_c/README.md` (T3) |
 | C2 | Compare it with standard and length-matched prompts; measure how it changes evidence use | ✓ | Study C, C-a |
 | C3 | Usefulness: the probability that the model names the secret after a question's answer | ✓ | Study C, C-c Measure |
-| C4 | Do the model's own choices shift toward the questions the aid makes more useful? | ✓ | Study C, C-b (H4) |
-| C5 | Can the fitted models predict how the aid changes each question's usefulness on held-out states, preregistered, against difficulty baselines? | ✓ | Study C, C-c (H3); `prereg/` (OSF) |
+| C4 | Do the model's own choices shift toward the questions the aid makes more useful? | ✓ | Study C, C-b (H4). Both measures are noisy (split-half reliability of Γ 0.30) |
+| C5 | Can the fitted models predict how the aid changes each question's usefulness on held-out states, preregistered, against difficulty baselines? | ◐ | Study C, C-c (H3); `prereg/` (OSF a4mhn). Realized power about 0.50, not the planned 0.86 (design check); a post hoc check on order alone had power 0.98 |
 
 ## Repository layout
 
