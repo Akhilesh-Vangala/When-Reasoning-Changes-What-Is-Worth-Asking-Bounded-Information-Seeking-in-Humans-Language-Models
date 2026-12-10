@@ -29,6 +29,9 @@ archive/
 # cache search chains (large; kept on the cluster)
 data/model_cache/search*/
 
+# vector copies of the figures (the PNGs are tracked)
+results/figures/*.pdf
+
 # partial files from split B1 runs (the assembled file is the result)
 results/study_b/b1/shards/
 # format pilots before the B1 runs (not used in any result)

@@ -57,9 +57,10 @@ sbatch --gres=gpu:l40s:2 --mem=96G $G qwen3-32b experiments/study_c/cap_pilot.py
 ```
 The confirmation run is in `experiments/study_c/README.md`.
 
-The language-model client waits up to 4 hours for a reply and never retries on its own (`mastermind/llm.py`). An
-earlier version timed out at 600 s and retried silently; a timeout aborts the request on the server, so on a busy
-node long replies were redrawn until a short one finished. Every cached reply records its total time
+The language-model client waits up to 4 hours for a reply; the SDK's own retries are off, and the client retries a
+failed call (a server error or a timeout) up to 4 times, logging each retry (`mastermind/llm.py`). An earlier
+version timed out at 600 s and retried silently; a timeout aborts the request on the server, so on a busy node long
+replies were redrawn until a short one finished. Every cached reply records its total time
 (`duration_s`); an audit of all of them found redrawn replies only in Qwen3-32B's B1 game play and in a first cap
 pilot. Both were set aside and rerun from scratch with the corrected client.
 The Claude models run from a workstation (`screen_models.py` and `play_games.py` with `--model claude-haiku-5-5`
@@ -79,6 +80,9 @@ sbatch --array=0-9 $S experiments/study_b/fit_llm_human_models.py fit --model <m
 sbatch --array=0-199 $S experiments/study_b/fit_llm_human_models.py fit --model <model> --boot @TASK@ [--procedure converged]
 python experiments/study_b/fit_process_models.py fit --model qwen3-32b --condition T0                              # B3 fits (local)
 sbatch --array=0-99 $S experiments/study_b/fit_process_models.py boot --model qwen3-32b --condition T0 --rep @TASK@0 --count 10
+#   C-a: the same fit and boot for c = T1, T2, T3 (resample r uses the same seed, so the same families, in every condition)
+python experiments/study_b/fit_process_models.py fit --model qwen3-32b --condition c
+sbatch --array=0-99 $S experiments/study_b/fit_process_models.py boot --model qwen3-32b --condition c --rep @TASK@0 --count 10
 sbatch --array=0-19 $S experiments/study_b/recover_process_models.py run --rep @TASK@                            # B3 recovery
 sbatch --array=0-49 $S experiments/study_b/recover_process_models.py run --rep @TASK@ --fitted qwen3-32b_T0       # ... at the fitted values
 ```
@@ -91,4 +95,7 @@ python experiments/study_b/recover_process_models.py refit_m3                   
 python experiments/study_b/recover_process_models.py refit_m3 --fitted qwen3-32b_T0          # ... and at the fitted values
 python experiments/study_b/fit_process_models.py product_rule --model qwen3-32b --condition T0   # product-rule check of the observation model
 ```
-Every summary is then regenerated locally with `bash experiments/reproduce_summaries.sh`.
+Then `bash experiments/reproduce_summaries.sh` regenerates locally every summary and figure computed from the saved
+records and fits. The outputs of the model runs (screening, cap pilot), of the reply-time audit, and of the fits and
+refits listed above are its inputs, and so are Study C's calibration, power simulation and lock (see
+[`experiments/study_c/README.md`](../study_c/README.md)); it does not rerun them.

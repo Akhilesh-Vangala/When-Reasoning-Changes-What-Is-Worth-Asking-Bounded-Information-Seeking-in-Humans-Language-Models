@@ -1,0 +1,3 @@
+# Check out every file with its exact committed bytes. prereg/prediction_lock.json stores SHA-256 hashes of files in
+# this repository, so line endings must never be converted (for example by Git for Windows' core.autocrlf).
+* -text

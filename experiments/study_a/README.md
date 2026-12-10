@@ -6,11 +6,21 @@ Reproduction of Cheyette et al. (2025) from their released data (see `data/human
 | Script | Does | Writes |
 |---|---|---|
 | `e1_reproduction.py` | Experiment 1: extracts the starting positions people saw and reproduces the behavioral result | `data/stimuli/e1_stimuli.json`, `e1_reproduction.json` |
-| `e2_descriptive.py` | Experiment 2 forced choice, descriptive | `e2_descriptive.json` |
+| `e2_descriptive.py` | Experiment 2 forced choice, descriptive (the regressions of the authors' R script) | `e2_descriptive.json` |
 | `e3_reproduction.py` | Experiment 3 free play: solve rate, guesses, information per guess, benchmarks | `e3_reproduction.json` |
-| `build_cache.py` | rebuilds the bounded model's representation cache (conservative; symmetric variant for Study B; `--rep 2` for an independent replicate) | `data/model_cache/` |
-| `fit_human_models.py` | fits the unbounded, leaky and bounded models to each participant and compares them; held-out, early/late, cache-seed and wider-limit checks | `e3_fits*/`, `e3_model_comparison*.json`, `e3_heldout*.json`, `e3_game_index_halves*.json`, `e3_cache_seed*.json` |
-| `recover_human_models.py` | model and parameter recovery at the Experiment 3 sample size | `e3_recovery*/`, `e3_recovery_summary*.json` |
+| `build_cache.py` | rebuilds the bounded model's representation cache (`search`, `aggregate`; conservative by default; `--variant symmetric` for M2s in Studies B and C; `--rep 2` for an independent replicate) | `data/model_cache/` (`.npz`, `_expressions.json`, `_manifest.json`) |
+| `fit_human_models.py` | fits the unbounded, leaky and bounded models to each participant and compares them (`fit`, `summarize`); all-games (`--include-unsolved`), held-out (`heldout`), early/late (`halves`), cache-seed (`cache_seed`) and wider-limit checks | `e3_fits*/`, `e3_model_comparison*.json`, `e3_heldout*.json`, `e3_game_index_halves*.json`, `e3_cache_seed*.json` |
+| `recover_human_models.py` | model and parameter recovery at the Experiment 3 sample size (`run`, `summarize`) | `e3_recovery*/`, `e3_recovery_summary*.json` |
 
-Each fitting script takes `--procedure greedy` (the paper's search, the reproduction) or `--procedure converged`
-(the primary results); outputs of converged fits end in `_converged`. Usage is in each script's docstring.
+Each fitting script takes `--procedure greedy` (the paper's search, the reproduction; the default) or
+`--procedure converged` (the primary results); outputs of converged fits end in `_converged`. `fit_human_models.py`
+also takes `--procedure wide` (converged fits with wider parameter limits, a sensitivity check; outputs end in
+`_converged_wide`). In `fit_human_models.py`, converged fits start from the greedy fits of the same data, so the
+greedy fits run first; `recover_human_models.py --procedure converged` simulates from the converged fits, so it
+runs after them. Usage is in each script's docstring. Which folder holds which fits is mapped in the Files section of
+[`results/study_a/README.md`](../../results/study_a/README.md#files).
+
+The cache search, the per-person fits and the recovery runs are cluster jobs (job scripts and commands in
+[`experiments/hpc/README.md`](../hpc/README.md)). `bash experiments/reproduce_summaries.sh` reruns the three
+behavior scripts and the summary steps of the two fitting scripts (`summarize`, `heldout`, `halves`, `cache_seed`)
+from the saved fits; it does not rebuild the cache or refit.

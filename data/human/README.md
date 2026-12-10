@@ -3,7 +3,8 @@
 The human data are not included in this repository. They are the public release accompanying
 Cheyette, Callaway, Bramley, Nelson & Tenenbaum (2025), *Representational constraints shape human
 information-seeking* (PsyArXiv, doi 10.31234/osf.io/w4b3y), on OSF (project `vjrqu`). No license is
-stated, so the files are linked rather than redistributed.
+stated, so the files are linked rather than redistributed. They are not covered by this repository's MIT
+[license](../../LICENSE).
 
 Download the OSF project and place it at `data/human/cheyette2025_osf_vjrqu/`. The scripts read:
 

@@ -7,6 +7,65 @@ people, are from the author-hosted version of the paper, as the PsyArXiv preprin
 in the top-level README). `bash experiments/reproduce_summaries.sh`
 regenerates them from the saved fits; the scripts are listed in `experiments/study_a/README.md`.
 
+## Summary
+
+The three human models are the unbounded model (the ideal observer: exact Bayesian inference), the leaky model
+(noisy inference) and the bounded model (the bounded-representation model). Converged fits are the primary results;
+the paper's greedy search is the reproduction (Model comparison, below). Every number here is repeated from a row
+below, which names its file.
+
+- **E1: reproduces.** People need more guesses after Max-EIG (informative but complex) histories than after Simple
+  ones (the paper's regression, Simple minus Max-EIG with initial entropy as a covariate): B = −2.31,
+  t(283) = −5.92 (paper −2.29, −5.89).
+- **E3 behavior: reproduces.** Solve rate 0.864 (paper 0.86) and 7.72 guesses to solve (paper 7.5), from the same
+  39 cleaned participants; the gap in guesses is listed under Discrepancies, item 1.
+- **E2: descriptive only, on the 33 of 40 people whose data were released.** The published coefficients reproduce:
+  easy choices become more common over the session (logit slope 0.136 per game; paper 0.14) and predict solving
+  (logit slope 1.79; paper 1.79).
+- **Model comparison (converged fits, primary): the ranking reproduces; the margin over the leaky model is
+  smaller.** The bounded model is the better fit for 33 of 39 people (34 with the paper's search, which gives the
+  paper's 37 when unsolved games are included). The unbounded model is never the best in-sample fit. The mean
+  ΔAIC over the leaky model is 27.8, against the paper's 72.3, and 16.1 with wider parameter limits.
+- **Held-out people (converged fits, primary).** The bounded model predicts new people better than the leaky model
+  (402 [110, 692] in total log likelihood); with the paper's search the interval includes 0. Person by person, it
+  predicts best for only 20 of 39 (leaky 13, unbounded 6).
+- **Main caveat (sensitivity): the representation cache is rebuilt.** The authors' cache is unreleased, so this
+  repository rebuilt it from the paper's Methods
+  ([`build_cache.py`](../../experiments/study_a/build_cache.py); settings the paper does not give are in each
+  cache's [manifest](../../data/model_cache/README.md)). With a second, independently rebuilt cache, the converged
+  result moves: the bounded / leaky / unbounded model is the better fit for 29 / 10 / 0 people instead of
+  33 / 6 / 0, and the mean ΔAIC over leaky is 22.8 instead of 27.8 (bounded AIC r = 0.996 across caches;
+  `e3_cache_seed_converged.json`). The ranking holds, but the results depend modestly on the rebuilt cache. The
+  second cache uses the same search settings with new seeds, so it shows only the search's randomness; how far the
+  authors' unreleased cache differs is unknown and may explain part of the gap from the paper's 72.3
+  (Discrepancies, item 2).
+- **Drift and parameter limits (sensitivity).** People change over the session: the static bounded fit explains
+  later games better (+0.076 log likelihood per decision per game), and separate fits to games 1–5 and 6–10 are
+  better for 29 of 39 people. Many fitted parameters sit at their limits, so they are not read on their own; people
+  and models are compared on ΔAIC per decision.
+- **Recovery (check): the bounded and leaky models are the pair most often confused.** The converged procedure
+  recovers each model for 74–87% of simulated people; 7 of 39 bounded data sets come back as leaky, and 5 of 39
+  leaky data sets as bounded.
+
+## Files
+
+The fit folders hold one `participant_NN.json` per person (39). Names without `_converged` use the paper's greedy
+search. Each `_converged` fit folder starts from the greedy fits of the same data (the sensitivity folders also
+start from the person's primary converged fit); `e3_recovery_converged/` instead simulates from
+`e3_fits_converged/`, and each refit starts from its own greedy search of the simulated data. Study B's B1b
+compares the language models with these people's fits in `e3_fits[_converged]/` (and
+`e3_fits_cacherep2_converged/` for its cache check).
+
+| Folder | Role | Summarized in |
+|---|---|---|
+| [`e3_fits_converged/`](e3_fits_converged/) | **primary**: converged fits of the three models, solved games | `e3_model_comparison_converged.json`, `e3_heldout_converged.json` |
+| [`e3_fits/`](e3_fits/) | reproduction: the same fits with the paper's greedy search | `e3_model_comparison.json`, `e3_heldout.json` |
+| `e3_fits_with_unsolved[_converged]/` | sensitivity: the three models fitted to all games, unsolved included | `e3_model_comparison_with_unsolved[_converged].json` |
+| `e3_fits_early[_converged]/`, `e3_fits_late[_converged]/` | sensitivity: the bounded model fitted to games 1–5 and 6–10 separately | `e3_game_index_halves[_converged].json` |
+| `e3_fits_cacherep2[_converged]/` | sensitivity: the bounded model refitted with the independently rebuilt cache (`bounded_cache_v1_rep2`) | `e3_cache_seed[_converged].json` |
+| `e3_fits_converged_wide/` | sensitivity: converged fits of the three models with wider parameter limits | `e3_model_comparison_converged_wide.json` |
+| `e3_recovery[_converged]/` | recovery: each model simulates every person, and all three are refitted | `e3_recovery_summary[_converged].json` |
+
 ## Behavior
 
 | Measure | Ours | Paper | File |
@@ -18,7 +77,7 @@ regenerates them from the saved fits; the scripts are listed in `experiments/stu
 | E1 Max-EIG histories that leave exactly one code (ideal needs 1 guess) | people need 5.41 (the 44 solved of 46 games) | (not reported) | `e1_reproduction.json` |
 | E1 Max-EIG minus Simple, unsolved = 16, clustered by person | 1.29 [0.29, 2.29] | | `e1_reproduction.json` |
 | … controlling for supplied guesses and log2 codes remaining | **2.41 [1.34, 3.48]** | | `e1_reproduction.json` |
-| E2 (descriptive only; 33 of 40 people released) | easy choices rise from 0.39 (game 1) to 0.69 (game 10); easy choices predict solving (logit slope 1.79 [0.95, 2.63]) and fewer guesses (−3.84 [−5.15, −2.52]) | same direction (authors' R script) | `e2_descriptive.json` |
+| E2 (descriptive only; 33 of 40 people released; the regressions of the authors' R script) | easy choices rise from 0.39 (game 1) to 0.69 (game 10) (logit slope per game 0.136 [0.092, 0.180]); easy choices predict solving (logit slope 1.79 [0.95, 2.63]) and fewer guesses (−3.84 [−5.15, −2.52]) | slope per game 0.14; solving 1.79; fewer guesses (no coefficient given) | `e2_descriptive.json` |
 | E3 sample after cleaning | 39 people, 390 games | 39 | `e3_reproduction.json` |
 | E3 solve rate | 0.864 | 0.86 | `e3_reproduction.json` |
 | E3 guesses to solve | **7.72** (SD 3.16) | **7.5** | `e3_reproduction.json` |
@@ -29,6 +88,11 @@ regenerates them from the saved fits; the scripts are listed in `experiments/stu
 | Guesses still possible given earlier feedback | 0.31 | | `e3_reproduction.json` |
 | Guesses using 1 / 2 / 3 / 4 colors: people vs. ideal player | 0.18 / 0.21 / 0.42 / 0.18 vs. 0.004 / 0.25 / 0.66 / 0.08 | | `e3_reproduction.json` |
 | First guesses using a single color | 0.45 | | `e3_reproduction.json` |
+
+E2: the two regressions are the ones in the authors' `Experiments/E2/mainAnalyses.R` (OSF release): choosing the
+easy guess on game number (logistic, every forced choice), and solving on the share of easy choices in a game (logistic, one row per game). Our intervals are
+clustered by person; the paper gives plain GLM tests. The result stays descriptive, since only 33 of the 40 people's
+data are released.
 
 ## Model comparison (E3, solved games, per participant)
 

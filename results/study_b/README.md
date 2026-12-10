@@ -1,7 +1,56 @@
 # Study B: language models on the human paradigm
 
 Every number below is read from the JSON file named in its row. `bash experiments/reproduce_summaries.sh`
-regenerates all of them from the saved records and fits; the scripts are listed in `experiments/study_b/README.md`.
+regenerates every summary computed from the saved records and fits; the scripts are listed in
+`experiments/study_b/README.md`. The records and fits themselves, the screening summaries, the product-rule check and
+the rerun audit (Departures, item 13) are inputs, not outputs, of that script; the commands that made them (for the
+audit, a description) are in [`experiments/hpc/README.md`](../../experiments/hpc/README.md).
+
+"The plan" below means the project's detailed design document: an internal document written before the runs, not
+released.
+
+## Summary
+
+- **B1, the human signature (planned; primary, Holm across B1, B3 and H4).** People need 1.29 [0.29, 2.28] more
+  guesses after informative but complex (Max-EIG) histories than after Simple ones. Claude Haiku 5.5 (−0.56) and
+  Claude Opus 5.5 (−0.79) are faster after them, like the ideal player (−0.59): Holm-significant, in the ideal
+  player's direction, not the human one. gpt-oss-120b (+0.23 [−0.23, 0.69]) is neither reliably slower nor reliably
+  different from people (−1.07 [−2.16, 0.03]): inconclusive, not absent.
+  [B1](#b1-the-human-signature-effect-b1_summaryjson)
+- **B1 with Study A's controls (exploratory, post hoc).** People 2.41 [1.21, 3.61] (clustered by position; Study
+  A's person-clustered interval is [1.34, 3.48]); gpt-oss 0.99 [0.50, 1.49], 0.41 [0.19, 0.98] of people's effect;
+  Haiku 0.05 and Opus −0.10, near the ideal player (−0.19) and a player that ignores the history (0.14).
+  [B1, exploratory](#b1-exploratory-the-effect-with-study-as-controls-b1_controlledjson)
+- **Models below the solve-rate rule (descriptive).** Qwen3-32B and Phi-4 are worse after complex histories mainly
+  by failing to solve: the direction is robust, the size is not identified (it depends on scoring an unsolved game
+  as 16). OLMo-2-32B almost never solves, so its estimate is uninformative. Capability is descriptive only: six
+  models that differ in family, size and reasoning setting.
+  [B1, exploratory](#b1-exploratory-the-effect-with-study-as-controls-b1_controlledjson)
+- **What the models ask (descriptive).** Capable models ask more informative queries than people (EIG relative to
+  the best query 0.85–0.94 vs. 0.65). They rarely use people's simplest, single-color queries: 18% of people's
+  guesses vs. at most 5% of any model's; after the first guess, 15% vs. at most 5% (post hoc). Models' first
+  guesses largely copy the prompt's example codes (1122, 1234).
+  [Free play, under B1](#b1-the-human-signature-effect-b1_summaryjson)
+- **B1b, the human models fitted to model free play (planned; outside the Holm family).** With converged fits
+  (primary) the bounded model has the lowest AIC for gpt-oss, Haiku and Opus, but its edge over the leaky
+  (noisy-inference) model is not reliable for gpt-oss and Haiku; with the paper's greedy search the unbounded
+  (ideal-observer) model fits gpt-oss and Haiku best. Either way the bounded model's advantage over the unbounded
+  model is far smaller than in people (converged: 0.16–0.36 per decision vs. people's median 1.49), and Opus's
+  margin depends on the representation cache. Only the three models that pass the solve-rate rule were fitted.
+  [B1b](#b1b-the-human-models-fitted-to-model-free-play-b1b_model_t0_convergedjson)
+- **B2 and B3, how Qwen3-32B uses evidence (planned).** Noisy evidence use beats exact inference (M2s − M0 = 429
+  [333, 515] on held-out families), but no structured account is reliably better than plain noise (planned B3 test,
+  M2s − M1 = 4.5 [−1.2, 10.9], Holm p 0.21). Errors are mostly over-exclusion (false exclusion 0.57 with several
+  clues). At Qwen3's fitted values the human-style conservative approximation (M2c) cannot be distinguished from M1
+  (recovered as itself 0.12). The two-rate model M1a (exploratory) passed a pre-stated test on fresh families,
+  resting on their single-clue probes; its over-exclusion may partly reflect a reporting criterion.
+  [B2 and B3](#b2-and-b3-how-the-depth-model-uses-evidence-qwen3-32b-t0),
+  [M1a](#exploratory-not-in-the-proposal-two-error-rates-per-clue-m1a)
+- **Native question choice (Qwen3-32B, descriptive).** In an Experiment 2-style contrast on our states (not
+  Experiment 2's pairs; each choice a fresh call with no feedback), Qwen3 chose the simpler query in 0.31 of
+  choices. Query structure, EIG and V* each beat side bias but cannot be separated here (the more complex query never
+  has the lower EIG or V*). No relation to its own measured usefulness, a noisy measure, is detectable.
+  [Native choice](#native-question-choice-qwen3-32b-t0)
 
 ## Models
 
@@ -54,9 +103,11 @@ player is faster after Max-EIG histories (−0.59).
 | Claude Opus 5.5 | −0.79 [−1.07, −0.51] | −0.20 | −0.785 [−1.07, −0.50] | −2.08 [−3.11, −1.03] | −0.61 [−2.37, −0.29] | +1.20 (p < 0.001) | 1.02 |
 | Ideal player | −0.59 | 0 | | | | | 1 |
 
-- **On this measure, no eligible model shows the human signature.** People are slower after informative but
-  complex histories; Haiku and Opus are faster after them, like the ideal player; gpt-oss lies between (its
-  difference from people, −1.07 [−2.16, 0.03], just includes 0). This raw contrast includes the advantage Max-EIG
+- **On this measure, Haiku and Opus go the ideal player's way, and gpt-oss is inconclusive.** People are slower
+  after informative but complex histories; Haiku and Opus are faster after them, like the ideal player (Holm p 0.007
+  and < 0.001 in the planned test, `results/primary_tests.json`: significant in the ideal player's direction, not
+  the human one). gpt-oss is neither reliably slower (Holm p 0.69) nor reliably different from people (−1.07
+  [−2.16, 0.03] just includes 0): inconclusive, not absent. This raw contrast includes the advantage Max-EIG
   histories give every player; with Study A's control (exploratory; B1, exploratory, below), gpt-oss shows part of
   the human cost and Haiku and Opus none. On histories that leave a single code, people need 5.87 guesses, the
   models 1.02–2.49. Ratios between effects of opposite sign (Haiku, Opus) carry little meaning.
@@ -64,11 +115,12 @@ player is faster after Max-EIG histories (−0.59).
   guesses), so for them 16 is an imputed value, not a count. Over solved games only, people's effect is 1.58 (models:
   gpt-oss 0.14, Haiku −0.56, Opus −0.79). The hazard check censors every unsolved game after its last guess.
 - **Models below the solve-rate rule** (descriptive: point estimates only, no intervals or tests). Qwen3-32B and
-  Phi-4 are slower after Max-EIG histories, the human direction: Max-EIG minus Simple 1.86 and 1.94 (over solved
-  games 0.97 and 2.18; hazard log odds −0.48 and −0.72), and they solve fewer games after them (Qwen3 0.414 vs. 0.564,
-  Phi-4 0.182 vs. 0.327). OLMo-2-32B almost never solves (free play 0.03; Max-EIG minus Simple 0.02). At these solve rates the measure mostly counts
-  unsolved games, which is why the rule keeps them out of inference. Their controlled estimates, and how these
-  depend on the score of an unsolved game, are in B1, exploratory, below.
+  Phi-4 are worse after Max-EIG histories, in the human direction, mainly by failing to solve: Max-EIG minus Simple
+  1.86 and 1.94 (over solved games 0.97 and 2.18; hazard log odds −0.48 and −0.72), and they solve fewer games
+  after them (Qwen3 0.414 vs. 0.564, Phi-4 0.182 vs. 0.327). OLMo-2-32B almost never solves (free play 0.03;
+  Max-EIG minus Simple 0.02). At these solve rates the measure mostly counts unsolved games, which is why the rule
+  keeps them out of inference. Their controlled estimates, and how these depend on the score of an unsolved game,
+  are in B1, exploratory, below.
 - **Invalid turns** (no valid guess after 2 re-asks): none for gpt-oss, Haiku, Opus, Phi-4 or OLMo; Qwen3-32B 7 of
   14,710 turns (4 after Max-EIG, 2 after no history, 1 after Simple). Re-asks were needed on 4.5–7.3% of Qwen3's
   turns and on at most 0.3% of every other model's.
@@ -87,18 +139,29 @@ guesses to solve over solved games only; EIG and V* of each guess relative to th
 | Claude Opus 5.5 | 1.00 | 3.69 | 2.623 | 0.683 | 0.942 | 0.885 | 0.005 / 0.393 / 0.463 / 0.138 | 0.00 |
 | Ideal player (256 secrets) | 1.00 | 3.56 | 2.825 | 0.793 | 1.00 | 0.998 | 0.004 / 0.254 / 0.659 / 0.082 | 0.00 |
 
-Rows are ordered by EIG relative to the best query (the `capability` section of `b1_summary.json`). People's
-simplest query, one color, is 18% of their guesses and 45% of their first guesses; every model almost never uses
-it (at most 5% of guesses, OLMo). Two-color guesses are more common than in people in every model except Qwen3-32B.
+Rows are ordered by EIG relative to the best query (the `capability` section of `b1_summary.json`). The capable
+models ask more informative queries than people (0.85–0.94 of the best query's EIG vs. 0.65). People's simplest
+query, one color, is 18% of their guesses; models rarely use it (at most 5% of any model's guesses, OLMo; under 1%
+for every other model). The first-guess column is not the comparison: models' first guesses largely copy the
+prompt's example codes 1122 and 1234 (Departures, item 15), while 45% of people's first guesses use one color.
+
+**Without first guesses** (post hoc, descriptive; [`b1_query_structure.json`](b1_query_structure.json), from
+`experiments/study_b/query_structure.py`, added after the B1 results were seen). After the first guess, one color
+is 15% of people's guesses and at most 5% of any model's (the highest is OLMo's; every other model and the ideal
+player under 1%), so the gap does not come from the openings. Over all guesses, two-color guesses are more common
+than in people in every model except Qwen3-32B, partly because most models open with 1122: after the first guess,
+gpt-oss, OLMo and Phi-4 still use more of them than people (0.30, 0.41 and 0.25 vs. 0.23), Haiku about as many
+(0.23), and Opus and Qwen3 fewer (0.18 and 0.13).
 
 **Capability** (`capability` in `b1_summary.json`; descriptive). Among the models that pass the solve-rate rule,
 the signature effect falls as query quality rises, on the raw contrast (gpt-oss 0.23, Haiku −0.56, Opus −0.79) and
 with Study A's control (0.99, 0.05, −0.10; B1, exploratory, below). Below the rule, Qwen3-32B (whose query quality
-is closest to people's, 0.686 vs. 0.652) and Phi-4 are slower after Max-EIG histories, but the size of their effect
-depends on the score of an unsolved game, and OLMo-2-32B almost never solves. The plan predicted human-like effects
-at intermediate capability and none for models that mostly guess or approach the ideal player. Six models that
-differ in family, size and reasoning setting, three of them below the rule, cannot test this. B1b's per-decision advantage of the bounded model shows no trend with capability (gpt-oss
-0.159, Haiku 0.364, Opus 0.160, converged fits).
+is closest to people's, 0.686 vs. 0.652) and Phi-4 are worse after Max-EIG histories, mainly by failing to solve,
+so the size of their effect depends on the score of an unsolved game, and OLMo-2-32B almost never solves. The plan
+predicted human-like effects at intermediate capability and none for models that mostly guess or approach the ideal
+player. Six models that differ in family, size and reasoning setting, three of them below the rule, cannot test
+this. B1b's per-decision advantage of the bounded model shows no trend with capability (gpt-oss 0.159, Haiku 0.364,
+Opus 0.160, converged fits).
 
 **Aid arm** (`aid_arm_T3` in `b1_summary.json`): Qwen3-32B under T3 (structured constraint checking) on the same
 positions, 1,320 games; descriptive, since Qwen3 is below the solve-rate rule. With the aid it solves fewer games
@@ -115,7 +178,10 @@ advantage (the ideal player is 0.59 guesses faster after them). Study A removes 
 number of supplied guesses and log2 of the codes they leave: people's 1.29 becomes 2.41. Here the same regression is
 fitted to every agent on the same 113 Simple and Max-EIG positions (unsolved = 16; standard errors clustered by
 position, so people's interval is wider than Study A's participant-clustered 2.41 [1.34, 3.48], which the script
-also reproduces). Script: `experiments/study_b/b1_controlled.py`.
+also reproduces). Script: `experiments/study_b/b1_controlled.py`. At a given number of supplied guesses the two
+conditions barely overlap in the codes left, so the estimate leans on the linear control in log2 codes left; the
+cubic control (gpt-oss 1.18, people 2.87), the fit without one-code positions (gpt-oss 0.94) and the two reference
+players (−0.19 and 0.14) check that reliance (`gpt_oss_robustness` and `reference` in `b1_controlled.json`).
 
 | | Raw (table above) | Controlled: extra guesses after Max-EIG [95% CI] | p | Hazard with the same controls: log odds of solving per turn after Max-EIG |
 |---|---|---|---|---|
@@ -137,7 +203,7 @@ also reproduces). Script: `experiments/study_b/b1_controlled.py`.
 - **Haiku and Opus show none.** Both are within 0.1 guesses of zero, and Opus is indistinguishable from the ideal
   player. Their faster play after Max-EIG histories in the table above is the advantage those histories give every
   player.
-- **Models below the solve-rate rule** (point estimates only). Qwen3-32B and Phi-4 are slower after Max-EIG
+- **Models below the solve-rate rule** (point estimates only). Qwen3-32B and Phi-4 are worse after Max-EIG
   histories, but they leave 51% and 75% of games unsolved, so the size depends on the score given to an unsolved
   game (unsolved = 16 / 20 / 25: Qwen3 3.39 / 4.37 / 5.59; Phi-4 3.74 / 4.96 / 6.48). Only the direction is read.
   OLMo-2-32B leaves 92% unsolved; its estimate is uninformative.
@@ -150,14 +216,18 @@ also reproduces). Script: `experiments/study_b/b1_controlled.py`.
 - **Capability** (descriptive). Across the six models, the controlled estimate is lower for models with better
   free-play queries (Spearman −0.83, exact p = 0.058 over all 720 orderings; by free-play solve rate −0.64,
   p = 0.20). Six models that differ in family, size and reasoning setting, three of them below the rule, do not
-  support a trend claim.
+  support a trend claim. The correlation is rank-based, and the ranks do not change when unsolved games are scored
+  16, 20 or 25 (`unsolved_scoring`); among the three eligible models the controlled estimate falls in the same order
+  as query quality rises. Its upper end is Qwen3-32B and Phi-4, whose high values reflect failures to solve.
 
 ## B1b: the human models fitted to model free play (`b1b_<model>_T0[_converged].json`)
 
-The three Study A models are fitted once to each eligible model's solved free-play games (one agent; each person's
-fit uses their solved games, 5 to 10, median 9, with 42 to 88 decisions, median 67), with the same likelihood,
-limits and procedures. For the comparison with people, ΔAIC is divided by the number of decisions, and the model is
-placed among the 39 per-person fits of the same procedure (percentile: share of people with a smaller value).
+Planned; not in the Holm family of primary tests. Only the three models that pass the solve-rate rule are fitted
+(Qwen3-32B, Phi-4 and OLMo-2-32B are not). The three Study A models are fitted once to each eligible model's solved
+free-play games (one agent; each person's fit uses their solved games, 5 to 10, median 9, with 42 to 88 decisions,
+median 67), with the same likelihood, limits and procedures. For the comparison with people, ΔAIC is divided by the
+number of decisions, and the model is placed among the 39 per-person fits of the same procedure (percentile: share
+of people with a smaller value).
 Intervals: 200 resamples of games. Blocks: the same fits on 10 blocks of 10 games (33 to 56 decisions), about one
 person's amount of data.
 
@@ -179,17 +249,20 @@ Paper's procedure:
 | Claude Opus 5.5 | 100 / 369 | bounded | 0.059 [0.025, 0.377] | 0.051 [0.016, 0.337] | 0.980 | 5 of 10 | 0.051 / 0.154 | 0.0151 [0.0079, 0.0393] (0.051) |
 | People (median of 39) | 5–10 solved games each | bounded for 34 | 1.220 | 0.826 | | | | 3.3414 |
 
-- **With converged fits, the bounded model is best for all three models, as for most people, but by far less.** Its
-  advantage over the unbounded (ideal-observer) model is 0.16–0.36 per decision against a human median of 1.49
-  (intervals above 0 for Haiku and Opus, −0.005 to 0.542 for gpt-oss): gpt-oss and Opus are below every person,
-  Haiku above 2 of 39. Its advantage over the leaky model (0.03–0.15) lies
-  in the lower part of the human range (percentiles 0.18–0.39); the interval excludes 0 for Opus and just includes
-  it for gpt-oss and Haiku. Opus's margins shrink to 0.03 and 0.02 with the replicate cache (Cache seed, below).
+- **With converged fits (primary), the bounded model has the lowest AIC for all three models, as for most people,
+  but by far less, and its edge over the leaky model is not reliable for gpt-oss and Haiku.** Its advantage over
+  the unbounded (ideal-observer) model is 0.16–0.36 per decision against a human median of 1.49 (intervals above 0
+  for Haiku and Opus, −0.005 to 0.542 for gpt-oss): gpt-oss and Opus are below every person, Haiku above 2 of 39.
+  Its advantage over the leaky model (0.03–0.15) lies in the lower part of the human range (percentiles
+  0.18–0.39); the interval excludes 0 for Opus and just includes it for gpt-oss and Haiku. Opus's margins shrink
+  to 0.03 and 0.02 with the replicate cache (Cache seed, below).
 - **With the paper's procedure, the unbounded model is best for gpt-oss and Haiku.** The converged fits of the same
   data reverse this: as in Study A, the greedy search stops early on the leaky and bounded models. Its
   3,000-evaluation cap (Study A, Discrepancies, item 2) binds for the pooled bounded fits of gpt-oss and Haiku, and
   for 191 and 154 of their 211 bounded fits (pooled, blocks and resamples; Opus 32 of 211, not the pooled fit;
   `evaluation_cap_reached` in `b1b_<model>_T0.json`). Opus is fitted best by the bounded model under both procedures.
+  Either way the bounded model's advantage over the unbounded model is far smaller than in people (paper's
+  procedure: −0.05 to 0.06 per decision against a human median of 1.22).
 - **Cache seed** (the Study A check; `b1b_<model>_T0_cache_seed_converged.json`). With the bounded model refitted on
   the independently rebuilt cache, it stays best for all three models. For gpt-oss and Haiku the best model and the conclusions
   do not change (0.181 and 0.363 per decision against unbounded, 0.062 and 0.028 against leaky). For Opus its advantage shrinks to 0.032
@@ -247,20 +320,24 @@ higher by 352–389). It predicts false exclusions of 0.24 / 0.39 / 0.51 for 1 /
 | M2s | representational approximation, symmetric cache | **12,814** | **−8,923** | α 0.0001 (lower limit), ν 0.42, ζ 0.11 |
 | M3 | clue retention (forgetting) | 13,236 | −9,260 | k0 2.80, k1 −1.72 (older clues kept less often), ζ 0.47 |
 
-M3 uses the corrected likelihood (`M3_corrected`; Departures, item 9).
+M3 uses the corrected likelihood (`M3_corrected`; Departures, item 9). M2s is the best planned model on both the
+calibration AIC and the held-out log likelihood (`best_aic` and `best_heldout` in `qwen3-32b_T0.json`), so the
+planned test compares the same model whether it is chosen on the calibration or the held-out families.
 
 - **Noisy evidence use beats reporting noise alone:** M2s minus M0 on held-out families 429 [333, 515]
   (family bootstrap, 80 families, 69 favor M2s); ΔAIC of M0 over M2s 573 on the calibration families, 95% interval
   [403, 763] across 1,000 resamples of them. Forgetting (M3) improves on M0 but stays far behind: M2s minus M3 on
   held-out families 337 [219, 443] (62 of 80), ΔAIC 421 [211, 652]; M3 is never best in a resample.
 - **The noisy-evidence models are close.** M2s minus M1 on held-out families 4.5 [−1.2, 10.9] (40 of 80 families
-  favor M2s); ΔAIC M1 − M2s 16.1 [−4.8, 41.3]; M2s has the lowest AIC in 92% of resamples, M1 in 6%, M2c in 2%. At
-  Qwen3's fitted values, none of 50 data sets generated by M1 (or M0, M2c, M3) gives M2s an AIC edge as large as the
-  observed 16.1, while 42% of those generated by M2s do, and 8% of those generated by the exploratory M1a
-  (`dAIC_M1_minus_M2s` in `process_recovery_fitted_qwen3-32b_T0_summary.json`). So on the calibration families the
-  symmetric approximation fits better than plain noise could produce; on the held-out families the difference is
-  not reliable. Its α is at the lower limit, where the grammar's simplicity carries no weight and only approximations
-  close to the exact clue keep weight (errors on codes that nearly fit or nearly break a clue), not simple rules.
+  favor M2s; the planned B3 test, Holm p 0.21, `results/primary_tests.json`); ΔAIC M1 − M2s 16.1 [−4.8, 41.3];
+  M2s has the lowest AIC in 92% of resamples, M1 in 6%, M2c in 2%. At Qwen3's fitted values, none of 50 data sets
+  generated by M1 (or M0, M2c, M3) gives M2s an AIC edge as large as the observed 16.1, while 42% of those
+  generated by M2s do, and 8% of those generated by the exploratory M1a (`dAIC_M1_minus_M2s` in
+  `process_recovery_fitted_qwen3-32b_T0_summary.json`). So on the calibration families the symmetric approximation
+  fits better than plain noise could produce; on the held-out families, where the planned test is made, it is not
+  reliably better than plain noise. Its α is at the lower limit, where the grammar's
+  simplicity carries no weight and only approximations close to the exact clue keep weight (errors on codes that
+  nearly fit or nearly break a clue), not simple rules.
 - **Related families.** Families are symmetry-distinct, but the same single clues recur across splits (26 of the 30
   single clues probed alone in the confirmation families were also probed alone in calibration), and 1 confirmation
   family shares a two-clue sub-history with a calibration family. On the multi-clue replies of the other 79
@@ -270,22 +347,27 @@ M3 uses the corrected likelihood (`M3_corrected`; Departures, item 9).
   with correlations 0.89–1.00 (`process_recovery_summary.json`). **At Qwen3's fitted values** (50 simulations each on
   the same items; planned models only, `process_recovery_fitted_qwen3-32b_T0_summary.json`): M0 0.80, M1 0.94, M2s
   0.98 and M3 1.00 are recovered, with their parameters (ν and ζ within 0.01; M3 k1 −1.72 recovered as −1.69), but
-  data generated by M2c come back as M1 (M2c 0.12): at these values M2c is M1.
+  data generated by M2c come back as M1 (M2c 0.12): at these values M2c cannot be distinguished from M1.
 
-Reading (as planned): the human account (M2c) does not transfer. Qwen3's evidence use is noisy, with errors in both
-directions that are more frequent after several clues than after one; among the planned models the symmetric approximation (M2s) fits best,
-a comparative boundary of the human account, but its edge over plain noise does not carry over reliably to held-out
+Reading: the human account (M2c) adds nothing beyond noise here; at Qwen3's fitted values it cannot be
+distinguished from M1. Qwen3's evidence use is noisy, with errors in both directions, mostly over-exclusion, that
+are more frequent after several clues than after one. Among the planned models the symmetric approximation (M2s)
+fits best, a comparative boundary of the human account, but it is not reliably better than plain noise on held-out
 families.
 
 ## Native question choice (Qwen3-32B, T0)
 
-`native_choice/qwen3-32b_T0.json`. 24 choice-calibration families, 2 pairs each (a simpler query, fewer distinct
-digits, against a more informative one: the contrast of the human Experiment 2), 8 choices per pair with the order
-randomized (no scores shown); 370 choices parsed, 14 not.
+`native_choice/qwen3-32b_T0.json`; descriptive. 24 choice-calibration families, 2 pairs each, 8 choices per pair
+with the order randomized (no scores shown); 370 choices parsed, 14 not. Each choice is a fresh call with no
+feedback: the model never sees the answer to the query it picked. The design is an Experiment 2-style contrast on
+our states, not Experiment 2's pairs. Each pair sets a query with at most two distinct digits against a more
+informative one with at least three, both drawn at random among the queries that cannot win at once
+(`experiments/study_b/usefulness_choice.py`); Experiment 2 offered people the most informative query against the
+bounded model's best option.
 
-- Qwen3 chooses the **simpler** query in **0.31** of choices (the first-listed query in 0.50). People in
-  Experiment 2 chose the easier query in 0.39 of their choices in the first game, rising to 0.69 in the tenth
-  (`study_a/e2_descriptive.json`).
+- Qwen3 chooses the **simpler** query in **0.31** of choices (the first-listed query in 0.50). People's
+  Experiment 2 choices ([`results/study_a/e2_descriptive.json`](../study_a/e2_descriptive.json)) were made between
+  differently built pairs, within games and with feedback, so the two shares are not directly comparable.
 - Readouts `P(choose A) = ε/2 + (1 − ε)·σ[b + β·(X(A) − X(B))]` (A listed first), fitted by maximum likelihood with
   |b| and |β| at most 50 per SD of the predictor difference, compared by held-out log likelihood (leave one family
   out) relative to side bias alone: query structure (choosing the more complex query) +27.3 [9.0, 45.4]; EIG +22.4
@@ -293,10 +375,10 @@ randomized (no scores shown); 370 choices parsed, 14 not.
   [−1.5, 33.7]; its own measured usefulness of the query −3.8 [−8.3, 0.4].
 - For EIG and for measured usefulness the likelihood keeps rising as β grows (β at the limit in 24 and 23 of the 24
   folds): the best readout is a step, always the query with the higher value apart from lapses.
-- Its choices follow informativeness and structure, not how useful a query actually is to it: in 29% of pairs the
-  simpler query was more useful to Qwen3 itself, and its own predicted usefulness is not reliably better than side
-  bias. In this pair design the more complex query never has the lower EIG or V*, so those predictors cannot be
-  separated from each other.
+- Query structure, EIG and V* each beat side bias, but in this pair design the more complex query never has the
+  lower EIG or V*, so the three cannot be separated from each other. No relation to its own measured usefulness is
+  detectable, although in 29% of pairs the simpler query measured as more useful to Qwen3 itself; measured
+  usefulness is a noisy measure. Its own predicted usefulness is not reliably better than side bias.
 
 ## Exploratory, not in the proposal: two error rates per clue (M1a)
 
@@ -316,6 +398,9 @@ two error rates: ν_x for ruling out a code the clue allows and ν_r for keeping
   40 families share a two-clue sub-history with a family of another split. On the multi-clue replies of the other
   35 families, M1a and M2s do not differ (2.0 [−19.4, 25.4]). The confirmation therefore rests on the single-clue
   probes: new answers to clue types already seen when M1a was formulated.
+- **Reading caveat.** M1a's over-exclusion may partly reflect a reporting criterion, a general lean toward answering
+  "ruled out", rather than clue-level errors: its symmetric lapse term leaves no place for such a lean, which would
+  be absorbed into the two clue-level rates, and the reserve test does not separate the two accounts.
 - The pre-stated test used frozen parameters, at which the old and corrected M3 likelihoods agree. M1a also beats
   the corrected M3 on the reserve families (305 [195, 412]; `M3_corrected_check`).
 - Recovery at the fitted values: M1a 1.00; data generated by M1a look like an M2s (33/50) or M1 (17/50) win when
@@ -330,26 +415,30 @@ two error rates: ν_x for ruling out a code the clue allows and ν_r for keeping
 2. **Solve-rate rule.** Added after the solve rates were seen, before any contrast was run (Rules, item 1). It
    leaves gpt-oss-120b, Claude Haiku 5.5 and Claude Opus 5.5 for inference; the depth model Qwen3-32B is reported
    descriptively in B1, so its aid arm is descriptive as well. The two models below the rule that solve some games
-   show the human direction descriptively (B1).
+   (Qwen3-32B, Phi-4) are worse after Max-EIG histories, mainly by failing to solve (descriptive; B1).
 3. **Panel.** Two of the admitted models are Claude models (one per family was planned), chosen to cover the
    standard and reasoning modes the plan asks for. Mistral-Small-24B failed the floor rule.
 4. **Decoding of the Claude models.** The API takes no sampling parameters, so their temperature is the provider
    default rather than the fixed 0.7 of the open-weight models; Opus 5.5 cannot switch thinking off and runs at low
    effort (`configs/model_registry.json`).
 5. **Not done:** the small probe-battery subset for the panel models, hand-coding of probe errors and difficulty
-   rivals in B3 (Rules, item 3).
+   rivals in B3 (Rules, item 3). Also departing from the plan: prompt paraphrases were not run; B1b is outside the Holm
+   family of primary tests (`results/primary_tests.json`); the one-code subset is reported as means only, without
+   intervals or tests; and the process models are compared by AIC and held-out log likelihood, with no held-out Brier
+   score or balanced accuracy per process model.
 6. **Added and labeled exploratory:** the two-rate model M1a, with its pre-stated confirmation on fresh families.
-7. **Native choice.** In the Experiment 2 pair design the more complex query is never the less informative one, so
-   EIG and V* cannot be separated as predictors of choice. The plan's "difficulty covariates" are not a separate
-   readout: the state's difficulty (codes remaining, number of clues) is the same for both queries of a pair, so it
-   cannot predict which one is chosen; a query's own difficulty enters through query structure, V* and the model's
-   measured usefulness. The readout parameters are bounded (|b|, |β| ≤ 50 per SD) because for some predictors the
-   likelihood keeps rising toward a step function.
+7. **Native choice.** In this Experiment 2-style pair design (not Experiment 2's pairs; Native question choice) the
+   more complex query is never the less informative one, so EIG and V* cannot be separated as predictors of choice.
+   The plan's "difficulty covariates" are not a separate readout: the state's difficulty (codes remaining, number
+   of clues) is the same for both queries of a pair, so it cannot predict which one is chosen; a query's own
+   difficulty enters through query structure, V* and the model's measured usefulness. The readout parameters are
+   bounded (|b|, |β| ≤ 50 per SD) because for some predictors the likelihood keeps rising toward a step function.
 8. **Several codes per reply (B2).** The plan asks about one code per call; the battery asks about up to 16 codes in
    one reply. The process models treat the judgments in a reply as independent given the clues, so AIC differences
    overstate the evidence; the family-bootstrap intervals allow for dependence within families.
 9. **M3 likelihood corrected.** The first version drew the kept-clue subset separately for every code judged
-   in a reply, while its simulator, like the plan ("exact over the 2^k kept subsets"), keeps one subset per reply.
+   in a reply, while its simulator, like the model's description in the `mastermind/process_models.py` docstring
+   ("exact over the 2^k kept subsets"), keeps one subset per reply.
    Every M3 result above uses the corrected likelihood (fit, 1,000 resamples, both recoveries). The pre-stated reserve
    test keeps its frozen parameters, at which the two versions agree (every clue kept).
 10. **Related families.** Families are symmetry-distinct and split by family, but the same single clues recur across
@@ -362,30 +451,38 @@ two error rates: ν_x for ruling out a code the clue allows and ν_r for keeping
     fields of later records; their settings are those in the registry, which their screening records also carry.
     Records keep the last 300 characters of each reply; the full replies, re-asks and timestamps are in the
     language-model caches, which are not in the repository. Serving details (vLLM 0.31.0, bf16, quantization,
-    hardware) are under `serving` in `configs/model_registry.json`.
+    hardware) are under `serving` in `configs/model_registry.json`. That block was frozen before the Qwen3-32B B1
+    rerun (item 13) and Study C's confirmation runs, which both ran on 2 L40S GPUs per job (tensor parallel, same
+    weights and precision; [`experiments/hpc/README.md`](../../experiments/hpc/README.md),
+    [`experiments/study_c/README.md`](../../experiments/study_c/README.md)).
 13. **Qwen3-32B's B1 games were rerun.** The language-model client first timed out at 600 s and retried
     silently. A timeout aborts the request on the server, so on a busy node long replies were redrawn until a
-    short one finished. An audit of every cached reply found it only in Qwen3-32B's game play and in a first Study C cap pilot, which
-    was discarded. Cached replies that took over 600 s in total, the mark of a redraw: 72 in Experiment 1 under T0,
-    15 in free play and 1,417 in the aid arm (`b1/qwen3-32b_rerun_audit.json`). All three sets were set aside and replayed
-    from scratch with the corrected client, which waits up to 4 hours and never retries. Same positions, secrets
-    and settings; no reply was reused. Every Qwen3 B1 number above comes from the rerun.
+    short one finished. An audit of every cached reply, a one-off step on the cluster over the language-model caches
+    (not in the repository), found it only in Qwen3-32B's game play and in a first Study C cap pilot, which was
+    discarded. Cached replies that took over 600 s in total, the mark of a redraw: 72 in Experiment 1 under T0,
+    15 in free play and 1,417 in the aid arm (`b1/qwen3-32b_rerun_audit.json`). All three sets were set aside and
+    replayed from scratch with the corrected client, which waits up to 4 hours for a reply, never retries silently and
+    retries a failed call up to 4 times, logging each retry (`mastermind/llm.py`). Same positions, secrets and
+    settings; no reply was reused. Every Qwen3 B1 number above comes from the rerun.
 
     No other model's records changed. Regenerating `b1_summary.json` leaves every non-Qwen3 entry identical,
     including every interval and test. Qwen3's free-play solve rate (0.44, first run 0.41) stays below the
     solve-rate rule. The descriptive changes are small under T0. In the aid arm, the first run had understated how
     often aided replies run out of room: re-asks rose from 3.1–5.5% to 9.0–14.5% of turns, invalid turns from 6 to 54,
-    and the aid arm's Max-EIG minus Simple fell from 2.15 to 1.54.
+    and the aid arm's Max-EIG minus Simple fell from 2.15 to 1.54. The first-run values quoted here are in
+    `b1_summary.json` at commit 054e54a and are superseded by the rerun; no result or headline above uses them.
 14. **Preference for interpretable queries.** The proposal asks whether models prefer interpretable queries, as
     people do. Every model's free play reports the structure of its queries (colors per guess, first guesses; the
-    free-play table). The Experiment 2-style choice between a simpler and a more informative query was run only
-    for the depth model, Qwen3-32B (Native question choice).
+    free-play table; without first guesses, post hoc, in `b1_query_structure.json`). The Experiment 2-style choice
+    between a simpler and a more informative query was run only for the depth model, Qwen3-32B (Native question
+    choice).
 15. **Examples in the prompt.** The rules explain feedback with the secret 1122 (guess 1213), and the answer
     format shows the code 1234 (`mastermind/prompts.py`). Most models open free play with one of them (first
     guesses in `b1/<model>_free_T0.jsonl`): gpt-oss-120b opens with 1122 in all 100 games, Claude Opus 5.5 in 96,
     OLMo-2-32B in 91, Claude Haiku 5.5 in 68 and Phi-4 in 53; Qwen3-32B opens with 1234 in 91 (Phi-4 in 36). The
     models' first guesses may therefore reflect the examples. No model's first guess uses a single color, except
-    one of Haiku's.
+    one of Haiku's. The single-color gap with people holds without first guesses (post hoc;
+    [`b1_query_structure.json`](b1_query_structure.json), free play above).
 
 Bootstrap resamples that ran past their time limit on the cluster were rerun with the same seeds; every summary
 uses all of its resamples (200 refits per B1b fit, 1,000 refits for the B3 calibration bootstrap).
