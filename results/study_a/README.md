@@ -1,16 +1,19 @@
 # Study A: human reproduction and model comparison
 
 Data: Cheyette et al., OSF `vjrqu` (E1, E2, E3).
-Every result below is read from the JSON file named in its row (the paper's values, its sample sizes and the
-search settings come from the paper and the code; the model-comparison values, mean ΔAIC 82.5 and 72.3 and 37 of 39
-people, are from the author-hosted version of the paper, as the PsyArXiv preprint does not report them: see References
-in the top-level README). `bash experiments/reproduce_summaries.sh`
+Every result below is read from the JSON file named in its row. The paper's values, sample sizes and search settings
+come from the PsyArXiv preprint and the released code, except the model-comparison values (mean ΔAIC 82.5 and 72.3;
+37 of 39 people), which only the author-hosted version reports ([References](../../README.md#references)).
+"The paper" is Cheyette et al. (2025). `bash experiments/reproduce_summaries.sh`
 regenerates them from the saved fits; the scripts are listed in `experiments/study_a/README.md`.
 
 ## Summary
 
 The three human models are the unbounded model (the ideal observer: exact Bayesian inference), the leaky model
-(noisy inference) and the bounded model (the bounded-representation model). Converged fits are the primary results;
+(noisy inference) and the bounded model (the bounded-representation model). Their parameters
+(`mastermind/human_models.py`): ε, noise in reading each piece of feedback (leaky, bounded); α, the bounded model's
+trade-off between the simplicity and the accuracy of its approximations of each clue; λ, the weight of a query's
+chance of being the secret in its utility; τ, the choice temperature. Converged fits are the primary results;
 the paper's greedy search is the reproduction (Model comparison, below). Every number here is repeated from a row
 below, which names its file.
 
@@ -139,7 +142,7 @@ its margin over the leaky model is well under half of the paper's (27.8 vs. 72.3
 converged procedure recovers each model for 74–87% of simulated people, and the bounded–leaky pair is the one it
 confuses most (7 of 39 bounded data sets come back as leaky, 5 of 39 leaky data sets as bounded).
 
-## Discrepancies to report
+## Discrepancies from the paper
 
 1. **E3 guesses to solve:** 7.72 vs. the paper's 7.5, from the same cleaned 39 participants.
 2. **The paper's search does not reach the maximum likelihood** for many people (above). With it, our ΔAIC values

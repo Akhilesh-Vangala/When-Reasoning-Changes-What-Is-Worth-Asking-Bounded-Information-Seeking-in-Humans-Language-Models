@@ -8,10 +8,15 @@ data were collected.
 | `analysis_plan.md` | hypotheses H3 and H4, data, measures, predictors, tests, stopping and exclusion rules, disclosures |
 | `prediction_lock.json` | the predicted Γ of every predictor for all 360 confirmation pairs, the frozen calibration, the design, and SHA-256 hashes of the analysis code, families, pairs, calibration, plan, prompts and model registry |
 
-`python experiments/study_c/prediction_test.py score` checks the six hashes of the analysis code and refuses to run
-if any of those files has changed since the lock. The other eight hashes (two family files, the family manifest,
+`python experiments/study_c/prediction_test.py score` checks the six hashes of the analysis code
+(`experiments/study_c/prediction_test.py`, `experiments/study_c/choice_shift.py`,
+`experiments/study_b/usefulness_choice.py`, `mastermind/usefulness.py`, `mastermind/process_models.py`,
+`mastermind/prompts.py`) and refuses to run if any of those files has changed since the lock. The other eight hashes
+(two family files, the family manifest,
 pairs, calibration, plan, prompt-template hashes and model registry) were checked separately before scoring, and
-all 14 matched (Disclosure 8 in [`results/study_c/README.md`](../results/study_c/README.md)).
+all 14 matched (Disclosure 8 in [`results/study_c/README.md`](../results/study_c/README.md)). The plan's
+"cross-study analysis" (Tests, H4) is
+[Primary tests across studies](../results/README.md#primary-tests-across-studies-primary_testsjson).
 
 The repository's [`.gitattributes`](../.gitattributes) turns off line-ending conversion, so a checkout keeps the
 hashed files' exact bytes.

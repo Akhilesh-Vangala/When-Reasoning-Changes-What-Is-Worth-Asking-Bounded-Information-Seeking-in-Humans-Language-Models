@@ -66,6 +66,15 @@ pilot. Both were set aside and rerun from scratch with the corrected client.
 The Claude models run from a workstation (`screen_models.py` and `play_games.py` with `--model claude-haiku-5-5`
 or `claude-opus-5-5`; the API key in `.env`).
 
+Representation caches (one array task per clue case, 55 cases), then aggregated locally:
+
+```
+sbatch experiments/hpc/build_cache.sbatch                       # conservative cache: bounded model, M2c
+sbatch experiments/hpc/build_cache.sbatch --variant symmetric   # symmetric cache: M2s
+sbatch experiments/hpc/build_cache.sbatch --rep 2               # independent replicate (the cache-seed checks)
+python experiments/study_a/build_cache.py aggregate [--variant symmetric | --rep 2]
+```
+
 CPU fits (`S=experiments/hpc/cpu_array.sbatch`). Converged fits read the greedy fits of the same data as a start,
 so the greedy jobs run first; variants and recovery start after the primary converged fits.
 

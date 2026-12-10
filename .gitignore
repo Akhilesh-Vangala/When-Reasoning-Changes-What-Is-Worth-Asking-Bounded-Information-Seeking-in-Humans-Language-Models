@@ -8,7 +8,6 @@ __pycache__/
 # logs and partial outputs
 *.log
 *.out
-*.aux
 *.tmp*
 
 # language-model reply cache (large; every reply is also summarized in results/)
@@ -19,12 +18,6 @@ data/human/*
 !data/human/README.md
 external/
 references/
-
-# local working material, not published
-docs/
-deliverables/
-archive/
-/*.pdf
 
 # cache search chains (large; kept on the cluster)
 data/model_cache/search*/

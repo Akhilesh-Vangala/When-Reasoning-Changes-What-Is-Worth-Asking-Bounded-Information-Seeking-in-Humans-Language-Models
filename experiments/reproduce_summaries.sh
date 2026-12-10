@@ -1,5 +1,6 @@
 #!/bin/bash
-# Regenerate every reported number and figure of Studies A–C from the saved records and fits.
+# Regenerate every summary and figure of Studies A–C that is computed from the saved records and fits.
+# Needs the human data in data/human/ (see data/human/README.md).
 # No language-model calls and no refits: the fits themselves come from the cluster jobs in experiments/hpc/
 # (their commands are listed in experiments/hpc/README.md). Study C's calibration, power analysis and lock are
 # not rerun: they are fixed inputs of the preregistered test. Run from the repository root:

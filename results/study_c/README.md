@@ -1,27 +1,25 @@
-# Study C: capacity manipulation (Qwen3-32B)
+# Study C: the structured reasoning aid (Qwen3-32B)
 
 Every number below is read from the file named in its section: the JSON summaries and, for counts of replies, the
 JSONL records, except the checks marked as unsaved. `bash experiments/reproduce_summaries.sh`
 regenerates the summaries from the saved records and fits. The scripts are listed in
 [`experiments/study_c/README.md`](../../experiments/study_c/README.md).
 
-The confirmation test (C-c and C-b) was preregistered. The analysis plan and the prediction lock
-(`prereg/analysis_plan.md`, `prereg/prediction_lock.json`, SHA-256 `582604d8…b0406`) were hash-locked (commit
+The confirmation test (C-c and C-b) was preregistered. The analysis plan (`prereg/analysis_plan.md`) and
+the prediction lock (`prereg/prediction_lock.json`, SHA-256 `582604d8…b0406`) were hash-locked (commit
 ee26bef) and registered on OSF (https://osf.io/a4mhn) on Nov 20, 2026, before any confirmation data were collected.
 `prediction_test.py score` checks the six locked code
 hashes before scoring. All 14 locked hashes (code, families, pairs, calibration, plan, prompts and model registry)
 were also checked against the files before scoring, and all matched.
 
 In this README, "the plan" means the preregistered analysis plan,
-[`prereg/analysis_plan.md`](../../prereg/analysis_plan.md). "The detailed plan" means the internal design document
-written before the runs, which is not released.
+[`prereg/analysis_plan.md`](../../prereg/analysis_plan.md).
 
 Conditions (templates in `mastermind/prompts.py`; their hashes are frozen in `configs/prompt_freeze_v1.json`).
 Every condition may write out its working before answering, and every reply is capped at 6,144 tokens.
 - **T0** standard prompt.
 - **T1** length-matched control.
-- **T2** generic "Reason carefully and check your work before you answer". This is an extra control, not in the
-  proposal.
+- **T2** generic "Reason carefully and check your work before you answer". This is an extra control.
 - **T3** the structured aid. For every candidate and every clue: count the right-position digits, count the
   shared digits, take white = shared − black, and keep a code only if both counts match.
 
@@ -52,9 +50,9 @@ Study C's conclusions are limited to Qwen3-32B with thinking off; the thinking-m
 - **Design check (post hoc).**
   - Γ was noisier, and its true spread smaller, than the power analysis assumed.
   - At the planned smallest effect the realized design had power of about 0.50, not 0.864.
-- **Is the H3 null informative? (post hoc)** Yes, about order. No predictor orders the pairs by the aid's effect
-  (support map: r = −0.10 [−0.25, 0.06]). A predictor of the planned strength would show about +0.23, and this check
-  had power 0.98 to detect it.
+- **Is the H3 null informative? (post hoc)** Yes, about order. No predictor orders the pairs by the aid's effect as
+  well as a predictor of the planned strength would (support map: r = −0.10 [−0.25, 0.06]). A predictor of the planned
+  strength would show about +0.23, and this check had power 0.98 to detect it.
 - **Usefulness level (post hoc, descriptive).** On the confirmation pairs Qwen3 names the secret after a query's
   answer with probability 0.060 under T0 and 0.067 under T3, against 0.59 for an exact reasoner that names a
   possible code and 0.17 for an exact reasoner that ignores the answer. Its named code is still possible in about
@@ -217,13 +215,13 @@ rival either: every difference favors the rival (one-sided p 0.89–0.97, unadju
 Calibration-slope intervals come from 2,000 family resamples. The largest quarter of effects is the 98 pairs whose
 |Γ| is at or above its 75th percentile.
 
-- **The models predicted almost no change.** Mean |Γ̂| for the support map is 0.004 in stratum (a), 0.003 in (b)
-  and 0.0001 in (c) (`prereg/prediction_lock.json`); the SD of its predictions is 0.0026
+- **The models predicted almost no change.** Mean |Γ̂| (Γ̂: a predictor's predicted Γ) for the support map is 0.004 in
+  stratum (a), 0.003 in (b) and 0.0001 in (c) (`prereg/prediction_lock.json`); the SD of its predictions is 0.0026
   (`cc_null_informativeness.json`).
 - **The aid does change usefulness, unpredictably.** Γ varies across pairs beyond sampling noise: its split-half
   reliability is 0.17 [0.03, 0.30] (post hoc interval; Post hoc descriptives below), and its true SD is about 0.04
-  (design check below, a point estimate). But no calibration slope is reliably positive. Sign accuracy on the
-  largest effects is at chance. "Ideal + noise", like uniform gain, predicts Γ ≈ 0, so its signs are mostly 0.
+  (design check below, a point estimate). But no calibration slope is reliably positive. Sign accuracy on the largest
+  effects is at chance. "Ideal + noise", like uniform gain, predicts Γ ≈ 0, so its signs are mostly 0.
 - **What Γ can show.** Γ contrasts T3 with T0 only. No placebo Γ (T1 versus T0) was measured, so the variation is
   shown for switching to the aid prompt, not for the aid's content in particular.
 - **By stratum.** Mean Γ is −0.004 in (a), −0.002 in (b) and +0.011 in (c). In (a) and (b) every rival has a
@@ -302,7 +300,8 @@ locked output. Intervals: 10,000 family resamples.
 that orders pairs correctly but predicts changes that are too small could still lose. This check asks only about
 order: the correlation between each predictor's locked Γ̂ and measured Γ. A predictor at the plan's smallest effect
 (one that explains 20% of Γ's true variance) would show r ≈ +0.23 here, because measured Γ has reliability 0.26
-(true over observed variance, from the corrected values of the design check). Simulated with the realized noise,
+(true over observed variance, from the corrected values of the design check; split-half with Spearman–Brown gives
+0.30). Simulated with the realized noise,
 this check detects such a predictor with probability 0.98 (one-sided, α = 0.0125 as in the plan).
 
 | Predictor | r with measured Γ | Within strata |
@@ -314,9 +313,10 @@ this check detects such a predictor with probability 0.98 (one-sided, α = 0.012
 | reporting only | −0.11 [−0.26, 0.06] | −0.06 [−0.22, 0.12] |
 | ideal + noise | −0.01 [−0.11, 0.09] | −0.00 [−0.10, 0.10] |
 
-Uniform gain predicts 0 for every pair, so it has no order. **No predictor orders the pairs by the aid's effect.**
-Every upper bound is below the +0.23 that a predictor of the planned strength would show. So the null of H3 is
-informative about order, even though the MSPE test itself had power of only about 0.50.
+Uniform gain predicts 0 for every pair, so it has no order. **No predictor orders the pairs by the aid's effect as
+well as a predictor of the planned strength would.** Every upper bound is below the +0.23 that a predictor of the
+planned strength would show. So the null of H3 is informative about order, even though the MSPE test itself had power
+of only about 0.50.
 
 ## Post hoc descriptives (`cc_usefulness_descriptives.json`; not part of the locked analysis)
 
@@ -369,10 +369,10 @@ replies count as naming nothing. References:
 
 ## Disclosures and departures from the plan
 
-1. **Conditions.** T2 (generic check) is an extra control, reported as secondary. The detailed plan's T4
-   (thinking mode) was not run; it is not in the proposal. Its template hashes were frozen with the others
-   (`configs/prompt_freeze_v1.json`). Prompt paraphrases (detailed plan, not the proposal)
-   were not run. C-c and C-b compare T3 with T0 only, so no placebo Γ (T1 versus T0) was measured.
+1. **Conditions.** T2 (generic check) is an extra control, reported as secondary. A thinking-mode arm (T4) was
+   designed and its template hashes were frozen with the others (`configs/prompt_freeze_v1.json`), but it was not
+   run. Prompt paraphrases were not run. C-c and C-b compare T3 with T0 only, so no placebo Γ (T1 versus T0) was
+   measured.
 2. **Families.** C-a ran on the old confirmation families, so C-c used fresh families (disclosed before the lock).
 3. **Client timeout.** The language-model client first timed out at 600 s and retried silently, which redrew long
    replies until a short one finished.

@@ -1,6 +1,6 @@
 {
   "alpha": 0.05,
-  "method": "Holm step-down across the course's primary tests (B1 per eligible model, B3, H4)",
+  "method": "Holm step-down across the three planned primary tests (B1 per eligible model, B3, H4)",
   "family": [
     {
       "test": "B1 claude-haiku-5-5",

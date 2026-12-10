@@ -1,12 +1,12 @@
 """C-a: how the aid changes the way the depth model uses evidence.
 
 The probe battery (classify, single-clue classify, identify) ran under T0 (standard), T1 (length-matched control),
-T2 (generic "check your work"; an extra control, not in the proposal) and T3 (the structured aid) on the same
+T2 (generic "check your work"; an extra control) and T3 (the structured aid) on the same
 processing-calibration and confirmation families. Error measures are those of the Study B error profile:
   false exclusion   a still-possible code called ruled out (multi-clue and single-clue probes)
   false retention   a ruled-out code called possible (near misses: ruled out only by the newest clue; far misses)
   identification    a named code is still possible (parsed replies); unfinished = no parseable code
-Contrasts: T3 - T0 and T3 - T1 (the proposal's comparisons), T3 - T2 (structure beyond generic guidance), with 95%
+Contrasts: T3 - T0 and T3 - T1 (the planned comparisons), T3 - T2 (structure beyond generic guidance), with 95%
 intervals from 10,000 paired family-bootstrap resamples (the same families in every condition).
 Parameter shifts: the process models fitted per condition (fit_process_models.py fit --condition c); intervals
 from the `boot` resamples, which use the same family draws in every condition (same seeds), so they are paired.

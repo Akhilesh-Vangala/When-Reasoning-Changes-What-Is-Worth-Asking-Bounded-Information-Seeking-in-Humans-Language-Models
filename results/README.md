@@ -22,7 +22,7 @@ outputs; their commands are listed in [`experiments/hpc/README.md`](../experimen
 | `study_b/usefulness_choice/`, `study_b/native_choice/` | Native question choice: records and analysis. Usefulness and choice records under T0 and T3 for Study C, on the calibration families and on the confirmation pairs (`*_c_confirmation*`) |
 | `study_b/battery/*_T[123]_*`, `study_b/process_fits/*_T[123]*` | Study C aid conditions: probe-battery records, process-model fits and family-bootstrap resamples |
 | `study_c/` | C-a aid effects (`ca_aid_effects.json`); reply-cap pilot; C-c calibration (`cc_calibration.json`), power analysis (`cc_power.json`) and preregistered score (`cc_score.json`); C-b choice shift on the confirmation pairs (preregistered) and on the calibration pairs (exploratory); post hoc design check (`cc_noise_check.json`), whether the H3 null is informative about order (`cc_null_informativeness.json`), and the reliability of Γ and the level of usefulness (`cc_usefulness_descriptives.json`; post hoc, descriptive) |
-| `primary_tests.json` | Holm correction across the course's primary tests (below) |
+| `primary_tests.json` | Holm correction across the three planned primary tests (below) |
 | `figures/` | four figures (design; people vs. models; evidence use and the aid; the preregistered tests) and one supplementary figure (Study A). Captions are in `figures/README.md` |
 
 ## How files are named
@@ -54,9 +54,9 @@ records at these paths, so those cannot move.
 
 ## Primary tests across studies (`primary_tests.json`)
 
-The project's design document (internal, written before the runs, not released) names three primary tests for the
-course (B1, B3 and C-b) and a Holm correction across them (restated in `prereg/analysis_plan.md`, Tests). It does
-not say how B1's several models or B3's two rivals enter the family. That was fixed here, after the data:
+The project's design (written before the runs; not part of this repository) names three primary tests (B1, B3 and C-b)
+and a Holm correction across them (restated in the preregistered plan, `prereg/analysis_plan.md`, Tests). It does not
+say how B1's several models or B3's two rivals enter the family. That was fixed here, after the data:
 
 - **B1:** one test per model that passes the solve-rate rule. Two-sided, as reported in Study B, because the
   alternative includes the ideal player's direction.
@@ -69,6 +69,9 @@ not say how B1's several models or B3's two rivals enter the family. That was fi
 hypothesis a test was set up for (for B1, the human signature: slower after Max-EIG histories), and `rejected` refers
 to the test's null; for B1 that null is two-sided (no difference). Haiku's and Opus's `rejected: true` therefore marks
 a reliable difference in the other direction, not support for the claim.
+
+B1 rows give the planned mixed-model estimates; Study B's summary and Figure 2 quote bootstrap intervals over
+positions, which differ in the second decimal.
 
 | Test | Estimate [95% CI] | p | Holm p | Result |
 |---|---|---|---|---|
@@ -90,6 +93,8 @@ a reliable difference in the other direction, not support for the claim.
   (split-half 0.17; 0.30 after Spearman–Brown; `study_c/cc_usefulness_descriptives.json`), so a modest link cannot
   be excluded.
 
-H3 (C-c) is this project's primary test, not one of the course's three. It has its own preregistered Holm correction
-across its four rivals, and it is not supported (`study_c/cc_score.json`). A post hoc check on order alone, with
-power 0.98, finds that no predictor orders the pairs by the aid's effect (`study_c/cc_null_informativeness.json`).
+H3 (C-c) is Study C's preregistered primary test and is not one of these three. It has its own preregistered Holm
+correction across its four rivals, and it is not supported (`study_c/cc_score.json`). A post hoc check on order alone,
+with power 0.98, finds that no predictor orders the pairs by the aid's effect as well as a predictor of the planned
+smallest effect would: every interval's upper end is below the r = +0.23 such a predictor would show
+(`study_c/cc_null_informativeness.json`).

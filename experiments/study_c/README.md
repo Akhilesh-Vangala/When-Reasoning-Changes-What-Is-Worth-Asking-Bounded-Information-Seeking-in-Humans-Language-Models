@@ -1,4 +1,4 @@
-# Study C: capacity manipulation
+# Study C: the structured reasoning aid
 
 The depth model (Qwen3-32B) gets the structured reasoning aid (T3) and is compared with the standard (T0) and
 length-matched (T1) prompts; a generic "check your work" prompt (T2) is an extra control. Outputs go to
@@ -18,11 +18,13 @@ length-matched (T1) prompts; a generic "check your work" prompt (T2) is an extra
 The model runs use `experiments/study_b/probe_battery.py` (C-a) and `experiments/study_b/usefulness_choice.py`
 (usefulness and choices; `--families` and `--pairs-file` for the confirmation).
 
-Order: C-a battery and fits → cap pilot (kept the 6,144-token cap) → `calibrate` → `power --r2 0.20` →
-`draw_families --n 120` → `select` → `lock --samples 8` (commit, then OSF) → confirmation runs under T0 and T3 →
-`score` and `choice_shift.py --split c_confirmation` → `noise_check.py`, `null_informativeness.py` and
-`usefulness_descriptives.py` (post hoc) → `experiments/primary_tests.py`
-(Holm across B1, B3 and C-b).
+Order (P = `python experiments/study_c/prediction_test.py`; the default reply cap is 6,144, the locked value; the
+examples in the locked file's docstring are stale, Disclosure 5 in `results/study_c/README.md`): C-a battery and fits
+→ cap pilot (kept the 6,144-token cap) → `P calibrate` → `P power --r2 0.20` → `python
+experiments/study_c/draw_families.py --n 120` → `P select` → `P lock --samples 8` (commit, then OSF) → confirmation
+runs under T0 and T3 → `P score` and `python experiments/study_c/choice_shift.py --split c_confirmation` →
+`noise_check.py`, `null_informativeness.py` and `usefulness_descriptives.py` (post hoc) →
+`experiments/primary_tests.py` (Holm across B1, B3 and C-b).
 
 Confirmation run, per condition c in T0, T3 (registry cap, so no `--max-tokens`). Parts i = 0 … n−1 ran in
 parallel jobs on 2 L40S GPUs each: T3 in 6 parts, T0 in 4.

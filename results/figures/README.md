@@ -5,8 +5,7 @@ at the end of `experiments/reproduce_summaries.sh`.
 
 **The set.** Four figures, for the design and the results of Studies B and C, plus one supplementary figure (Study A).
 
-**Format.** PNG, at most 7.0 in wide (the script stops if one is wider), set in Arial. The script also writes a vector
-PDF of each figure, which is git-ignored.
+**Format.** PNG, set in Arial. The script also writes a vector PDF of each figure, which is git-ignored.
 
 **Reproducibility.** The output is byte-identical on every run.
 
@@ -158,8 +157,9 @@ aid.
 ## Figure 4 (`fig4_prediction_test`): the preregistered tests (C-c, C-b; 360 pairs, 120 fresh families)
 
 **Neither preregistered test is supported. The support map does not predict how the aid changes each question's
-usefulness, not even their order (post hoc check), and the model's own choices show no sign of following those
-changes; with Γ measured this unreliably, a modest link cannot be excluded.**
+usefulness, nor order the pairs by that change as well as a predictor of the planned strength would (post hoc check),
+and the model's own choices show no sign of following those changes; with Γ measured this unreliably, a modest link
+cannot be excluded.**
 
 **(A)** Calibration of the support map.
 - The pairs are split into four equal bins by predicted Γ.
@@ -192,8 +192,8 @@ changes; with Γ measured this unreliably, a modest link cannot be excluded.**
 
 ## Figure S1 (`figS1_human_reproduction`): Study A
 
-**Experiments 1 and 3 reproduce. The bounded model is the better fit for most people and predicts held-out people
-best, by a smaller margin over the leaky model than reported.**
+**Experiments 1 and 3 reproduce. The bounded model is the better fit for most people and, in total, predicts held-out
+people better than either rival; its margin over the leaky model is smaller than reported.**
 
 **(A)** Experiment 1: guesses after the supplied history, by history type.
 - People: solved games, with 95% intervals from 10,000 resamples of people.

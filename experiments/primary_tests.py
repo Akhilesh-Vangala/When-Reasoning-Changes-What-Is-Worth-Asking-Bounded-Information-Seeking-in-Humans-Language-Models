@@ -1,7 +1,7 @@
-"""Holm correction across the course's primary tests: B1, B3 and H4.
+"""Holm correction across the three planned primary tests: B1, B3 and H4.
 
-The project plan names three primary tests for the course and a Holm correction across them
-(restated in prereg/analysis_plan.md, Tests). H3 (C-c) is the paper's
+The project's design (written before the runs; not part of this repository) names three primary tests and a Holm
+correction across them (restated in prereg/analysis_plan.md, Tests). H3 (C-c) is Study C's preregistered
 primary test and is not in this family: it has its own preregistered Holm correction across its four rivals
 (experiments/study_c/prediction_test.py score). It is listed in the output next to the family.
 
@@ -9,9 +9,10 @@ The family has 5 p-values, Holm at alpha 0.05:
   B1  Max-EIG minus Simple within each model that passes the solve-rate rule (gpt-oss-120b, Claude Haiku 5.5,
       Claude Opus 5.5): mixed model with a random intercept per stimulus, two-sided p, as reported in Study B.
       The alternative includes the ideal player's direction.
-  B3  held-out comparison (H2: structured accounts beat the unstructured rivals). The best planned account
+  B3  held-out comparison (the claim: a structured account beats both unstructured rivals). The best planned account
       against M0 (exact inference + reporting noise) and against M1 (noisy evidence use). The p-value is
-      one-sided, from the family bootstrap, and is the larger of the two, since H2 needs the account to beat both.
+      one-sided, from the family bootstrap, and is the larger of the two, since the claim needs the account to beat
+      both.
   H4  slope of the choice shift on measured Gamma: one-sided cluster-bootstrap p (choice_shift.py).
 The B3 p-values use the same 2,000 family resamples and seed as the intervals in qwen3-32b_T0_intervals.json. This
 script recomputes those intervals and checks that they match.
@@ -112,7 +113,8 @@ def main():
           "supported": all(v["p_holm"] < ALPHA for v in sc["primary_vs_rivals"].values()),
           "note": "not in the family: preregistered with its own Holm correction across the four rivals",
           "source": "results/study_c/cc_score.json"}
-    res = {"alpha": ALPHA, "method": "Holm step-down across the course's primary tests (B1 per eligible model, B3, H4)",
+    res = {"alpha": ALPHA,
+           "method": "Holm step-down across the three planned primary tests (B1 per eligible model, B3, H4)",
            "family": tests, "outside_family": [h3]}
     OUT.write_text(json.dumps(res, indent=2))
     for t in tests:

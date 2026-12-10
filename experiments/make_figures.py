@@ -76,7 +76,7 @@ def grid(ax, axis):
 
 
 def zero_line(ax, vertical=True, at=0.0):
-    """Zero and reference lines are dark enough to print (the template asks for dark artwork)."""
+    """Zero and reference lines are dark enough to print."""
     (ax.axvline if vertical else ax.axhline)(at, color=MUTED, linewidth=0.8, zorder=1)
 
 
@@ -134,7 +134,7 @@ PAGE_WIDTH, PAD = 7.0, 0.02  # inches: the widest a figure may be; the margin ke
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
     width = fig.get_tightbbox(fig.canvas.get_renderer()).width + 2 * PAD
-    assert width <= PAGE_WIDTH, f"{name} is {width:.2f} in wide; the page is {PAGE_WIDTH} in"
+    assert width <= PAGE_WIDTH, f"{name} is {width:.2f} in wide; the limit is {PAGE_WIDTH} in"
     fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", pad_inches=PAD, metadata={"CreationDate": None})  # reproducible bytes
     fig.savefig(OUT / f"{name}.png", bbox_inches="tight", pad_inches=PAD, dpi=220)
     plt.close(fig)
