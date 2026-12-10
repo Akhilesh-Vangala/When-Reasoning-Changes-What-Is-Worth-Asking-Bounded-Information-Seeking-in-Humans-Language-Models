@@ -1,0 +1,88 @@
+{
+  "status": "post hoc, descriptive",
+  "model": "qwen3-32b",
+  "reply_cap": 6144,
+  "gamma_reliability": {
+    "confirmation": {
+      "pairs": 360,
+      "families": 120,
+      "split_half_r": 0.174,
+      "ci95": [
+        0.032,
+        0.3
+      ],
+      "spearman_brown": 0.296,
+      "spearman_brown_ci95": [
+        0.061,
+        0.461
+      ],
+      "share_of_resamples_r_at_or_below_0": 0.0077
+    },
+    "calibration": {
+      "pairs": 96,
+      "families": 48,
+      "split_half_r": 0.111,
+      "ci95": [
+        -0.122,
+        0.338
+      ],
+      "spearman_brown": 0.2,
+      "spearman_brown_ci95": [
+        -0.277,
+        0.505
+      ],
+      "share_of_resamples_r_at_or_below_0": 0.1696
+    }
+  },
+  "usefulness_level": {
+    "confirmation": {
+      "T0": {
+        "queries": 720,
+        "branch_replies": 21704,
+        "U_mean": 0.06,
+        "U_median": 0.0312,
+        "share_U_zero": 0.242,
+        "named_code_still_possible": 0.096,
+        "reference_exact_reasoner_mean": 0.5905,
+        "reference_uninformative_query_mean": 0.17,
+        "reference_uniform_code": 0.0039
+      },
+      "T3": {
+        "queries": 720,
+        "branch_replies": 21704,
+        "U_mean": 0.0668,
+        "U_median": 0.0417,
+        "share_U_zero": 0.225,
+        "named_code_still_possible": 0.107,
+        "reference_exact_reasoner_mean": 0.5905,
+        "reference_uninformative_query_mean": 0.17,
+        "reference_uniform_code": 0.0039
+      }
+    },
+    "calibration": {
+      "T0": {
+        "queries": 192,
+        "branch_replies": 3044,
+        "U_mean": 0.0478,
+        "U_median": 0.0335,
+        "share_U_zero": 0.401,
+        "named_code_still_possible": 0.083,
+        "reference_exact_reasoner_mean": 0.5974,
+        "reference_uninformative_query_mean": 0.1645,
+        "reference_uniform_code": 0.0039
+      },
+      "T3": {
+        "queries": 192,
+        "branch_replies": 3044,
+        "U_mean": 0.0479,
+        "U_median": 0.0312,
+        "share_U_zero": 0.411,
+        "named_code_still_possible": 0.087,
+        "reference_exact_reasoner_mean": 0.5974,
+        "reference_uninformative_query_mean": 0.1645,
+        "reference_uniform_code": 0.0039
+      }
+    }
+  },
+  "self_check": "split-half r reproduces gamma_reliability.split_half_r of both cb_choice_shift files"
+}

@@ -43,6 +43,8 @@ MODELS=$(ls results/study_b/b1/*_e1_T0.jsonl | xargs -n1 basename | sed 's/_e1_T
 run experiments/study_b/analyze_b1.py --models $MODELS
 # B1, exploratory: the same contrast with Study A's controls, every agent (reads b1_summary.json)
 run experiments/study_b/b1_controlled.py
+# B1 free play, post hoc descriptive: query structure with and without first guesses (reads b1_summary.json)
+run experiments/study_b/query_structure.py
 # B2/B3: error profile, intervals, recovery, the pre-stated confirmation, native choice
 run experiments/study_b/fit_process_models.py profile --model qwen3-32b --conditions T0
 run experiments/study_b/fit_process_models.py intervals --model qwen3-32b --condition T0
@@ -51,14 +53,15 @@ run experiments/study_b/recover_process_models.py summarize
 run experiments/study_b/recover_process_models.py summarize --fitted qwen3-32b_T0
 run experiments/study_b/native_choice.py --model qwen3-32b
 # Study C: C-a, the exploratory choice-shift look on the calibration pairs, the preregistered score (it checks the
-# lock's hashes first) and choice shift, the post hoc design check and ordering check, and Holm
-# across the primary tests
+# lock's hashes first) and choice shift, the post hoc design check, ordering check and descriptives (reliability of
+# Gamma, usefulness level), and Holm across the primary tests
 run experiments/study_c/aid_effects.py
 run experiments/study_c/choice_shift.py --split support_calibration choice_calibration
 run experiments/study_c/prediction_test.py score
 run experiments/study_c/choice_shift.py --split c_confirmation
 run experiments/study_c/noise_check.py
 run experiments/study_c/null_informativeness.py
+run experiments/study_c/usefulness_descriptives.py
 run experiments/primary_tests.py
-# Figures for the paper and poster (results/figures/)
+# Figures (results/figures/)
 run experiments/make_figures.py
