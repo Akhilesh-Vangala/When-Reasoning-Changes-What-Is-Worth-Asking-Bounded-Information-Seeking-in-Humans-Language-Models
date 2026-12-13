@@ -12,6 +12,7 @@ Reproduction of Cheyette et al. (2025) from their released data (see `data/human
 | `fit_human_models.py` | fits the unbounded, leaky and bounded models to each participant and compares them (`fit`, `summarize`); all-games (`--include-unsolved`), held-out (`heldout`), early/late (`halves`), cache-seed (`cache_seed`) and wider-limit checks | `e3_fits*/`, `e3_model_comparison*.json`, `e3_heldout*.json`, `e3_game_index_halves*.json`, `e3_cache_seed*.json` |
 | `recover_human_models.py` | model and parameter recovery at the Experiment 3 sample size (`run`, `summarize`) | `e3_recovery*/`, `e3_recovery_summary*.json` |
 | `simulate_e1.py` | post hoc: each person's fitted models continue the Experiment 1 positions, scored as people are in Study B's B1 (`run`, then `summarize`) | `e1_simulation*.csv`, `e1_simulation*.json` |
+| `simulate_e3.py` | post hoc: each person's fitted models play that person's own Experiment 3 games, scored by the free-play measures of Study B's B1 (`run`, then `summarize`) | `e3_simulation*.csv`, `e3_simulation*.json` |
 
 Each fitting script takes `--procedure greedy` (the paper's search, the reproduction; the default) or
 `--procedure converged` (the primary results); outputs of converged fits end in `_converged`. `fit_human_models.py`
@@ -22,12 +23,12 @@ runs after them. Usage is in each script's docstring. Which folder holds which f
 [`results/study_a/README.md`](../../results/study_a/README.md#files).
 
 The cache search, the per-person fits and the recovery runs are cluster jobs (job scripts and commands in
-[`experiments/hpc/README.md`](../hpc/README.md)). `simulate_e1.py run --procedure converged` (then
-`--procedure greedy`) runs on a laptop, in parallel over participants. `bash experiments/reproduce_summaries.sh`
-reruns:
+[`experiments/hpc/README.md`](../hpc/README.md)). `simulate_e1.py` and `simulate_e3.py` (`run --procedure converged`,
+then `--procedure greedy`) run on a laptop, in parallel over participants.
+`bash experiments/reproduce_summaries.sh` reruns:
 - the three behavior scripts;
 - the summary steps of the two fitting scripts (`summarize`, `heldout`, `halves`, `cache_seed`), from the saved
   fits;
-- `simulate_e1.py summarize`, from the saved simulations.
+- `simulate_e1.py summarize` and `simulate_e3.py summarize`, from the saved simulations.
 
 It does not rebuild the cache, refit or rerun the simulations.

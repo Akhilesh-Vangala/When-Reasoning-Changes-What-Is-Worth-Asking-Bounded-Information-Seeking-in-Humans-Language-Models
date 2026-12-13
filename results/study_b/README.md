@@ -23,7 +23,7 @@ Study C README, "the plan" is the preregistered `prereg/analysis_plan.md`.)
   Haiku 0.05 and Opus −0.10, near the ideal player (−0.19) and a player that ignores the history (0.14).
   [B1, exploratory](#b1-exploratory-the-effect-with-study-as-controls-b1_controlledjson)
 - **Models below the solve-rate rule (descriptive).** Qwen3-32B and Phi-4 are worse after complex histories mainly
-  by failing to solve: the direction is robust, the size is not identified (it depends on scoring an unsolved game
+  by failing to solve: the direction holds under every unsolved score, the size is not identified (it depends on scoring an unsolved game
   as 16). OLMo-2-32B almost never solves, so its estimate is uninformative. Capability is descriptive only: six
   models that differ in family, size and reasoning setting.
   [B1, exploratory](#b1-exploratory-the-effect-with-study-as-controls-b1_controlledjson)

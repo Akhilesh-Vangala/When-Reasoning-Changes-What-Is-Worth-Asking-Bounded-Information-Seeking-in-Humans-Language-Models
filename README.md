@@ -15,17 +15,17 @@ Preregistration (Study C): [osf.io/a4mhn](https://osf.io/a4mhn).
 Cheyette et al. (2025) found that people playing Mastermind trade informativity for interpretability; we asked whether
 language models do too, and whether measures of how a model uses evidence predict how a reasoning aid changes which
 questions are worth asking. **People** need more guesses after informative but complex histories than after simple
-ones, and the bounded-representation model is the better fit for most of them. Simulated on the Experiment 1
-positions, though, the fitted bounded model produces at most part of people's effect (post hoc; Study A). **Language
-models:** on the planned measure, the models that solve at least half their games show no reliable human-like cost
-(Claude Haiku 5.5 and Claude Opus 5.5 go the ideal player's way; gpt-oss-120b is inconclusive and shows part of
-people's cost in an exploratory analysis), and they ask more informative queries than people but rarely use people's
-simplest, single-color queries (Study B). **The aid:** the model studied in depth, Qwen3-32B, uses evidence noisily
-(Study B); a structured reasoning aid did not make its evidence use more exact. Switching to the aid did change which
-of two questions was more useful to the model, beyond sampling noise (post hoc; no placebo prompt was compared), but
-in a preregistered test a model fitted to its evidence use predicted these changes no better than four baselines, and
-post hoc, no predictor ordered the pairs by the aid's effect as well as a predictor of the planned strength would
-(Study C).
+ones, and the bounded-representation model is the better fit for most of them. Simulated with people's fitted
+parameters (post hoc), the bounded model produces at most part of their Experiment 1 effect, and its use of simple
+queries is matched by the noisy-inference model (Study A). **Language models:** on the planned measure, the models
+that solve at least half their games show no reliable human-like cost (Claude Haiku 5.5 and Claude Opus 5.5 go the
+ideal player's way; gpt-oss-120b is inconclusive and shows part of people's cost in an exploratory analysis), and they
+ask more informative queries than people but rarely use people's simplest, single-color queries (Study B). **The
+aid:** the model studied in depth, Qwen3-32B, uses evidence noisily (Study B); a structured reasoning aid did not make
+its evidence use more exact. Switching to the aid did change which of two questions was more useful to the model,
+beyond sampling noise (post hoc; no placebo prompt was compared), but in a preregistered test a model fitted to its
+evidence use predicted these changes no better than four baselines, and post hoc, no predictor ordered the pairs by
+the aid's effect as well as a predictor of the planned strength would (Study C).
 
 ## Start here
 
@@ -50,6 +50,7 @@ Every step of the three studies, in order, with the section that reports it and 
 | | Reproduce: people choose simpler, less informative queries | [Behavior][a-beh] (E2). Limit: descriptive only, 33 of 40 people's data released; the published coefficients reproduce |
 | | Compare the bounded model with the noisy-inference and ideal-observer accounts | [Model comparison](results/study_a/README.md#model-comparison-e3-solved-games-per-participant): the ranking reproduces; margin over leaky 27.8 vs. the published 72.3 |
 | | Check that the fitted models produce people's Experiment 1 effect (post hoc) | [Fitted models on the E1 positions](results/study_a/README.md#post-hoc-the-fitted-models-on-the-experiment-1-positions-e1_simulation_convergedjson): the bounded model shows no reliable effect with converged fits, and part of it with the paper's search |
+| | Check that the fitted models play as people do in free play (post hoc) | [Fitted models in free play](results/study_a/README.md#post-hoc-the-fitted-models-in-free-play-e3_simulation_convergedjson): with converged fits the leaky and bounded models use simple queries about as often as people; the unbounded model almost never does |
 | **B** Language models | Select and run models across capabilities | [Models](results/study_b/README.md#models): four open-weight, two proprietary |
 | | Continue games from the participants' positions, after informative but complex and after simpler guesses | [B1][b-b1] |
 | | Play full games, each guess scored against the best available query (EIG and V*) | [B1][b-b1], free play |
@@ -81,7 +82,7 @@ Every step of the three studies, in order, with the section that reports it and 
   model's own choices follow that change (**H4**).
 - **Codes:** the four colors are written as digits 1–4 in the prompts and the code; a code such as 1122 has 4
   positions.
-- **EIG** (expected information gain): how much a query's feedback is expected to reduce uncertainty about the secret, in bits.
+- **EIG** (expected information gain): how much a query's feedback is expected to reduce uncertainty about the secret, in bits (the standard measure of a question's value; Rothe et al., 2018).
 - **V\***: the chance that an exact reasoner names the secret right after a query's answer (m/K: the query's m distinct answers among the K codes still possible).
 - **Ideal observer vs. ideal player:** the ideal observer is exact Bayesian inference (Study A's unbounded model); the ideal player is a greedy player that always asks the maximum-EIG query (B1's reference).
 - **Unbounded, leaky and bounded models** (Study A, from Cheyette et al.): *unbounded*, exact belief updating; *leaky*, noisy belief updating (noisy inference); *bounded*, noisy updating that reads each clue through simple grammar-based approximations (the bounded-representation model).
@@ -101,7 +102,7 @@ Every step of the three studies, in order, with the section that reports it and 
 ## Main findings
 
 - **Study A (people):** Experiments 1 and 3 reproduce, Experiment 2 descriptively; the bounded model is the better fit for 33 of 39 people, with a smaller margin over the leaky model than published, and the results depend modestly on the rebuilt representation cache. [Study A](results/study_a/README.md#summary)
-- **Study A, post hoc:** simulated on the Experiment 1 positions, the fitted bounded model shows no reliable effect with converged fits (−0.09 [−0.42, 0.24] guesses, against people's 1.29 [0.29, 2.28]) and part of it with the paper's search (0.51 [0.05, 0.97]); the exact and noisy models are faster after Max-EIG histories, as the ideal player is. [Fitted models on the E1 positions](results/study_a/README.md#post-hoc-the-fitted-models-on-the-experiment-1-positions-e1_simulation_convergedjson)
+- **Study A, post hoc:** simulated on the Experiment 1 positions, the fitted bounded model shows no reliable effect with converged fits (−0.09 [−0.42, 0.24] guesses, against people's 1.29 [0.29, 2.28]) and part of it with the paper's search (0.51 [0.05, 0.97]); the exact and noisy models are faster after Max-EIG histories, as the ideal player is. In free play, with converged fits, the leaky and bounded models use single-color queries about as often as people after the first guess (0.153 and 0.131 vs. 0.149) and the unbounded model almost never does (0.016); with the paper's search no model comes close. [Fitted models on the E1 positions](results/study_a/README.md#post-hoc-the-fitted-models-on-the-experiment-1-positions-e1_simulation_convergedjson), [in free play](results/study_a/README.md#post-hoc-the-fitted-models-in-free-play-e3_simulation_convergedjson)
 - **B1, planned (primary):** people need 1.29 [0.29, 2.28] more guesses after Max-EIG than after Simple histories; Haiku and Opus are faster, like the ideal player (Holm-significant), and gpt-oss-120b is inconclusive. [B1][b-b1]
 - **B1, exploratory (post hoc):** with Study A's control, gpt-oss-120b shows part of people's cost (0.41 [0.19, 0.98] of it) and the Claude models no detectable cost. [B1, exploratory][b-b1x]
 - **Queries (descriptive):** capable models ask more informative queries than people but rarely use people's simplest, single-color queries (at most 5% of guesses vs. 18%). [Free play][b-b1]
@@ -116,7 +117,7 @@ Every step of the three studies, in order, with the section that reports it and 
 mastermind/          core package: game engine and ideal observer, human models, process models,
                      usefulness, prompts, language-model client, symmetry utilities
 experiments/
-  study_a/           human reproduction, representation cache, model fits, recovery, E1 simulation
+  study_a/           human reproduction, representation cache, model fits, recovery, simulations of the fitted models
   study_b/           screening, games (B1), human models fitted to model play (B1b), query structure,
                      probe battery (B2), process models (B3), native question choice
   study_c/           aid effects (C-a), reply-cap pilot, fresh families, prediction test (C-c), choice shift (C-b), post hoc checks
@@ -160,7 +161,7 @@ bash experiments/reproduce_summaries.sh     # every summary and figure; no model
 git status --short                          # prints nothing: every output is byte-identical
 ```
 
-- The script regenerates every summary and figure computed from the saved records and fits. Not regenerated, because they are its inputs: the model-run records and screening summaries; the reply-cap pilot; the representation caches and the state-family splits; every fit, refit and bootstrap resample, including the product-rule check; the simulations of the fitted human models on the Experiment 1 positions (`results/study_a/e1_simulation*.csv`; `simulate_e1.py run`); the reply-time audit (`results/study_b/b1/qwen3-32b_rerun_audit.json`); and Study C's calibration, power analysis and lock. Their commands are in [experiments/hpc/README.md](experiments/hpc/README.md). The full model replies (the reply cache) are not in the repository; records keep the parsed answer and the last 300 characters of each reply.
+- The script regenerates every summary and figure computed from the saved records and fits. Not regenerated, because they are its inputs: the model-run records and screening summaries; the reply-cap pilot; the representation caches and the state-family splits; every fit, refit and bootstrap resample, including the product-rule check; the simulations of the fitted human models (`results/study_a/e1_simulation*.csv` and `e3_simulation*.csv`; `simulate_e1.py run`, `simulate_e3.py run`); the reply-time audit (`results/study_b/b1/qwen3-32b_rerun_audit.json`); and Study C's calibration, power analysis and lock. Their commands are in [experiments/hpc/README.md](experiments/hpc/README.md). The full model replies (the reply cache) are not in the repository; records keep the parsed answer and the last 300 characters of each reply.
 - It uses `.venv/bin/python` (set `PY=python` to use another interpreter). The figures are byte-identical with Arial and the pinned packages installed.
 - Its Study C step, `python experiments/study_c/prediction_test.py score`, first checks the hashes of the six locked code files and stops if any has changed since the lock ([prereg/](prereg/README.md)).
 

@@ -1,0 +1,265 @@
+{
+  "status": "post hoc (chosen after Study A's results were seen); descriptive; measures fixed before the first run",
+  "procedure": "greedy",
+  "design": "each Experiment 3 participant's fitted parameters (greedy fits) play that participant's own games (same secrets) 5 times from the first guess, limit 15 guesses; measures from analyze_b1.play_measures and query_structure.structure; model minus people with a paired bootstrap over participants (20,000 resamples)",
+  "participants": 39,
+  "people": {
+    "games": 390,
+    "solve_rate": 0.864,
+    "guesses_to_solve": {
+      "mean": 7.72,
+      "sd": 3.16
+    },
+    "bits_per_guess_mean": 1.611,
+    "entropy_curve_mean": [
+      8.0,
+      5.509,
+      3.389,
+      1.843,
+      1.162,
+      0.566,
+      0.27,
+      0.121
+    ],
+    "consistent_guess_rate": 0.312,
+    "distinct_colors_per_guess": {
+      "1": 0.184,
+      "2": 0.213,
+      "3": 0.421,
+      "4": 0.183
+    },
+    "distinct_colors_first_guess": {
+      "1": 0.454,
+      "2": 0.108,
+      "3": 0.121,
+      "4": 0.318
+    },
+    "eig_relative_to_max_mean": 0.652,
+    "share_at_max_eig": 0.184,
+    "vstar_relative_to_max_mean": 0.635,
+    "share_at_max_vstar": 0.232,
+    "after_first_guess": {
+      "1": 0.149,
+      "2": 0.226,
+      "3": 0.46,
+      "4": 0.165
+    },
+    "headline": {
+      "single_color_share_all_guesses": 0.184,
+      "single_color_share_after_first_guess": 0.149,
+      "eig_relative_to_max_mean": 0.652
+    }
+  },
+  "models": {
+    "unbounded": {
+      "games": 1950,
+      "solve_rate": 0.973,
+      "guesses_to_solve": {
+        "mean": 6.37,
+        "sd": 2.59
+      },
+      "bits_per_guess_mean": 2.204,
+      "entropy_curve_mean": [
+        8.0,
+        4.831,
+        2.208,
+        0.677,
+        0.171,
+        0.039,
+        0.009,
+        0.002
+      ],
+      "consistent_guess_rate": 0.116,
+      "distinct_colors_per_guess": {
+        "1": 0.013,
+        "2": 0.311,
+        "3": 0.577,
+        "4": 0.098
+      },
+      "distinct_colors_first_guess": {
+        "1": 0.01,
+        "2": 0.327,
+        "3": 0.57,
+        "4": 0.093
+      },
+      "eig_relative_to_max_mean": 0.833,
+      "share_at_max_eig": 0.371,
+      "vstar_relative_to_max_mean": 0.806,
+      "share_at_max_vstar": 0.391,
+      "after_first_guess": {
+        "1": 0.014,
+        "2": 0.308,
+        "3": 0.578,
+        "4": 0.099
+      },
+      "headline": {
+        "single_color_share_all_guesses": 0.013,
+        "single_color_share_after_first_guess": 0.014,
+        "eig_relative_to_max_mean": 0.833
+      },
+      "minus_people": {
+        "single_color_share_all_guesses": {
+          "estimate": -0.17,
+          "ci95": [
+            -0.216,
+            -0.125
+          ]
+        },
+        "single_color_share_after_first_guess": {
+          "estimate": -0.135,
+          "ci95": [
+            -0.173,
+            -0.096
+          ]
+        },
+        "eig_relative_to_max_mean": {
+          "estimate": 0.18,
+          "ci95": [
+            0.154,
+            0.205
+          ]
+        }
+      }
+    },
+    "leaky": {
+      "games": 1950,
+      "solve_rate": 0.988,
+      "guesses_to_solve": {
+        "mean": 7.68,
+        "sd": 2.43
+      },
+      "bits_per_guess_mean": 2.065,
+      "entropy_curve_mean": [
+        8.0,
+        4.917,
+        2.425,
+        0.91,
+        0.327,
+        0.118,
+        0.047,
+        0.023
+      ],
+      "consistent_guess_rate": 0.108,
+      "distinct_colors_per_guess": {
+        "1": 0.051,
+        "2": 0.314,
+        "3": 0.544,
+        "4": 0.091
+      },
+      "distinct_colors_first_guess": {
+        "1": 0.071,
+        "2": 0.331,
+        "3": 0.514,
+        "4": 0.084
+      },
+      "eig_relative_to_max_mean": 0.785,
+      "share_at_max_eig": 0.331,
+      "vstar_relative_to_max_mean": 0.762,
+      "share_at_max_vstar": 0.35,
+      "after_first_guess": {
+        "1": 0.048,
+        "2": 0.312,
+        "3": 0.548,
+        "4": 0.092
+      },
+      "headline": {
+        "single_color_share_all_guesses": 0.051,
+        "single_color_share_after_first_guess": 0.048,
+        "eig_relative_to_max_mean": 0.785
+      },
+      "minus_people": {
+        "single_color_share_all_guesses": {
+          "estimate": -0.133,
+          "ci95": [
+            -0.18,
+            -0.089
+          ]
+        },
+        "single_color_share_after_first_guess": {
+          "estimate": -0.101,
+          "ci95": [
+            -0.142,
+            -0.061
+          ]
+        },
+        "eig_relative_to_max_mean": {
+          "estimate": 0.133,
+          "ci95": [
+            0.095,
+            0.169
+          ]
+        }
+      }
+    },
+    "bounded": {
+      "games": 1950,
+      "solve_rate": 0.898,
+      "guesses_to_solve": {
+        "mean": 8.83,
+        "sd": 2.8
+      },
+      "bits_per_guess_mean": 1.919,
+      "entropy_curve_mean": [
+        8.0,
+        5.081,
+        2.659,
+        1.097,
+        0.451,
+        0.181,
+        0.08,
+        0.026
+      ],
+      "consistent_guess_rate": 0.136,
+      "distinct_colors_per_guess": {
+        "1": 0.072,
+        "2": 0.401,
+        "3": 0.45,
+        "4": 0.077
+      },
+      "distinct_colors_first_guess": {
+        "1": 0.16,
+        "2": 0.409,
+        "3": 0.377,
+        "4": 0.054
+      },
+      "eig_relative_to_max_mean": 0.739,
+      "share_at_max_eig": 0.274,
+      "vstar_relative_to_max_mean": 0.72,
+      "share_at_max_vstar": 0.288,
+      "after_first_guess": {
+        "1": 0.061,
+        "2": 0.401,
+        "3": 0.458,
+        "4": 0.08
+      },
+      "headline": {
+        "single_color_share_all_guesses": 0.072,
+        "single_color_share_after_first_guess": 0.061,
+        "eig_relative_to_max_mean": 0.739
+      },
+      "minus_people": {
+        "single_color_share_all_guesses": {
+          "estimate": -0.112,
+          "ci95": [
+            -0.146,
+            -0.08
+          ]
+        },
+        "single_color_share_after_first_guess": {
+          "estimate": -0.087,
+          "ci95": [
+            -0.116,
+            -0.06
+          ]
+        },
+        "eig_relative_to_max_mean": {
+          "estimate": 0.087,
+          "ci95": [
+            0.064,
+            0.109
+          ]
+        }
+      }
+    }
+  }
+}

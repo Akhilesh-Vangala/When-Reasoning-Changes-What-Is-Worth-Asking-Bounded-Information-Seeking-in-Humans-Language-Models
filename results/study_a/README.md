@@ -54,6 +54,10 @@ below, which names its file.
   1.29 [0.29, 2.28] more guesses after Max-EIG than after Simple histories. With converged fits the bounded model
   shows no reliable effect (−0.09 [−0.42, 0.24]); with the paper's search it shows part of it (0.51 [0.05, 0.97]).
   The unbounded and leaky models are faster after Max-EIG histories, as the ideal player is.
+- **The fitted models in free play (post hoc): noisy updating produces people's simple queries; the bounded
+  representation adds nothing beyond it.** With converged fits, the leaky and bounded models use single-color queries
+  about as often as people after the first guess (0.153 and 0.131; people 0.149), and the unbounded model almost
+  never does (0.016). With the paper's search, no model comes close (at most 0.061).
 
 ## Files
 
@@ -74,6 +78,7 @@ compares the language models with these people's fits in `e3_fits[_converged]/` 
 | `e3_fits_converged_wide/` | sensitivity: converged fits of the three models with wider parameter limits | `e3_model_comparison_converged_wide.json` |
 | `e3_recovery[_converged]/` | recovery: each model simulates every person, and all three are refitted | `e3_recovery_summary[_converged].json` |
 | `e1_simulation[_converged].csv` (files) | post hoc: each person's fitted models continue the Experiment 1 positions, one row per simulated game | `e1_simulation[_converged].json` |
+| `e3_simulation[_converged].csv` (files) | post hoc: each person's fitted models play that person's own Experiment 3 games, one row per simulated game | `e3_simulation[_converged].json` |
 
 ## Behavior
 
@@ -195,6 +200,47 @@ Max-EIG minus Simple, in guesses (95% CI). People: **1.29 [0.29, 2.28]**; ideal 
 - **Conclusion.** The bounded model's better fit to Experiment 3 choices does not carry over to a reliable
   Experiment 1 effect, and the result depends on the fitting procedure, as the margin over the leaky model does
   (Model comparison).
+
+## Post hoc: the fitted models in free play (`e3_simulation[_converged].json`)
+
+The same check for Experiment 3: do the fitted models play the way the people they were fitted to play? This was
+chosen after the results above were seen, and its measures were fixed before the first run
+([`simulate_e3.py`](../../experiments/study_a/simulate_e3.py)).
+
+Design:
+- Each person's fitted parameters (bounded, leaky, unbounded) play that person's own 10 games, with the same secrets
+  and the same 15-guess limit, 5 times. That gives 1,950 games per model.
+- Scoring uses the free-play measures of Study B's B1, so people, the fitted models and the language models are
+  measured by the same code.
+- "Model minus people" uses a paired bootstrap over the 39 people.
+
+Cells give converged fits (primary) / the paper's procedure.
+
+| Measure | People | Unbounded | Leaky | Bounded |
+|---|---|---|---|---|
+| Share of guesses using a single color | 0.184 | 0.015 / 0.013 | 0.161 / 0.051 | 0.145 / 0.072 |
+| … after the first guess | 0.149 | 0.016 / 0.014 | 0.153 / 0.048 | 0.131 / 0.061 |
+| … model minus people, after the first guess (95% CI) | | −0.133 [−0.171, −0.095] / −0.135 [−0.173, −0.096] | **0.004 [−0.010, 0.017]** / −0.101 [−0.142, −0.061] | **−0.017 [−0.036, −0.000]** / −0.087 [−0.116, −0.060] |
+| Single-color first guesses | 0.454 | 0.01 / 0.01 | 0.221 / 0.071 | 0.254 / 0.16 |
+| EIG relative to the best query | 0.652 | 0.809 / 0.833 | 0.713 / 0.785 | 0.700 / 0.739 |
+| … model minus people (95% CI), converged fits | | 0.157 [0.127, 0.184] | 0.06 [0.042, 0.079] | 0.048 [0.027, 0.069] |
+| Guesses still possible given earlier feedback | 0.312 | 0.104 / 0.116 | 0.160 / 0.108 | 0.163 / 0.136 |
+| Solve rate | 0.864 | 0.972 / 0.973 | 0.998 / 0.988 | 0.953 / 0.898 |
+| Guesses to solve | 7.72 | 6.37 / 6.37 | 8.59 / 7.68 | 8.76 / 8.83 |
+
+**Reading.**
+- **Simple queries.**
+  - With converged fits, the two models with noisy belief updating use single-color queries about as often as
+    people after the first guess (leaky 0.153, bounded 0.131; people 0.149).
+  - The exact model almost never does (0.016), like the language models (at most 0.051; Study B).
+  - In these fits, noisy updating is enough to produce people's simple queries. The bounded model does not produce
+    them more than the leaky model does.
+  - With the paper's search, every model uses them far less often than people (at most 0.061).
+- **Informativeness.** Every fitted model asks more informative queries than people, and fewer guesses that are
+  still possible.
+- **Together with the Experiment 1 check.** With converged fits, the noisy models reproduce people's use of simple
+  queries but no fitted model reproduces their Experiment 1 effect. Neither result picks out the bounded model over
+  the leaky one, the pair that recovery also confuses (Model comparison).
 
 ## Discrepancies from the paper
 

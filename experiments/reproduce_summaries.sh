@@ -51,6 +51,11 @@ done
 run experiments/study_b/b1_controlled.py
 # B1 free play, post hoc descriptive: query structure with and without first guesses (reads b1_summary.json)
 run experiments/study_b/query_structure.py
+# Study A, post hoc: the fitted human models in free play, from the saved simulations (scored by the B1 free-play
+# measures; checks people's values against b1_summary.json and b1_query_structure.json)
+for proc in greedy converged; do
+  run experiments/study_a/simulate_e3.py summarize --procedure $proc
+done
 # B2/B3: error profile, intervals, recovery, the pre-stated confirmation, native choice
 run experiments/study_b/fit_process_models.py profile --model qwen3-32b --conditions T0
 run experiments/study_b/fit_process_models.py intervals --model qwen3-32b --condition T0

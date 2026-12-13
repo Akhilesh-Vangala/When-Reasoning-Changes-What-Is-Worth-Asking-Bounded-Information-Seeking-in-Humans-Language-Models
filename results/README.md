@@ -11,7 +11,7 @@ outputs; their commands are listed in [`experiments/hpc/README.md`](../experimen
 
 | Folder | Contents |
 |---|---|
-| `study_a/` | Experiment 1–3 reproduction summaries; per-participant fits of the three human models (`e3_fits*/`), recovery (`e3_recovery*/`), the fitted models' simulation of the Experiment 1 positions (`e1_simulation*`; post hoc) and their summaries |
+| `study_a/` | Experiment 1–3 reproduction summaries; per-participant fits of the three human models (`e3_fits*/`), recovery (`e3_recovery*/`), the fitted models' simulations of the Experiment 1 positions (`e1_simulation*`) and of free play (`e3_simulation*`; both post hoc) and their summaries |
 | `study_b/screening/` | screening of the candidate models (records and summaries) |
 | `study_b/b1/` | B1 game records, one file per model, task and condition |
 | `study_b/*.json` | summaries: B1 (`b1_summary.json`), B1 exploratory (`b1_controlled.json`), free-play query structure with and without first guesses (`b1_query_structure.json`; post hoc, descriptive), B1b (`b1b_<model>_T0*.json`) and B3 recovery (`process_recovery*_summary.json`) |

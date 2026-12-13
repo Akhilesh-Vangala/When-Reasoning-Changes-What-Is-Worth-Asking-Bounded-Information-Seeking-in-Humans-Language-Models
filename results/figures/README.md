@@ -68,7 +68,7 @@ within condition.
 - Below the line are models that solve fewer than half their free-play games: raw point estimates only (hollow
   gray). The rule was set after the solve rates were seen, before any contrast. Under each name: the share of
   games solved after Simple → after Max-EIG histories. Qwen3-32B and Phi-4 are worse after complex histories mainly
-  by failing to solve: the direction is robust, the size is not identified. OLMo-2-32B almost never solves, so its
+  by failing to solve: the direction holds under every unsolved score, the size is not identified. OLMo-2-32B almost never solves, so its
   estimate is uninformative.
 
 **(A2)** Exploratory (post hoc): the same contrast with Study A's control for the number of supplied guesses and the
