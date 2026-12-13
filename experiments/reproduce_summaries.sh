@@ -42,6 +42,11 @@ done
 # Runs after B1b because its capability table reads the B1b summaries.
 MODELS=$(ls results/study_b/b1/*_e1_T0.jsonl | xargs -n1 basename | sed 's/_e1_T0.jsonl//' | tr '\n' ' ')
 run experiments/study_b/analyze_b1.py --models $MODELS
+# Study A, post hoc: the fitted human models on the Experiment 1 positions, from the saved simulations
+# (scored by analyze_b1's functions; checks people's values against b1_summary.json)
+for proc in greedy converged; do
+  run experiments/study_a/simulate_e1.py summarize --procedure $proc
+done
 # B1, exploratory: the same contrast with Study A's controls, every agent (reads b1_summary.json)
 run experiments/study_b/b1_controlled.py
 # B1 free play, post hoc descriptive: query structure with and without first guesses (reads b1_summary.json)

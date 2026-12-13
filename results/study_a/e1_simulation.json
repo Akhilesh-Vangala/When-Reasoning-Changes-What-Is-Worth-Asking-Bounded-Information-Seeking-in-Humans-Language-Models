@@ -1,0 +1,119 @@
+{
+  "status": "post hoc (chosen after Study A's results were seen); measures fixed before the first run",
+  "procedure": "greedy",
+  "design": "each Experiment 3 participant's fitted parameters (greedy fits) continue each of the 113 Experiment 1 positions with a supplied history 5 times; guesses after the history, unsolved = 16 (limit 15); bootstrap over positions within condition, 20,000 resamples, as for people in analyze_b1",
+  "participants": 39,
+  "games_per_position_per_model": 195,
+  "humans": {
+    "games": 286,
+    "solve_rate_by_condition": {
+      "Max-EIG": 0.95,
+      "Simple": 0.932
+    },
+    "mean_guesses_by_condition": {
+      "Max-EIG": 6.81,
+      "Simple": 5.51
+    },
+    "maxeig_minus_simple": 1.29,
+    "maxeig_minus_simple_solved_games_only": 1.58,
+    "one_code_subset": {
+      "games": 46,
+      "mean_guesses": 5.87,
+      "solve_rate": 0.957
+    },
+    "ci95": [
+      0.29,
+      2.28
+    ]
+  },
+  "ideal_player_effect": -0.59,
+  "models": {
+    "unbounded": {
+      "games": 22035,
+      "solve_rate_by_condition": {
+        "Max-EIG": 0.982,
+        "Simple": 0.973
+      },
+      "mean_guesses_by_condition": {
+        "Max-EIG": 4.6,
+        "Simple": 5.69
+      },
+      "maxeig_minus_simple": -1.09,
+      "maxeig_minus_simple_solved_games_only": -1.02,
+      "one_code_subset": {
+        "games": 3705,
+        "mean_guesses": 3.28,
+        "solve_rate": 0.987
+      },
+      "ci95": [
+        -1.42,
+        -0.77
+      ],
+      "difference_from_humans": {
+        "estimate": -2.39,
+        "ci95": [
+          -3.43,
+          -1.33
+        ]
+      }
+    },
+    "leaky": {
+      "games": 22035,
+      "solve_rate_by_condition": {
+        "Max-EIG": 0.99,
+        "Simple": 0.99
+      },
+      "mean_guesses_by_condition": {
+        "Max-EIG": 5.83,
+        "Simple": 6.56
+      },
+      "maxeig_minus_simple": -0.73,
+      "maxeig_minus_simple_solved_games_only": -0.74,
+      "one_code_subset": {
+        "games": 3705,
+        "mean_guesses": 4.73,
+        "solve_rate": 0.992
+      },
+      "ci95": [
+        -1.04,
+        -0.43
+      ],
+      "difference_from_humans": {
+        "estimate": -2.03,
+        "ci95": [
+          -3.05,
+          -0.97
+        ]
+      }
+    },
+    "bounded": {
+      "games": 22035,
+      "solve_rate_by_condition": {
+        "Max-EIG": 0.916,
+        "Simple": 0.927
+      },
+      "mean_guesses_by_condition": {
+        "Max-EIG": 8.17,
+        "Simple": 7.67
+      },
+      "maxeig_minus_simple": 0.51,
+      "maxeig_minus_simple_solved_games_only": 0.44,
+      "one_code_subset": {
+        "games": 3705,
+        "mean_guesses": 7.36,
+        "solve_rate": 0.926
+      },
+      "ci95": [
+        0.05,
+        0.97
+      ],
+      "difference_from_humans": {
+        "estimate": -0.79,
+        "ci95": [
+          -1.86,
+          0.31
+        ]
+      }
+    }
+  }
+}
