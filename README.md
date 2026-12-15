@@ -2,194 +2,325 @@
 
 **Bounded Information Seeking in Humans and Language Models**
 
-Akhilesh Vangala, Sanvi Jagtap, Lucas Yao, Lam Tran Bach (New York University, 2026).
-Preregistration (Study C): [osf.io/a4mhn](https://osf.io/a4mhn).
+Akhilesh Vangala, Sanvi Jagtap, Lucas Yao and Lam Tran Bach<br>
+Center for Data Science, New York University, 2026
 
-![One task, three studies and a preregistered prediction test](results/figures/fig1_overview.png)
+Code, data records and results of three studies in Mastermind. Study C's tests are preregistered:
+[osf.io/a4mhn](https://osf.io/a4mhn).
 
-*All studies use 4-position, 4-color Mastermind (256 codes), where ideal Bayesian inference is exact
-([Figure 1](results/figures/README.md#figure-1-fig1_overview-design)).*
+![The task, the three studies and the prediction test](results/figures/fig1_overview.png)
 
-## In brief
+**Contents:** [Summary](#summary) · [Findings](#findings) · [Where each result is](#where-each-result-is) ·
+[Names used in the code](#names-used-in-the-code) · [Repository layout](#repository-layout) · [Setup](#setup) ·
+[Reproducing the results](#reproducing-the-results) · [Preregistration](#preregistration-and-status-of-the-analyses) ·
+[License and citation](#license-and-citation) · [References](#references)
 
-Cheyette et al. (2025) found that people playing Mastermind trade informativity for interpretability; we asked whether
-language models do too, and whether measures of how a model uses evidence predict how a reasoning aid changes which
-questions are worth asking. **People** need more guesses after informative but complex histories than after simple
-ones, and the bounded-representation model is the better fit for most of them. Simulated with people's fitted
-parameters (post hoc), the bounded model produces at most part of their Experiment 1 effect, and its use of simple
-queries is matched by the noisy-inference model (Study A). **Language models:** on the planned measure, the models
-that solve at least half their games show no reliable human-like cost (Claude Haiku 5.5 and Claude Opus 5.5 go the
-ideal player's way; gpt-oss-120b is inconclusive and shows part of people's cost in an exploratory analysis), and they
-ask more informative queries than people but rarely use people's simplest, single-color queries (Study B). **The
-aid:** the model studied in depth, Qwen3-32B, uses evidence noisily (Study B); a structured reasoning aid did not make
-its evidence use more exact. Switching to the aid did change which of two questions was more useful to the model,
-beyond sampling noise (post hoc; no placebo prompt was compared), but in a preregistered test a model fitted to its
-evidence use predicted these changes no better than four baselines, and post hoc, no predictor ordered the pairs by
-the aid's effect as well as a predictor of the planned strength would (Study C).
+## Summary
 
-## Start here
+People trade informativity for interpretability when they ask questions. In Mastermind, informative but complex clues
+cost them extra guesses, they come to prefer simpler questions, and a bounded model that reads clues through simple
+approximate rules describes their play best (Cheyette et al., 2025). We tested whether this account extends to language
+models, and whether a model of how a reasoner reads clues predicts which questions a reasoning aid makes more useful.
+The game has 4 positions and 4 colors, so there are 256 codes and ideal inference can be computed exactly.
 
-| If you want to … | Go to |
-|---|---|
-| read the findings of each study, every number traced to its file | [Study A](results/study_a/README.md) · [Study B](results/study_b/README.md) · [Study C](results/study_c/README.md) |
-| see the primary tests across studies (Holm) and how the result files are named | [results/README.md](results/README.md) |
-| read the preregistration | [prereg/](prereg/README.md) · [OSF a4mhn](https://osf.io/a4mhn) |
-| see the figures and their captions | [results/figures/](results/figures/README.md) |
-| read the code for each study | [Study A](experiments/study_a/README.md) · [Study B](experiments/study_b/README.md) · [Study C](experiments/study_c/README.md) · core package [mastermind/](mastermind/) |
-| see the cluster jobs behind the model runs and fits | [experiments/hpc/](experiments/hpc/README.md) |
-| reproduce every summary and figure | [Reproduce and verify](#reproduce-and-verify) |
+- **Study A (people).** The human findings reproduce, but simulations of the fitted bounded model show at most part of
+  the cost.
+- **Study B (language models).** Of six models that continue the same games, the three capable ones ask more
+  informative questions than people, rarely ask the simplest ones, and show at most part of the cost. A weaker model,
+  Qwen3-32B, reads clues noisily.
+- **Study C (reasoning aid).** A structured aid makes Qwen3-32B's reading noisier. In preregistered tests, a model
+  fitted to its reading does not predict which questions the aid makes more useful, and the model's own choices do not
+  follow that change.
 
-## The project end to end
+The account derives the cost, the preference for simple questions and the fit of the bounded model from one source.
+In these studies the three come apart.
 
-Every step of the three studies, in order, with the section that reports it and its limits.
+## Findings
 
-| Study | Step | Reported in |
+Brackets are 95% intervals. Each study's write-up gives every number with its file, the checks, and the departures
+from the plan: [Study A](results/study_a/README.md), [Study B](results/study_b/README.md),
+[Study C](results/study_c/README.md).
+
+### Study A: people
+
+- **Behavior reproduces.** People need more guesses after informative but complex (Max-EIG) histories than after
+  Simple ones (2.31 in the published regression, against 2.29 in the original). In Experiment 2 they come to prefer the
+  simpler query (descriptive: the data of 33 of the 40 people are released).
+- **The bounded model fits best, by a smaller margin.** It has the lowest AIC for 33 of 39 people and predicts held-out
+  people better in total than the leaky model. Its mean AIC advantage over the leaky model is 27.8, against 72.3 in the
+  original.
+- **The fitted bounded model shows at most part of the cost (post hoc).** Played on the same positions, it shows no
+  reliable raw cost with converged fits (−0.09 [−0.42, 0.24] guesses; people 1.29 [0.29, 2.28]) and part of it with the
+  published search (0.51 [0.05, 0.97]).
+- **Noise alone yields simple questions (post hoc).** After the first guess, the fitted leaky model asks single-color
+  queries about as often as people do (0.153 against 0.149 of guesses, converged fits).
+
+### Study B: language models
+
+- **Raw cost (planned).** No capable model reliably needs more guesses after Max-EIG histories. Claude Haiku 5.5
+  (−0.56, Holm p = 0.007) and Claude Opus 5.5 (−0.79, Holm p < 0.001) need fewer, as the ideal player does. For
+  gpt-oss-120b the test is inconclusive (0.23 [−0.23, 0.69]).
+- **Controlled cost (post hoc).** With the number of supplied guesses and the codes left held fixed, the cost is 2.41
+  [1.21, 3.61] guesses in people and 0.99 [0.50, 1.49] in gpt-oss-120b, and none is detectable in Haiku or Opus.
+  Qwen3-32B (3.39) and Phi-4 (3.74) have the largest point estimates, but these depend on how unsolved games are scored.
+- **Simple questions (descriptive).** The capable models ask more informative queries than people (85% to 94% of the
+  best query's EIG, against 65%) and use a single color in under 1% of their guesses, against 18% in people.
+- **Model fit (planned).** The bounded model has the lowest AIC for each capable model, but its advantage over the
+  unbounded model is 0.16 to 0.36 per guess, against a median of 1.49 in people. With the published search, the
+  unbounded model fits gpt-oss-120b and Haiku best.
+- **Clue reading in Qwen3-32B (planned).** Its most common error is to rule out codes that are still possible. Accounts
+  with noisy reading fit far better than exact reading, but the best rule-based account is not reliably better than
+  noise alone (4.5 [−1.2, 10.9] in held-out log likelihood, Holm p = 0.21).
+
+### Study C: a structured reasoning aid
+
+- **The aid does not make reading more exact.** The share of random reading rises from 0.42 to 0.52 (difference 0.10
+  [0.03, 0.17]). Finished replies name a possible code more often (0.34 against 0.24), but more replies are cut off
+  (19% against 5%).
+- **Prediction test (preregistered): not supported.** The aid changes which of two queries is more useful beyond
+  sampling noise (post hoc), but the aid model predicts these changes no better than any of four simpler predictors
+  (all Holm p = 1.00). The realized power was about 0.50, not the planned 0.864 (post hoc). A post hoc check of
+  ordering alone, with power 0.98, finds no predictor of the planned strength.
+- **Choice test (preregistered): not supported.** Qwen3-32B's choices do not shift toward the queries that the aid makes
+  more useful (slope −0.63 [−2.50, 1.32], p = 0.75). The change in usefulness is measured with low reliability, so a
+  modest link cannot be excluded.
+
+## Where each result is
+
+Summary files are in `results/` and scripts in `experiments/`, each in the folder of its study.
+
+### Study A
+
+| Question | Status | Summary file | Script |
+|---|---|---|---|
+| [Do the human findings reproduce?][a-beh] | reproduction | `e1_reproduction.json`, `e2_descriptive.json`, `e3_reproduction.json` | `e1_reproduction.py`, `e2_descriptive.py`, `e3_reproduction.py` |
+| [Which human model fits people best?][a-fit] | reproduction | `e3_model_comparison*.json`, `e3_heldout*.json` | `fit_human_models.py` |
+| [Can the fits tell the models apart?][a-fit] | check | `e3_recovery_summary*.json` | `recover_human_models.py` |
+| [Do the fitted models show the cost?][a-sim1] | post hoc | `e1_simulation*.json` | `simulate_e1.py` |
+| [Do the fitted models play as people do?][a-sim3] | post hoc | `e3_simulation*.json` | `simulate_e3.py` |
+
+### Study B
+
+| Question | Status | Summary file | Script |
+|---|---|---|---|
+| [Do language models show the raw cost?][b-b1] (B1) | planned | `b1_summary.json` | `play_games.py`, `analyze_b1.py` |
+| [Does a cost remain with the history controlled?][b-b1x] (B1) | post hoc | `b1_controlled.json` | `b1_controlled.py` |
+| [Do they ask simple questions?][b-b1] (B1, free play) | descriptive | `b1_summary.json`, `b1_query_structure.json` | `analyze_b1.py`, `query_structure.py` |
+| [Do the human models fit their play?][b-b1b] (B1b) | planned | `b1b_<model>_T0*.json` | `fit_llm_human_models.py` |
+| [How does Qwen3-32B read clues?][b-b23] (B2, B3) | planned | `process_fits/`, `process_recovery*_summary.json` | `probe_battery.py`, `fit_process_models.py`, `recover_process_models.py` |
+| [Which queries does Qwen3-32B choose?][b-nc] | descriptive | `native_choice/` | `usefulness_choice.py`, `native_choice.py` |
+
+### Study C
+
+| Question | Status | Summary file | Script |
+|---|---|---|---|
+| [Does the aid make reading more exact?][c-ca] (C-a) | planned | `ca_aid_effects.json` | `aid_effects.py` |
+| [Can the aid's effect on usefulness be predicted?][c-cc] (C-c, H3) | preregistered | `cc_score.json` | `prediction_test.py` |
+| [Do the model's own choices follow that effect?][c-cb] (C-b, H4) | preregistered | `cb_choice_shift_c_confirmation.json` | `choice_shift.py` |
+| [What power did the prediction test have?][c-design] | post hoc | `cc_noise_check.json` | `noise_check.py` |
+| [What does its null result show?][c-order] | post hoc | `cc_null_informativeness.json` | `null_informativeness.py` |
+
+### Across the studies
+
+| Output | File | Script |
 |---|---|---|
-| **A** People | Use the released Mastermind data from three experiments | [Behavior][a-beh] |
-| | Reproduce: people solve faster after simpler guesses | [Behavior][a-beh] (E1) |
-| | Reproduce: people choose simpler, less informative queries | [Behavior][a-beh] (E2). Limit: descriptive only, 33 of 40 people's data released; the published coefficients reproduce |
-| | Compare the bounded model with the noisy-inference and ideal-observer accounts | [Model comparison](results/study_a/README.md#model-comparison-e3-solved-games-per-participant): the ranking reproduces; margin over leaky 27.8 vs. the published 72.3 |
-| | Check that the fitted models produce people's Experiment 1 effect (post hoc) | [Fitted models on the E1 positions](results/study_a/README.md#post-hoc-the-fitted-models-on-the-experiment-1-positions-e1_simulation_convergedjson): the bounded model shows no reliable effect with converged fits, and part of it with the paper's search |
-| | Check that the fitted models play as people do in free play (post hoc) | [Fitted models in free play](results/study_a/README.md#post-hoc-the-fitted-models-in-free-play-e3_simulation_convergedjson): with converged fits the leaky and bounded models use simple queries about as often as people; the unbounded model almost never does |
-| **B** Language models | Select and run models across capabilities | [Models](results/study_b/README.md#models): four open-weight, two proprietary |
-| | Continue games from the participants' positions, after informative but complex and after simpler guesses | [B1][b-b1] |
-| | Play full games, each guess scored against the best available query (EIG and V*) | [B1][b-b1], free play |
-| | Test whether models play better after simpler guesses, as people do | [B1][b-b1] (planned) and [B1, exploratory][b-b1x] |
-| | Test whether they prefer interpretable queries, as people do | [B1][b-b1], free play of every model. Limit: the Experiment 2-style choice only for Qwen3-32B ([Study B, Departures, item 14](results/study_b/README.md#departures-from-the-plan)) |
-| | Describe how these patterns change with capability | [B1, exploratory][b-b1x]. Limit: descriptive only; six models that differ in family, size and reasoning setting |
-| | Fit the human models to model play and compare them by AIC | [B1b][b-b1b]. Limit: only the three models that pass the solve-rate rule; converged fits primary ([Study B, Departures, items 1–2](results/study_b/README.md#departures-from-the-plan)) |
-| | Compare the fitted parameters with people's | [B1b][b-b1b]. Limit: for gpt-oss and Haiku the parameters sit at their limits, so the comparison rests on ΔAIC per decision |
-| | Probe one model in depth: which codes are still possible? | [B2][b-b23] (Qwen3-32B) |
-| | Compare exact-inference, noisy-evidence and representational-approximation accounts of its answers | [B3][b-b23], with the product-rule check and errors by number of clues |
-| | Check parameter and model recovery | [B3][b-b23]: at Qwen3's fitted values M2c cannot be distinguished from M1 |
-| **C** Reasoning aid | Build a structured aid that checks candidate codes against each clue step by step | [Study C](results/study_c/README.md), Conditions (T3) |
-| | Compare it with standard and length-matched prompts; measure how it changes evidence use | [C-a][c-ca] |
-| | Measure usefulness: the chance that the model names the secret after a question's answer | [C-c][c-cc] (Measure); its level in [Post hoc descriptives](results/study_c/README.md#post-hoc-descriptives-cc_usefulness_descriptivesjson-not-part-of-the-locked-analysis) |
-| | Predict how the aid changes each question's usefulness on held-out states, against difficulty baselines (preregistered) | [C-c][c-cc] (H3, not supported). Limit: realized power about 0.50, not the planned 0.864 ([post hoc](results/study_c/README.md#design-check-post-hoc-cc_noise_checkjson-not-part-of-the-locked-analysis)) |
-| | Test whether the model's own choices shift toward the questions the aid makes more useful (preregistered) | [C-b][c-cb] (H4, not supported; choices are zero-shot) |
+| [Primary tests with Holm's correction](results/README.md#primary-tests-across-studies-primary_testsjson) | `results/primary_tests.json` | `experiments/primary_tests.py` |
+| [Figures and captions](results/figures/README.md) | `results/figures/*.png` | `experiments/make_figures.py` |
 
-## Terms
+## Names used in the code
 
-- **The paper:** Cheyette et al. (2025), whose data, models and fitting procedure Study A reproduces
-  ([References](#references)); its model-comparison values come from the author-hosted version.
-- **Experiments 1–3 (E1–E3):** the paper's experiments. E1: people continue games from supplied starting positions
-  (Simple or Max-EIG histories); E2: forced choice between a simpler and a more informative guess; E3: free play,
-  10 games per person, to which the human models are fitted.
-- **Analysis labels.** Study B: **B1**, the human signature effect (games continued from the E1 positions, and free
-  play); **B1b**, the human models fitted to model free play; **B2**, the probe battery (which codes are still
-  possible?); **B3**, process models of the battery answers. Study C: **C-a**, how the aid changes evidence use;
-  **C-c**, whether the support map predicts the aid's change in usefulness (hypothesis **H3**); **C-b**, whether the
-  model's own choices follow that change (**H4**).
-- **Codes:** the four colors are written as digits 1–4 in the prompts and the code; a code such as 1122 has 4
-  positions.
-- **EIG** (expected information gain): how much a query's feedback is expected to reduce uncertainty about the secret, in bits (the standard measure of a question's value; Rothe et al., 2018).
-- **V\***: the chance that an exact reasoner names the secret right after a query's answer (m/K: the query's m distinct answers among the K codes still possible).
-- **Ideal observer vs. ideal player:** the ideal observer is exact Bayesian inference (Study A's unbounded model); the ideal player is a greedy player that always asks the maximum-EIG query (B1's reference).
-- **Unbounded, leaky and bounded models** (Study A, from Cheyette et al.): *unbounded*, exact belief updating; *leaky*, noisy belief updating (noisy inference); *bounded*, noisy updating that reads each clue through simple grammar-based approximations (the bounded-representation model).
-- **Representation cache:** the bounded model's precomputed grammar-based approximations of each clue. The authors' cache is unreleased, so it was rebuilt ([data/model_cache/](data/model_cache/README.md)).
-- **Paper's search vs. converged fits:** the human models are fitted with the paper's greedy search (the reproduction) and with a procedure that reaches the maximum likelihood (converged fits, primary).
-- **Simple vs. Max-EIG histories:** Experiment 1 starting positions whose supplied guesses use few colors and are easy to interpret (Simple) or maximize EIG (Max-EIG: informative but complex).
-- **Solve-rate rule:** inferential B1 results and B1b only for models that solve at least half of their 100 free-play games (set after the solve rates were seen, before any contrast was run).
-- **ΔAIC per decision:** one model's AIC advantage over another divided by the number of guesses fitted, so that people and models with different amounts of data can be compared.
-- **Depth model:** Qwen3-32B, the one model studied in depth (B2, B3 and Study C).
-- **Process models** (B3): M0 exact inference with reporting noise; M1 noisy evidence use (noise ν); M2c and M2s representational approximations (conservative, the human-style one, and symmetric); M3 forgetting clues.
-- **Usefulness U:** the chance that the model names the secret right after seeing a query's answer, measured from its replies.
-- **Γ:** the aid's change in which query of a pair is more useful, [U(q1, T3) − U(q2, T3)] − [U(q1, T0) − U(q2, T0)]; the **support map**, H3's primary predictor, is M2s at its T0 parameters plus one parameter for the aid.
-- **T0–T3:** prompt conditions: standard, length-matched control, generic "check your work", structured aid. "Reasoning" in the title means this prompted aid (T3), not a model's built-in thinking mode.
-- **Primary tests:** B1, B3 and C-b (H4), Holm-corrected together ([results/README.md](results/README.md#primary-tests-across-studies-primary_testsjson)); H3 has its own preregistered Holm correction across four rivals.
-- **Status labels:** *planned*: set out in the project's design before the runs (not part of this repository; each study README lists the departures from it); *pre-stated*: committed to this repository before the data were collected, not registered on OSF (the M1a confirmation in B3); *preregistered*: hash-locked and registered on OSF before any confirmation data were collected; *exploratory (post hoc)*: chosen after results were seen; *descriptive*: no test.
+File names, data fields and the detailed write-ups use short labels. These tables link each label to its meaning.
 
-## Main findings
+### The task
 
-- **Study A (people):** Experiments 1 and 3 reproduce, Experiment 2 descriptively; the bounded model is the better fit for 33 of 39 people, with a smaller margin over the leaky model than published, and the results depend modestly on the rebuilt representation cache. [Study A](results/study_a/README.md#summary)
-- **Study A, post hoc:** simulated on the Experiment 1 positions, the fitted bounded model shows no reliable effect with converged fits (−0.09 [−0.42, 0.24] guesses, against people's 1.29 [0.29, 2.28]) and part of it with the paper's search (0.51 [0.05, 0.97]); the exact and noisy models are faster after Max-EIG histories, as the ideal player is. In free play, with converged fits, the leaky and bounded models use single-color queries about as often as people after the first guess (0.153 and 0.131 vs. 0.149) and the unbounded model almost never does (0.016); with the paper's search no model comes close. [Fitted models on the E1 positions](results/study_a/README.md#post-hoc-the-fitted-models-on-the-experiment-1-positions-e1_simulation_convergedjson), [in free play](results/study_a/README.md#post-hoc-the-fitted-models-in-free-play-e3_simulation_convergedjson)
-- **B1, planned (primary):** people need 1.29 [0.29, 2.28] more guesses after Max-EIG than after Simple histories; Haiku and Opus are faster, like the ideal player (Holm-significant), and gpt-oss-120b is inconclusive. [B1][b-b1]
-- **B1, exploratory (post hoc):** with Study A's control, gpt-oss-120b shows part of people's cost (0.41 [0.19, 0.98] of it) and the Claude models no detectable cost. [B1, exploratory][b-b1x]
-- **Queries (descriptive):** capable models ask more informative queries than people but rarely use people's simplest, single-color queries (at most 5% of guesses vs. 18%). [Free play][b-b1]
-- **B1b (planned; outside the Holm family):** fitted to the free play of the three models that pass the solve-rate rule, the bounded model's advantage over the unbounded model is far smaller than in people (0.16–0.36 vs. people's median 1.49 per decision with converged fits; with the paper's search the unbounded model fits gpt-oss and Haiku best; Opus's margin depends on the representation cache). [B1b][b-b1b]
-- **B2/B3 (Qwen3-32B):** its evidence use is noisy, mostly ruling out codes that are still possible; no structured account is reliably better than plain noise (planned test, Holm p 0.21). [B2 and B3][b-b23]
-- **C-a (planned contrasts; intervals unadjusted):** the structured aid did not make evidence use more exact: the fitted noise rose (ν 0.42 → 0.52); finished replies named a still-possible code more often, but more replies were cut off at the reply cap. [C-a][c-ca]
-- **C-c and C-b (H3, H4; preregistered): not supported.** Γ, the aid's change in which query of a pair is more useful, varies beyond sampling noise (split-half reliability 0.17 [0.03, 0.30], post hoc; T3 against T0, with no placebo prompt), but the support map predicted it no better than any of four rivals (all Holm p = 1.00), and no predictor orders the pairs by Γ as well as a predictor of the planned strength would (post hoc); Qwen3's own choices show no sign of following Γ, though a modest link cannot be excluded. [C-c][c-cc], [C-b][c-cb]
+| Term | Meaning | Label |
+|---|---|---|
+| Code, query, clue | A code is a row of four colors, written with the digits 1 to 4. A query is a guess. A clue is a guess with its feedback (black: right color, right place; white: right color, wrong place) | `guess`, `black`, `white` |
+| EIG | Expected information gain of a query, in bits: how much its answer is expected to reduce uncertainty about the secret | `eig` |
+| Ideal player | Always asks the query with the highest EIG | `ideal` |
+| Experiments 1 to 3 | The experiments of Cheyette et al. (2025): games continued from supplied guesses, choice between a simpler and a more informative guess, and free play | `e1`, `e2`, `e3` |
+| Simple and Max-EIG histories | The supplied guesses of Experiment 1. Simple: from the bounded model with a strong preference for simple rules. Max-EIG: the queries with the highest EIG, informative but complex | `Simple`, `Max-EIG` |
+
+### The human models (Studies A and B)
+
+| Term | Meaning | Label |
+|---|---|---|
+| Unbounded, leaky, bounded | Exact reading of clues; exact reading with noise; noisy reading through simple approximate rules | `unbounded`, `leaky`, `bounded` |
+| Rule sets | The bounded model's precomputed rules for every clue, also called the representation cache. The authors' rules are not public, so they were rebuilt | `data/model_cache/` |
+| Published search, converged fits | The original study's parameter search; the same fits continued to the maximum likelihood (primary) | `greedy`, `converged` |
+
+### Study B
+
+| Term | Meaning | Label |
+|---|---|---|
+| Raw cost | Extra guesses after Max-EIG histories compared with Simple ones (planned) | B1, `b1_summary` |
+| Controlled cost | The same with the number of supplied guesses and the codes left held fixed (post hoc) | B1, `b1_controlled` |
+| Capable models | The models that solve at least half of their free-play games (the solve-rate rule): gpt-oss-120b, Claude Haiku 5.5 and Claude Opus 5.5. Only these are tested and fitted | `eligible_for_inference` |
+| Model fit | The human models fitted to a language model's free play. The advantage per guess is the AIC difference divided by the number of guesses | B1b, `dAIC_per_decision` |
+| Probes | Questions to Qwen3-32B, the "depth model", about which codes are still possible. Near misses are ruled out only by the newest clue, far misses by an earlier one | B2, `battery/` |
+| Accounts of clue reading | Exact (`M0`); noise only (`M1`); human-style rules, which never rule out a possible code (`M2c`); symmetric rules, which can (`M2s`); forgetting (`M3`); two error rates, post hoc (`M1a`) | B3, `process_fits/` |
+| Share of random reading, ν | How much of each reading is random: 0 is exact, 1 carries no information | `nu` |
+| State family | One history, kept with all its relabelings so that equivalent problems never fall into different splits | `family_id` |
+
+### Study C
+
+| Term | Meaning | Label |
+|---|---|---|
+| Prompts | Standard (`T0`); length-matched paragraph (`T1`); generic instruction to check the work (`T2`); structured aid (`T3`). "Reasoning" in the title means this aid, not a model's built-in thinking | `condition` |
+| Usefulness, U | The chance that the model names the secret after a query's answer | `usefulness_observed`, `usefulness_predicted` |
+| Γ | The aid's change in the relative usefulness of two queries: [U<sub>aid</sub>(q<sub>1</sub>) − U<sub>aid</sub>(q<sub>2</sub>)] − [U<sub>std</sub>(q<sub>1</sub>) − U<sub>std</sub>(q<sub>2</sub>)] | `observed_gamma`, `gamma_hat` (predicted) |
+| Aid's effect on reading | Error rates and fitted parameters under the four prompts | C-a, `ca_*` |
+| Prediction test | Can the aid model predict Γ better than four simpler predictors? | C-c, H3, `cc_*` |
+| Choice test | Do the model's own choices follow Γ? | C-b, H4, `cb_*` |
+| Aid model | The primary predictor of Γ: symmetric rules fitted under the standard prompt, plus one parameter for the aid | `support_map` |
+| Simpler predictors | Regression on difficulty; random replies only; equal gain for every query (Γ = 0); exact reader with random replies | `difficulty_regression`, `reporting_only`, `uniform_gain`, `ideal_noise` |
 
 ## Repository layout
 
 ```
-mastermind/          core package: game engine and ideal observer, human models, process models,
-                     usefulness, prompts, language-model client, symmetry utilities
+mastermind/                core package: game engine, human models, accounts of clue reading, prompts, model client
 experiments/
-  study_a/           human reproduction, representation cache, model fits, recovery, simulations of the fitted models
-  study_b/           screening, games (B1), human models fitted to model play (B1b), query structure,
-                     probe battery (B2), process models (B3), native question choice
-  study_c/           aid effects (C-a), reply-cap pilot, fresh families, prediction test (C-c), choice shift (C-b), post hoc checks
-  primary_tests.py   Holm correction across the primary tests of the three studies
-  make_figures.py    this project's figures, from the saved results (results/figures/)
-  hpc/               SLURM job scripts and the list of cluster runs
-  reproduce_summaries.sh   regenerates every summary and figure from the saved records and fits
-prereg/              Study C analysis plan and prediction lock
-configs/             model registry, model selection and prompt-template hashes
+  study_a/                 reproduction, rule sets, human-model fits, recovery, simulations
+  study_b/                 screening, games, human-model fits, probes, accounts of clue reading, question choice
+  study_c/                 effects of the aid, prediction test, choice test, post hoc checks
+  hpc/                     SLURM scripts and the command of every cluster run
+  primary_tests.py         Holm's correction across the primary tests
+  make_figures.py          the figures in results/figures/
+  reproduce_summaries.sh   regenerates every summary and figure
+prereg/                    Study C's analysis plan and locked predictions
+configs/                   model versions and settings, model selection, prompt hashes
 data/
-  stimuli/           the Experiment 1 starting positions, derived from the human data
-  splits/            state families and their fixed splits
-  model_cache/       rebuilt representation caches for the bounded model
-  human/             where to put the human data (not redistributed; see its README)
-results/             outputs of every script and the write-up of each study
+  human/                   where to place the human data (not redistributed)
+  stimuli/                 the Experiment 1 positions
+  splits/                  histories for the probes and tests, with their fixed splits
+  model_cache/             rebuilt rule sets
+results/
+  study_a/                 reproduction, human-model fits, recovery and simulations
+  study_b/                 games, model fits, probes, accounts of clue reading, choices
+  study_c/                 effects of the aid, prediction and choice tests, post hoc checks
+  figures/                 figures and captions
 ```
 
-Study C's probe-battery, process-fit, usefulness and choice records sit under `results/study_b/`: Study B's scripts
-write them there, and the hash-locked analysis code reads the process fits and the usefulness and choice records at
-those paths.
+Each folder has a README, and each study's README in `results/` is its full write-up. Study C's probe, fit, usefulness
+and choice records are under `results/study_b/`: Study B's scripts write them, and the hash-locked analysis code reads
+them there.
 
 ## Setup
 
 ```
 python3.14 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # API key, only needed for the Claude models; .env is git-ignored
+cp .env.example .env          # API key, needed only to rerun the Claude models
 ```
 
-Python 3.14 with the versions pinned in `requirements.txt`. The human data are not redistributed: download them as
-[data/human/README.md](data/human/README.md) says. The open-weight models were served with vLLM on a GPU cluster, and
-the cache search, per-person fits, recoveries and bootstrap refits ran there as CPU array jobs
-([experiments/hpc/](experiments/hpc/README.md)); the Claude runs, the summaries and the figures run on a laptop.
+- **Versions.** Python 3.14 with the packages pinned in `requirements.txt`.
+- **Human data.** Not redistributed here. Download them as described in
+  [data/human/README.md](data/human/README.md).
+- **Compute.** The open-weight models were served with vLLM on a GPU cluster, and the rule search, fits, recoveries and
+  bootstrap refits ran there as CPU array jobs ([experiments/hpc/](experiments/hpc/README.md)). The Claude runs, the
+  summaries and the figures run on a laptop.
 
-## Reproduce and verify
+## Reproducing the results
 
-With the human data in `data/human/` (Study A, the B1 summaries and the figures read them):
+With the human data in place:
 
 ```
-bash experiments/reproduce_summaries.sh     # every summary and figure; no model calls, no refits (about 2 minutes)
+bash experiments/reproduce_summaries.sh     # every summary and figure, a few minutes
 git status --short                          # prints nothing: every output is byte-identical
 ```
 
-- The script regenerates every summary and figure computed from the saved records and fits. Not regenerated, because they are its inputs: the model-run records and screening summaries; the reply-cap pilot; the representation caches and the state-family splits; every fit, refit and bootstrap resample, including the product-rule check; the simulations of the fitted human models (`results/study_a/e1_simulation*.csv` and `e3_simulation*.csv`; `simulate_e1.py run`, `simulate_e3.py run`); the reply-time audit (`results/study_b/b1/qwen3-32b_rerun_audit.json`); and Study C's calibration, power analysis and lock. Their commands are in [experiments/hpc/README.md](experiments/hpc/README.md). The full model replies (the reply cache) are not in the repository; records keep the parsed answer and the last 300 characters of each reply.
-- It uses `.venv/bin/python` (set `PY=python` to use another interpreter). The figures are byte-identical with Arial and the pinned packages installed.
-- Its Study C step, `python experiments/study_c/prediction_test.py score`, first checks the hashes of the six locked code files and stops if any has changed since the lock ([prereg/](prereg/README.md)).
+The script uses the saved records and fits. It makes no model calls and refits nothing. It also checks that the locked
+analysis code is unchanged before it scores the prediction test.
 
-The human models are fitted two ways, both reported: the paper's greedy search (the reproduction) and converged fits
-(primary; rules in `mastermind/human_models.py`). The per-person fits ran as cluster array jobs; for one participant:
+- **Inputs, not regenerated:** the model records and screening, the rule sets and splits, all fits and resamples, the
+  simulated games of the human models, the reply-cap pilot, the audit of reply times, and Study C's calibration, power
+  analysis and lock. Their commands are in [experiments/hpc/README.md](experiments/hpc/README.md) and the README of each
+  study in `experiments/`.
+- **Model replies:** each record keeps the parsed answer and the last 300 characters of the reply. The full replies are
+  too large for the repository.
+- **Figures:** byte-identical with Arial and the pinned packages installed.
+- **Another interpreter:** set `PY=python` (the default is `.venv/bin/python`).
+
+To refit one person:
 
 ```
-python experiments/study_a/fit_human_models.py fit --participant 0                          # paper's procedure
-python experiments/study_a/fit_human_models.py fit --participant 0 --procedure converged    # converged fits
+python experiments/study_a/fit_human_models.py fit --participant 0                          # published search
+python experiments/study_a/fit_human_models.py fit --participant 0 --procedure converged    # converged fit (primary)
 ```
 
-## License
+## Preregistration and status of the analyses
 
-The code is released under the [MIT License](LICENSE). The human data (Cheyette et al., OSF `vjrqu`) are linked, not
-redistributed, and are not covered by this license ([data/human/README.md](data/human/README.md)).
+Study C's plan and every prediction were hash-locked and registered on OSF on November 20, 2026, before its confirmation
+data were collected ([prereg/](prereg/README.md)). Throughout the repository, an analysis is labeled
+
+- **preregistered:** locked and registered on OSF before the data were collected (H3 and H4);
+- **pre-stated:** committed to this repository before the data were collected, but not registered on OSF (the test of
+  the two-error-rate account);
+- **planned:** set out in the project's design before the runs;
+- **post hoc** or **exploratory:** chosen after results were seen;
+- **descriptive:** reported without a test.
+
+Holm's method corrects five primary tests together: the raw cost in each of the three capable models, rule-based against
+noise-only reading, and the choice test. The project's design named these analyses as primary; how they form one family
+was set after data collection. The prediction test has its own preregistered correction across its four comparisons.
+
+## License and citation
+
+This repository is released under the [MIT License](LICENSE). The human data (Cheyette et al., OSF `vjrqu`) are linked,
+not redistributed, and are not covered by this license. To cite this repository, use
+[CITATION.cff](CITATION.cff) (on GitHub, "Cite this repository").
 
 ## References
 
+**The study reproduced and extended**
+
+- Cheyette, S. J., Callaway, F., Bramley, N. R., Nelson, J. D., & Tenenbaum, J. B. (2023). People seek easily interpretable information. *Proceedings of the 45th Annual Conference of the Cognitive Science Society*. https://escholarship.org/uc/item/5sm2b484
 - Cheyette, S. J., Callaway, F., Bramley, N. R., Nelson, J. D., & Tenenbaum, J. B. (2025). Representational constraints shape human information-seeking. *PsyArXiv*. https://doi.org/10.31234/osf.io/w4b3y_v1
-- Cheyette, S. J., Callaway, F., Bramley, N. R., Nelson, J. D., & Tenenbaum, J. B. (2025). Human active learning rationally trades off informativity and interpretability. Author-hosted version, accessed October 16, 2026. https://samcheyette.com/papers/cheyette_information_seeking_2025.pdf (the source of the paper's model-comparison values: mean ΔAIC 82.5 and 72.3, 37 of 39 people; the PsyArXiv preprint does not report them)
-- Cheyette, S. J., Callaway, F., Bramley, N. R., Nelson, J. D., & Tenenbaum, J. B. Experiment data and model code released with the preprint above. OSF project `vjrqu`. https://osf.io/vjrqu
-- Rothe, A., Lake, B. M., & Gureckis, T. M. (2018). Do people ask good questions? *Computational Brain & Behavior, 1*, 69–89.
+- Cheyette, S. J., Callaway, F., Bramley, N. R., Nelson, J. D., & Tenenbaum, J. B. (2025). *Human active learning rationally trades off informativity and interpretability*. Author-hosted manuscript, accessed October 16, 2026. https://samcheyette.com/papers/cheyette_information_seeking_2025.pdf (source of the published model-comparison values)
+- Cheyette, S. J., et al. *Experiment data and model code* [Data set]. OSF. https://osf.io/vjrqu
+
+**Question asking and bounded cognition**
+
+- Coenen, A., Nelson, J. D., & Gureckis, T. M. (2019). Asking the right questions about the psychology of human inquiry: Nine open challenges. *Psychonomic Bulletin & Review, 26*(5), 1548–1587. https://doi.org/10.3758/s13423-018-1470-5
+- Goodman, N. D., Tenenbaum, J. B., Feldman, J., & Griffiths, T. L. (2008). A rational analysis of rule-based concept learning. *Cognitive Science, 32*(1), 108–154. https://doi.org/10.1080/03640210701802071
+- Gureckis, T. M., & Markant, D. B. (2012). Self-directed learning: A cognitive and computational perspective. *Perspectives on Psychological Science, 7*(5), 464–481. https://doi.org/10.1177/1745691612454304
+- Lieder, F., & Griffiths, T. L. (2020). Resource-rational analysis: Understanding human cognition as the optimal use of limited computational resources. *Behavioral and Brain Sciences, 43*, e1. https://doi.org/10.1017/S0140525X1900061X
+- Nelson, J. D. (2005). Finding useful questions: On Bayesian diagnosticity, probability, impact, and information gain. *Psychological Review, 112*(4), 979–999. https://doi.org/10.1037/0033-295X.112.4.979
+- Rothe, A., Lake, B. M., & Gureckis, T. M. (2018). Do people ask good questions? *Computational Brain & Behavior, 1*(1), 69–89. https://doi.org/10.1007/s42113-018-0005-5
+- Schulz, E., Bertram, L., Hofer, M., & Nelson, J. D. (2019). Exploring the space of human exploration using Entropy Mastermind. *Proceedings of the 41st Annual Conference of the Cognitive Science Society*. https://escholarship.org/uc/item/3bb972t5
+
+**Language models as participants**
+
+- Binz, M., & Schulz, E. (2023). Using cognitive psychology to understand GPT-3. *Proceedings of the National Academy of Sciences, 120*(6), e2218523120. https://doi.org/10.1073/pnas.2218523120
+- Golde, J., Haller, P., Barth, F., & Akbik, A. (2025). MastermindEval: A simple but scalable reasoning benchmark. *ICLR 2025 Workshop on Reasoning and Planning for Large Language Models*. https://arxiv.org/abs/2503.05891
+- Grand, G., Pepe, V., Andreas, J., & Tenenbaum, J. B. (2024). Loose LIPS sink ships: Asking questions in Battleship with language-informed program sampling. *Proceedings of the 46th Annual Conference of the Cognitive Science Society*. https://escholarship.org/uc/item/6gx0t2wj
+- Liu, R., Geng, J., Wu, A. J., Sucholutsky, I., Lombrozo, T., & Griffiths, T. L. (2025). Mind your step (by step): Chain-of-thought can reduce performance on tasks where thinking makes humans worse. *Proceedings of the 42nd International Conference on Machine Learning*. https://arxiv.org/abs/2410.21333
+
+**Models and software** (exact versions in [configs/model_registry.json](configs/model_registry.json))
+
+- Abdin, M., et al. (2024). *Phi-4 technical report*. arXiv:2412.08905. https://arxiv.org/abs/2412.08905
+- Anthropic. (2026). *Models overview* (Claude Haiku 5.5, Claude Opus 5.5). Claude Developer Platform documentation. https://platform.claude.com/docs/en/models/overview
+- Kwon, W., et al. (2023). Efficient memory management for large language model serving with PagedAttention [vLLM]. *Proceedings of the 29th Symposium on Operating Systems Principles*, 611–626. https://doi.org/10.1145/3600006.3613165
+- OpenAI. (2025). *gpt-oss-120b & gpt-oss-20b model card*. arXiv:2508.10925. https://arxiv.org/abs/2508.10925
+- Team OLMo, Walsh, P., et al. (2025). *2 OLMo 2 Furious*. arXiv:2501.00656. https://arxiv.org/abs/2501.00656
+- Yang, A., Li, A., Yang, B., et al. (2025). *Qwen3 technical report*. arXiv:2505.09388. https://arxiv.org/abs/2505.09388
+
+**Methods**
+
+- Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2), 65–70.
+- Palminteri, S., Wyart, V., & Koechlin, E. (2017). The importance of falsification in computational cognitive modeling. *Trends in Cognitive Sciences, 21*(6), 425–433. https://doi.org/10.1016/j.tics.2017.03.011
 
 [a-beh]: results/study_a/README.md#behavior
-[b-b1]: results/study_b/README.md#b1-the-human-signature-effect-b1_summaryjson
-[b-b1x]: results/study_b/README.md#b1-exploratory-the-effect-with-study-as-controls-b1_controlledjson
-[b-b1b]: results/study_b/README.md#b1b-the-human-models-fitted-to-model-free-play-b1b_model_t0_convergedjson
-[b-b23]: results/study_b/README.md#b2-and-b3-how-the-depth-model-uses-evidence-qwen3-32b-t0
-[c-ca]: results/study_c/README.md#c-a-how-the-aid-changes-evidence-use-ca_aid_effectsjson
-[c-cc]: results/study_c/README.md#c-c-does-the-support-map-predict-how-the-aid-changes-usefulness-cc_scorejson-h3-preregistered
+[a-fit]: results/study_a/README.md#model-comparison-e3-solved-games-per-participant
+[a-sim1]: results/study_a/README.md#post-hoc-the-fitted-models-on-the-experiment-1-positions-e1_simulation_convergedjson
+[a-sim3]: results/study_a/README.md#post-hoc-the-fitted-models-in-free-play-e3_simulation_convergedjson
+[b-b1]: results/study_b/README.md#b1-raw-cost-and-free-play-b1_summaryjson
+[b-b1x]: results/study_b/README.md#b1-post-hoc-the-controlled-cost-b1_controlledjson
+[b-b1b]: results/study_b/README.md#b1b-model-fit-b1b_model_t0_convergedjson
+[b-b23]: results/study_b/README.md#b2-and-b3-how-qwen3-32b-reads-clues-t0
+[b-nc]: results/study_b/README.md#native-question-choice-qwen3-32b-t0
+[c-ca]: results/study_c/README.md#c-a-how-the-aid-changes-clue-reading-ca_aid_effectsjson
+[c-cc]: results/study_c/README.md#c-c-does-the-aid-model-predict-the-change-in-usefulness-cc_scorejson-h3-preregistered
 [c-cb]: results/study_c/README.md#c-b-do-the-models-own-choices-follow-the-change-in-usefulness-cb_choice_shift_c_confirmationjson-h4-preregistered
+[c-design]: results/study_c/README.md#design-check-post-hoc-cc_noise_checkjson-not-part-of-the-locked-analysis
+[c-order]: results/study_c/README.md#is-the-h3-null-informative-post-hoc-cc_null_informativenessjson-not-part-of-the-locked-analysis

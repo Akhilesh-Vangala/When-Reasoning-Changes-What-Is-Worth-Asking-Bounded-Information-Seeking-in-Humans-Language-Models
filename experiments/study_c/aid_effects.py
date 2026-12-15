@@ -1,4 +1,4 @@
-"""C-a: how the aid changes the way the depth model uses evidence.
+"""C-a: how the structured aid changes the way Qwen3-32B reads clues.
 
 The probe battery (classify, single-clue classify, identify) ran under T0 (standard), T1 (length-matched control),
 T2 (generic "check your work"; an extra control) and T3 (the structured aid) on the same
@@ -8,7 +8,7 @@ processing-calibration and confirmation families. Error measures are those of th
   identification    a named code is still possible (parsed replies); unfinished = no parseable code
 Contrasts: T3 - T0 and T3 - T1 (the planned comparisons), T3 - T2 (structure beyond generic guidance), with 95%
 intervals from 10,000 paired family-bootstrap resamples (the same families in every condition).
-Parameter shifts: the process models fitted per condition (fit_process_models.py fit --condition c); intervals
+Parameter shifts: the accounts of clue reading fitted per condition (fit_process_models.py fit --condition c); intervals
 from the `boot` resamples, which use the same family draws in every condition (same seeds), so they are paired.
 
   python experiments/study_c/aid_effects.py

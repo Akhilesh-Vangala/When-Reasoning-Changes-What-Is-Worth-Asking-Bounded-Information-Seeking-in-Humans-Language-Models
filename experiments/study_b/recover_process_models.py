@@ -1,4 +1,4 @@
-"""Parameter and model recovery for the process models M0-M3 on the planned B2 design
+"""Parameter and model recovery for the accounts of clue reading (M0-M3) on the planned B2 design
 (processing-calibration families, the battery's item mix, 4 samples per item).
 
 Each replicate draws parameters for every generating model (jittered around plausible values),
@@ -8,7 +8,7 @@ model has the lowest AIC; models the data cannot tell apart are merged before B3
   python experiments/study_b/recover_process_models.py run --rep 0
   python experiments/study_b/recover_process_models.py summarize
 
-At the fitted values (add --fitted qwen3-32b_T0 to both): every model, the exploratory M1a included,
+At the fitted values (add --fitted qwen3-32b_T0 to both): every model, the post hoc M1a included,
 generates answers with the parameters fitted to that model's battery, on the same calibration items it
 answered; all models are refitted. This shows which models the real data could tell apart.
 

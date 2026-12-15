@@ -1,4 +1,4 @@
-"""B1b: fit the Study A human models to a language model's free play.
+"""B1b, model fit: fit the human models of Study A to a language model's free play.
 
 Same task, same three models (unbounded, leaky, bounded with the conservative cache), same fitting
 procedure as for the 39 people in Study A. The model at fixed decoding settings is one agent, so the

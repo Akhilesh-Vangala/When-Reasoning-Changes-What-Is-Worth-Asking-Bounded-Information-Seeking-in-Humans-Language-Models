@@ -1,9 +1,9 @@
-"""Native question choice (Study B): does the depth model's own choice between two
-queries follow how useful each query is to it?
+"""Question choice (Study B): does Qwen3-32B's own choice between two queries follow how useful each query is to it?
 
 Data: Qwen3-32B, condition T0, the 24 choice-calibration families, 2 query pairs per family (a simpler
 query with fewer distinct digits against a more informative one, the contrast of the human Experiment 2),
-8 choices per pair, order randomized (the first-listed option is called A), no scores shown (collected with usefulness_choice.py).
+8 choices per pair, order randomized (the first-listed option is called A), no scores shown (collected with
+usefulness_choice.py).
 Unparsed choices are excluded and counted.
 
 Readout: P(choose A) = eps/2 + (1 - eps) * sigmoid(b + beta * (X(A) - X(B))), with b the bias for

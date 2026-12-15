@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the repository as below."
+title: "When Reasoning Changes What Is Worth Asking: Bounded Information Seeking in Humans and Language Models"
+type: software
+authors:
+  - given-names: Akhilesh
+    family-names: Vangala
+    affiliation: "Center for Data Science, New York University"
+  - given-names: Sanvi
+    family-names: Jagtap
+    affiliation: "Center for Data Science, New York University"
+  - given-names: Lucas
+    family-names: Yao
+    affiliation: "Center for Data Science, New York University"
+  - given-names: Lam
+    family-names: Tran Bach
+    affiliation: "Center for Data Science, New York University"
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/Akhilesh-Vangala/When-Reasoning-Changes-What-Is-Worth-Asking-Bounded-Information-Seeking-in-Humans-Language-Models"
+abstract: >-
+  Code, data records and results of three studies in Mastermind: a reproduction of the trade-off between
+  informativity and interpretability in human questions, a test of the same account in six language models, and a
+  preregistered test of whether a model of how a language model reads clues predicts which questions a reasoning aid
+  makes more useful.
+keywords:
+  - question asking
+  - information gain
+  - resource rationality
+  - language models
+  - Mastermind
+identifiers:
+  - type: url
+    value: "https://osf.io/a4mhn"
+    description: "OSF preregistration of Study C"
+references:
+  - type: article
+    title: "Representational constraints shape human information-seeking"
+    authors:
+      - given-names: Samuel J.
+        family-names: Cheyette
+      - given-names: Frederick
+        family-names: Callaway
+      - given-names: Neil R.
+        family-names: Bramley
+      - given-names: Jonathan D.
+        family-names: Nelson
+      - given-names: Joshua B.
+        family-names: Tenenbaum
+    year: 2025
+    journal: PsyArXiv
+    doi: 10.31234/osf.io/w4b3y_v1
+    notes: "The study reproduced and extended; its data and code are at https://osf.io/vjrqu"

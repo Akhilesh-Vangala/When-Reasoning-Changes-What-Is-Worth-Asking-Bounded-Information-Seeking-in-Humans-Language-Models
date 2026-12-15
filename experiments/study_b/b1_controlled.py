@@ -1,11 +1,11 @@
-"""B1, exploratory: the Max-EIG minus Simple effect under Study A's controlled specification, for people, the ideal
-player and every model, on the same 113 Simple and Max-EIG positions of Experiment 1.
+"""B1, post hoc: the controlled cost (Max-EIG minus Simple with the history held fixed) for people, the ideal player
+and every model, on the same 113 Simple and Max-EIG positions of Experiment 1.
 
-Status. Post hoc and exploratory: the specification was chosen after the B1 results were seen. It is the one Study A
+Status. Post hoc: the specification was chosen after the B1 results were seen. It is the one Study A
 reports for people (`controlled_effect.controlled` in results/study_a/e1_reproduction.json). The planned B1 result
 (results/study_b/b1_summary.json, results/primary_tests.json) is unchanged.
 
-Why. The raw contrast (mean guesses after Max-EIG histories minus after Simple ones) mixes the cost of a complex
+Why. The raw cost (mean guesses after Max-EIG histories minus after Simple ones) mixes the cost of a complex
 history with how much uncertainty the history leaves. Max-EIG histories leave fewer codes, so an ideal player is
 faster after them. Study A removes this by controlling for the number of supplied guesses and log2 of the codes left.
 

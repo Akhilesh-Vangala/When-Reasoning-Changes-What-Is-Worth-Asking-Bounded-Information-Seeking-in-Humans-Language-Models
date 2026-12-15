@@ -1,4 +1,7 @@
-"""B3: fit the process models to the battery and compare them.
+"""B3: fit the accounts of clue reading (process models) to the probe battery and compare them.
+
+Accounts (mastermind/process_models.py): M0 exact reading, M1 noise only, M2c human-style rules, M2s symmetric rules,
+M3 forgetting; M1a two error rates (post hoc).
 
   fit       fit M0-M3 on the processing-calibration families; score held-out log likelihood on the
             confirmation families; AIC on calibration. One condition per call.
@@ -8,7 +11,7 @@
             processing-calibration and confirmation families only (the same families in every condition;
             the development families were run at T0 only).
 
-  confirm   confirmation test of the exploratory model M1a on the reserve families (never used before it,
+  confirm   test of the post hoc account M1a on the reserve families (never used before it,
             plan in experiments/study_b/B3_CONFIRMATION.md): every model keeps the parameters saved by `fit`
             (processing-calibration families); held-out log likelihood per family, family bootstrap.
 

@@ -5,13 +5,14 @@
   python experiments/study_a/fit_human_models.py summarize               # all participants -> table
   add --include-unsolved to both for the sensitivity fit on all games
   python experiments/study_a/fit_human_models.py heldout                 # held-out participants + game-index trend
-  python experiments/study_a/fit_human_models.py fit --participant 0 --models bounded --half early   (then late; then `halves`)
+  python experiments/study_a/fit_human_models.py fit --participant 0 --models bounded --half early
+      (then late; then `halves`)
   python experiments/study_a/fit_human_models.py fit --participant 0 --models bounded --cache-rep 2  (then `cache_seed`):
       refit the bounded model with an independently rebuilt cache (build_cache.py --rep 2)
 Targets (paper, Mastermind; the author-hosted version, see README References): bounded beats unbounded by mean
 dAIC 82.5 and leaky by 72.3; 37/39 favor bounded.
 
---procedure (every command): greedy = the paper's greedy search (the reproduction, default); converged = the
+--procedure (every command): greedy = the published search (the reproduction, default); converged = the
 converged fits (primary result; rules in mastermind/human_models.py); wide = converged with wider parameter
 limits (sensitivity check). Converged fits start from the greedy fits of the same data, so run greedy first.
 Outputs of converged and wide runs go to folders and files ending in _converged and _converged_wide.

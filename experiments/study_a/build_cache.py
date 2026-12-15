@@ -1,4 +1,5 @@
-"""Rebuild the bounded-representation model's approximation cache.
+"""Rebuild the bounded model's rule sets: the simple approximations through which it reads each clue (the
+representation cache).
 
 The released code has the grammar, the prior, the proposal moves and the likelihood, but not the
 cache of approximations used to fit the model. Following the manuscript's Methods:

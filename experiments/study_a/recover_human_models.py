@@ -1,4 +1,4 @@
-"""Model recovery for the three human models at the Experiment 3 sample size.
+"""Recovery of the three human models at the Experiment 3 sample size.
 
 For participant i, each model generates synthetic play with that participant's fitted parameters
 (same number of games, secrets drawn at random; only solved games kept, as in the fits). All three

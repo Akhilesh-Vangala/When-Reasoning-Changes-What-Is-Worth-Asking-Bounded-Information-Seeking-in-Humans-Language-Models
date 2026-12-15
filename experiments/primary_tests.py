@@ -2,15 +2,15 @@
 
 The project's design (written before the runs; not part of this repository) names three primary tests and a Holm
 correction across them (restated in prereg/analysis_plan.md, Tests). H3 (C-c) is Study C's preregistered
-primary test and is not in this family: it has its own preregistered Holm correction across its four rivals
-(experiments/study_c/prediction_test.py score). It is listed in the output next to the family.
+primary test and is not in this family: it has its own preregistered Holm correction across its four simpler
+predictors (experiments/study_c/prediction_test.py score). It is listed in the output next to the family.
 
 The family has 5 p-values, Holm at alpha 0.05:
   B1  Max-EIG minus Simple within each model that passes the solve-rate rule (gpt-oss-120b, Claude Haiku 5.5,
       Claude Opus 5.5): mixed model with a random intercept per stimulus, two-sided p, as reported in Study B.
       The alternative includes the ideal player's direction.
-  B3  held-out comparison (the claim: a structured account beats both unstructured rivals). The best planned account
-      against M0 (exact inference + reporting noise) and against M1 (noisy evidence use). The p-value is
+  B3  held-out comparison (the claim: a rule-based account beats both accounts without rules). The best planned
+      account, M2s (symmetric rules), against M0 (exact reading) and against M1 (noise only). The p-value is
       one-sided, from the family bootstrap, and is the larger of the two, since the claim needs the account to beat
       both.
   H4  slope of the choice shift on measured Gamma: one-sided cluster-bootstrap p (choice_shift.py).

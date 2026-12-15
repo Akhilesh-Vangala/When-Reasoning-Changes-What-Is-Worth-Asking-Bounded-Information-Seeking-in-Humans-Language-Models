@@ -5,7 +5,7 @@ participant's fitted parameters (unbounded, leaky and bounded) play that partici
 secrets, from the first guess, 5 times each: 50 games per participant and model, 1,950 per model.
 - Play follows the model's choice rule (mastermind.human_models.simulate_game).
 - People had a 15-guess limit, and so do the models.
-- Both fitting procedures are run: converged (primary) and the paper's greedy search.
+- Both fitting procedures are run: converged (primary) and the published search.
 
 Measures (computed by the same functions as for people and the language models; nothing here is a test):
 - every measure of `play_measures` in experiments/study_b/analyze_b1.py: solve rate, guesses to solve, information

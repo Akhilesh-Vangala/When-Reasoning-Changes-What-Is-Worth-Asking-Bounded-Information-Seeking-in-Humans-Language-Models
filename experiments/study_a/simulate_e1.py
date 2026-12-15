@@ -1,4 +1,4 @@
-"""Study A, post hoc: do the fitted human models produce people's Experiment 1 effect?
+"""Study A, post hoc: do the fitted human models show people's raw cost in Experiment 1?
 
 A fitted model should produce the pattern it is meant to explain, not only fit the choices it was fitted to.
 Each Experiment 3 participant's fitted parameters (unbounded, leaky and bounded) continue every Experiment 1

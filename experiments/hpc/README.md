@@ -1,8 +1,8 @@
 # Cluster job scripts (SLURM)
 
-Open-weight models are served with vLLM on a GPU cluster; CPU-heavy fits run as array jobs.
-Submit every script from the repository root. The cluster environment needs the packages in
-`requirements.txt` plus `vllm==0.31.0` and `huggingface_hub`.
+Open-weight models are served with vLLM on a GPU cluster; CPU-heavy fits run as array jobs. Submit every script from
+the repository root. The cluster environment needs the packages in `requirements.txt` plus `vllm==0.31.0` and
+`huggingface_hub`.
 
 Before submitting, set the allocation (and, if your layout differs from the defaults, the paths):
 
@@ -21,12 +21,13 @@ Put the exports in `experiments/hpc/site.env` (git-ignored; copy `site.env.examp
 | `download_models.sbatch` | download model weights (CPU only) |
 | `serve_and_run.sbatch` | serve one model from `configs/model_registry.json` and run an experiment script against it |
 | `chain.sh` | submit N short GPU jobs in sequence; replies are cached, so each job resumes where the last stopped |
-| `build_cache.sbatch` | approximation search for the bounded model's representation cache |
+| `build_cache.sbatch` | rule search for the bounded model (the representation cache) |
 | `cpu_array.sbatch` | run any Python script once per array task on CPU; the argument `@TASK@` becomes the task index |
 
 ## The runs behind the reported results
 
-Language-model runs (`G=experiments/hpc/serve_and_run.sbatch`; some ran with `--gres=gpu:l40s:2 --mem=96G` on the L40S nodes):
+Language-model runs (`G=experiments/hpc/serve_and_run.sbatch`; some ran with `--gres=gpu:l40s:2 --mem=96G` on the L40S
+nodes):
 
 ```
 sbatch $G <model> experiments/study_b/screen_models.py --model <model>              # screening
@@ -58,13 +59,12 @@ sbatch --gres=gpu:l40s:2 --mem=96G $G qwen3-32b experiments/study_c/cap_pilot.py
 The confirmation run is in `experiments/study_c/README.md`.
 
 The language-model client waits up to 4 hours for a reply; the SDK's own retries are off, and the client retries a
-failed call (a server error or a timeout) up to 4 times, logging each retry (`mastermind/llm.py`). An earlier
-version timed out at 600 s and retried silently; a timeout aborts the request on the server, so on a busy node long
-replies were redrawn until a short one finished. Every cached reply records its total time
-(`duration_s`); an audit of all of them found redrawn replies only in Qwen3-32B's B1 game play and in a first cap
-pilot. Both were set aside and rerun from scratch with the corrected client.
-The Claude models run from a workstation (`screen_models.py` and `play_games.py` with `--model claude-haiku-5-5`
-or `claude-opus-5-5`; the API key in `.env`).
+failed call (a server error or a timeout) up to 4 times, logging each retry (`mastermind/llm.py`). An earlier version
+timed out at 600 s and retried silently; a timeout aborts the request on the server, so on a busy node long replies
+were redrawn until a short one finished. Every cached reply records its total time (`duration_s`); an audit of all of
+them found redrawn replies only in Qwen3-32B's B1 game play and in a first cap pilot. Both were set aside and rerun
+from scratch with the corrected client. The Claude models run from a workstation (`screen_models.py` and
+`play_games.py` with `--model claude-haiku-5-5` or `claude-opus-5-5`; the API key in `.env`).
 
 Representation caches (one array task per clue case, 55 cases), then aggregated locally:
 
@@ -75,11 +75,11 @@ sbatch experiments/hpc/build_cache.sbatch --rep 2               # independent re
 python experiments/study_a/build_cache.py aggregate [--variant symmetric | --rep 2]
 ```
 
-CPU fits (`S=experiments/hpc/cpu_array.sbatch`). Converged fits read the greedy fits of the same data as a start,
-so the greedy jobs run first; variants and recovery start after the primary converged fits.
+CPU fits (`S=experiments/hpc/cpu_array.sbatch`). Converged fits read the greedy fits of the same data as a start, so
+the greedy jobs run first; variants and recovery start after the primary converged fits.
 
 ```
-sbatch --array=0-38 $S experiments/study_a/fit_human_models.py fit --participant @TASK@                       # paper's procedure
+sbatch --array=0-38 $S experiments/study_a/fit_human_models.py fit --participant @TASK@                       # published search
 sbatch --array=0-38 $S experiments/study_a/fit_human_models.py fit --participant @TASK@ --procedure converged  # primary
 #   variants: add --include-unsolved | --models bounded --half early|late | --models bounded --cache-rep 2 (each with
 #   and without --procedure converged); wider limits: --procedure wide

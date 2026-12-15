@@ -1,4 +1,6 @@
-"""Study C, post hoc: is the H3 null informative? (not part of the locked analysis; changes no preregistered result)
+"""Study C, post hoc: do the predictions order the pairs, and is the H3 null informative?
+
+Not part of the locked analysis; it changes no preregistered result.
 
 H3's test scores the size of the prediction errors (MSPE), and at the realized noise it had power of only about 0.50
 (cc_noise_check.json). A predictor that orders the pairs correctly but predicts changes that are too small could

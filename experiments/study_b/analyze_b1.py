@@ -1,8 +1,8 @@
-"""B1 analysis, every model against people on the same 132 Experiment 1 positions.
+"""B1: raw cost and free play, every model against people on the same 132 Experiment 1 positions.
 
 Effect measure: guesses after the supplied history, unsolved games counted as 16
 (one more than the 15-guess limit), so failures are not dropped.
-  signature effect   Max-EIG minus Simple (positive = worse after informative but complex histories,
+  raw cost           Max-EIG minus Simple (positive = worse after informative but complex histories,
                      the human pattern); bootstrap 95% CI resampling stimuli within condition
   relative to ideal  the same effect minus the ideal player's effect (ideal is faster after Max-EIG)
   hazard check       discrete-time logistic model of solving at each turn, condition + turn,

@@ -15,7 +15,7 @@ run() { echo "== $*"; "$PY" "$@" > /dev/null; }
 run experiments/study_a/e1_reproduction.py
 run experiments/study_a/e2_descriptive.py
 run experiments/study_a/e3_reproduction.py
-# Study A: model comparison, paper's procedure (greedy) and converged fits (primary)
+# Study A: model comparison with the published search (greedy) and the converged fits (primary)
 for proc in greedy converged; do
   run experiments/study_a/fit_human_models.py summarize --procedure $proc
   run experiments/study_a/fit_human_models.py summarize --include-unsolved --procedure $proc
@@ -26,14 +26,14 @@ for proc in greedy converged; do
 done
 run experiments/study_a/fit_human_models.py summarize --procedure wide
 
-# Study B: B1b, models with fits (those passing the solve-rate rule), both procedures
+# Study B: B1b, the capable models (those passing the solve-rate rule), both fitting procedures
 for d in results/study_b/b1b/*_T0 results/study_b/b1b/*_T0_converged; do
   [ -f "$d/pooled.json" ] || continue
   name=$(basename "$d"); model=${name%_T0*}
   proc=greedy; [[ $name == *_converged ]] && proc=converged
   run experiments/study_b/fit_llm_human_models.py summarize --model "$model" --procedure $proc
 done
-# B1b cache-seed check: pooled bounded fit with the replicate cache, where it was run
+# B1b cache-seed check: the pooled bounded fit with the second rule sets, where it was run
 for d in results/study_b/b1b/*_T0_cacherep2_converged; do
   [ -f "$d/pooled.json" ] || continue
   name=$(basename "$d"); run experiments/study_b/fit_llm_human_models.py cache_seed --model "${name%_T0_cacherep2_converged}"
@@ -47,7 +47,7 @@ run experiments/study_b/analyze_b1.py --models $MODELS
 for proc in greedy converged; do
   run experiments/study_a/simulate_e1.py summarize --procedure $proc
 done
-# B1, exploratory: the same contrast with Study A's controls, every agent (reads b1_summary.json)
+# B1, post hoc: the controlled cost, every agent (reads b1_summary.json)
 run experiments/study_b/b1_controlled.py
 # B1 free play, post hoc descriptive: query structure with and without first guesses (reads b1_summary.json)
 run experiments/study_b/query_structure.py
@@ -56,16 +56,16 @@ run experiments/study_b/query_structure.py
 for proc in greedy converged; do
   run experiments/study_a/simulate_e3.py summarize --procedure $proc
 done
-# B2/B3: error profile, intervals, recovery, the pre-stated confirmation, native choice
+# B2, B3: error profile, intervals, recovery, the pre-stated test of M1a, question choice
 run experiments/study_b/fit_process_models.py profile --model qwen3-32b --conditions T0
 run experiments/study_b/fit_process_models.py intervals --model qwen3-32b --condition T0
 run experiments/study_b/fit_process_models.py confirm --model qwen3-32b --condition T0
 run experiments/study_b/recover_process_models.py summarize
 run experiments/study_b/recover_process_models.py summarize --fitted qwen3-32b_T0
 run experiments/study_b/native_choice.py --model qwen3-32b
-# Study C: C-a, the exploratory choice-shift look on the calibration pairs, the preregistered score (it checks the
-# lock's hashes first) and choice shift, the post hoc design check, ordering check and descriptives (reliability of
-# Gamma, usefulness level), and Holm across the primary tests
+# Study C: the aid's effect on reading (C-a), an exploratory look at choices on the calibration pairs, the preregistered
+# prediction test (it checks the lock's hashes first) and choice test, the post hoc checks of power and ordering, and
+# descriptives (reliability of Gamma, level of usefulness)
 run experiments/study_c/aid_effects.py
 run experiments/study_c/choice_shift.py --split support_calibration choice_calibration
 run experiments/study_c/prediction_test.py score
@@ -73,6 +73,7 @@ run experiments/study_c/choice_shift.py --split c_confirmation
 run experiments/study_c/noise_check.py
 run experiments/study_c/null_informativeness.py
 run experiments/study_c/usefulness_descriptives.py
+# Holm's correction across the primary tests
 run experiments/primary_tests.py
 # Figures (results/figures/)
 run experiments/make_figures.py
