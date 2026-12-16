@@ -14,6 +14,7 @@ Reproduction of Cheyette et al. (2025) from their released data (see `data/human
 | `simulate_e1.py` | post hoc: each person's fitted models continue the Experiment 1 positions, scored as people are in B1 (`run`, then `summarize`) | `e1_simulation*.csv`, `e1_simulation*.json` |
 | `simulate_e1_controlled.py` | post hoc: the controlled cost of the simulated games of `simulate_e1.py`, with the regression of `b1_controlled.py`; no new simulation | `e1_simulation_controlled.json` |
 | `simulate_e3.py` | post hoc: each person's fitted models play that person's own Experiment 3 games, scored by the free-play measures of B1 (`run`, then `summarize`) | `e3_simulation*.csv`, `e3_simulation*.json` |
+| `simple_queries_by_game.py` | post hoc, descriptive: single-color queries by game number (1 to 10), for people and for the simulated games of `simulate_e3.py`; no new simulation | `e3_simple_queries_by_game.json` |
 
 Each fitting script takes `--procedure greedy` (the published search, the reproduction; the default) or
 `--procedure converged` (the primary results); outputs of converged fits end in `_converged`. `fit_human_models.py`
@@ -29,6 +30,7 @@ then `--procedure greedy`) run on a laptop, in parallel over participants. `bash
 reruns:
 - the three behavior scripts;
 - the summary steps of the two fitting scripts (`summarize`, `heldout`, `halves`, `cache_seed`), from the saved fits;
-- `simulate_e1.py summarize`, `simulate_e1_controlled.py` and `simulate_e3.py summarize`, from the saved simulations.
+- `simulate_e1.py summarize`, `simulate_e1_controlled.py`, `simulate_e3.py summarize` and
+  `simple_queries_by_game.py`, from the saved simulations.
 
 It does not rebuild the cache, refit or rerun the simulations.

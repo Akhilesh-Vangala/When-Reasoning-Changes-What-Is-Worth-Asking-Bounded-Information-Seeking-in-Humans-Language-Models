@@ -85,7 +85,7 @@ fits in `e3_fits[_converged]/` (and `e3_fits_cacherep2_converged/` for its cache
 | `e3_fits_converged_wide/` | sensitivity: converged fits of the three models with wider parameter limits | `e3_model_comparison_converged_wide.json` |
 | `e3_recovery[_converged]/` | recovery: each model simulates every person, and all three are refitted | `e3_recovery_summary[_converged].json` |
 | `e1_simulation[_converged].csv` (files) | post hoc: each person's fitted models continue the Experiment 1 positions, one row per simulated game | `e1_simulation[_converged].json` (raw cost), `e1_simulation_controlled.json` (controlled cost) |
-| `e3_simulation[_converged].csv` (files) | post hoc: each person's fitted models play that person's own Experiment 3 games, one row per simulated game | `e3_simulation[_converged].json` |
+| `e3_simulation[_converged].csv` (files) | post hoc: each person's fitted models play that person's own Experiment 3 games, one row per simulated game | `e3_simulation[_converged].json`, `e3_simple_queries_by_game.json` (by game number) |
 
 ## Behavior
 
@@ -268,6 +268,34 @@ Cells give converged fits (primary) / the published search.
 - **Together with the Experiment 1 check.** With converged fits, the noisy models reproduce people's use of simple
   queries but no fitted model reproduces the size of their cost in Experiment 1. Neither result picks out the bounded model
   over the leaky one, the pair that recovery also confuses (Model comparison).
+
+## Post hoc: simple queries over the ten games (`e3_simple_queries_by_game.json`)
+
+The sections above compare averages over the session. This descriptive count asks whether people come to use simple
+queries with practice, as Cheyette et al. report. It was chosen after the results above were seen. It uses the same 39
+people and the saved simulations of the previous section, and runs no new simulation
+([`simple_queries_by_game.py`](../../experiments/study_a/simple_queries_by_game.py)). Shares are of all guesses in the
+games with that number, pooled over people; intervals are from a bootstrap over people.
+
+| | Game 1 | Game 5 | Game 10 | Games 6–10 minus 1–5 (95% CI) | First guess single-color, game 1 → 10 | Opened with three different single-color guesses, game 1 → 10 |
+|---|---|---|---|---|---|---|
+| People | 0.097 | 0.199 | 0.233 | 0.057 [0.024, 0.097] | 0.154 → 0.590 | 0.026 → 0.385 |
+| Bounded, converged fits | 0.145 | 0.137 | 0.136 | 0.000 [−0.011, 0.011] | 0.256 → 0.226 | 0.036 → 0.026 |
+| Leaky, converged fits | 0.161 | 0.163 | 0.167 | −0.002 [−0.013, 0.007] | 0.241 → 0.215 | 0.036 → 0.015 |
+| Unbounded, converged fits | 0.018 | 0.021 | 0.010 | −0.006 [−0.012, 0.000] | 0.010 → 0.010 | 0.000 → 0.000 |
+| Bounded, published search | 0.074 | 0.077 | 0.074 | −0.004 [−0.010, 0.003] | 0.164 → 0.149 | 0.015 → 0.031 |
+| Leaky, published search | 0.052 | 0.059 | 0.045 | −0.001 [−0.007, 0.004] | 0.077 → 0.046 | 0.010 → 0.005 |
+| Unbounded, published search | 0.012 | 0.025 | 0.009 | −0.005 [−0.011, 0.000] | 0.005 → 0.015 | 0.000 → 0.000 |
+
+**Reading.**
+- **People's single-color queries grow with practice:** 0.10 of guesses in the first game, 0.23 in the tenth. The share is
+  higher in the second half of the session for 25 of 39 people and lower for 11.
+- **The fitted models stay level.** They have one set of parameters per person and no memory between games, so they
+  cannot learn. The converged leaky and bounded models match people's average, not its growth. This fits the early–late
+  check above, where separate parameters for the two halves fit better for 29 of 39 people.
+- **Difference from the published count.** The author-hosted manuscript reports that the strategy of opening with three
+  single-color guesses rose from 11% to 51%. Counted as three different single-color codes in the first three guesses,
+  the released data give 3% and 38%. The released scripts do not define the count.
 
 ## Discrepancies from the paper
 

@@ -59,6 +59,8 @@ run experiments/study_b/query_structure.py
 for proc in greedy converged; do
   run experiments/study_a/simulate_e3.py summarize --procedure $proc
 done
+# Study A, post hoc descriptive: single-color queries by game number, people and the saved simulations
+run experiments/study_a/simple_queries_by_game.py
 # B2, B3: error profile, intervals, recovery, the pre-stated test of M1a, question choice
 run experiments/study_b/fit_process_models.py profile --model qwen3-32b --conditions T0
 run experiments/study_b/fit_process_models.py intervals --model qwen3-32b --condition T0

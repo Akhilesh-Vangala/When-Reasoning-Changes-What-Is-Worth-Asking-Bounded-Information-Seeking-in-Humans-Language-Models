@@ -56,6 +56,8 @@ from the plan: [Study A](results/study_a/README.md), [Study B](results/study_b/R
   predicts, but well below people's.
 - **Noise alone yields simple questions (post hoc).** After the first guess, the fitted leaky model asks single-color
   queries about as often as people do (0.153 against 0.149 of guesses, converged fits).
+- **People come to ask simple questions with practice (post hoc).** Their share of single-color guesses rises from 0.10
+  in the first free-play game to 0.23 in the tenth. The fitted models, whose parameters are fixed, stay level.
 
 ### Study B: language models
 
@@ -100,6 +102,7 @@ Summary files are in `results/` and scripts in `experiments/`, each in the folde
 | [Can the fits tell the models apart?][a-fit] | check | `e3_recovery_summary*.json` | `recover_human_models.py` |
 | [Do the fitted models show the cost?][a-sim1] | post hoc | `e1_simulation*.json` | `simulate_e1.py`, `simulate_e1_controlled.py` |
 | [Do the fitted models play as people do?][a-sim3] | post hoc | `e3_simulation*.json` | `simulate_e3.py` |
+| [Do simple questions grow with practice?][a-learn] | post hoc | `e3_simple_queries_by_game.json` | `simple_queries_by_game.py` |
 
 ### Study B
 
@@ -322,6 +325,7 @@ not redistributed, and are not covered by this license. To cite this repository,
 [a-fit]: results/study_a/README.md#model-comparison-e3-solved-games-per-participant
 [a-sim1]: results/study_a/README.md#post-hoc-the-fitted-models-on-the-experiment-1-positions-e1_simulation_convergedjson
 [a-sim3]: results/study_a/README.md#post-hoc-the-fitted-models-in-free-play-e3_simulation_convergedjson
+[a-learn]: results/study_a/README.md#post-hoc-simple-queries-over-the-ten-games-e3_simple_queries_by_gamejson
 [b-b1]: results/study_b/README.md#b1-raw-cost-and-free-play-b1_summaryjson
 [b-b1x]: results/study_b/README.md#b1-post-hoc-the-controlled-cost-b1_controlledjson
 [b-b1b]: results/study_b/README.md#b1b-model-fit-b1b_model_t0_convergedjson
