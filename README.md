@@ -284,17 +284,23 @@ not redistributed, and are not covered by this license. To cite this repository,
 - Coenen, A., Nelson, J. D., & Gureckis, T. M. (2019). Asking the right questions about the psychology of human inquiry: Nine open challenges. *Psychonomic Bulletin & Review, 26*(5), 1548–1587. https://doi.org/10.3758/s13423-018-1470-5
 - Goodman, N. D., Tenenbaum, J. B., Feldman, J., & Griffiths, T. L. (2008). A rational analysis of rule-based concept learning. *Cognitive Science, 32*(1), 108–154. https://doi.org/10.1080/03640210701802071
 - Gureckis, T. M., & Markant, D. B. (2012). Self-directed learning: A cognitive and computational perspective. *Perspectives on Psychological Science, 7*(5), 464–481. https://doi.org/10.1177/1745691612454304
+- Ho, M. K., Abel, D., Correa, C. G., Littman, M. L., Cohen, J. D., & Griffiths, T. L. (2022). People construct simplified mental representations to plan. *Nature, 606*(7912), 129–136. https://doi.org/10.1038/s41586-022-04743-9
 - Lieder, F., & Griffiths, T. L. (2020). Resource-rational analysis: Understanding human cognition as the optimal use of limited computational resources. *Behavioral and Brain Sciences, 43*, e1. https://doi.org/10.1017/S0140525X1900061X
 - Nelson, J. D. (2005). Finding useful questions: On Bayesian diagnosticity, probability, impact, and information gain. *Psychological Review, 112*(4), 979–999. https://doi.org/10.1037/0033-295X.112.4.979
 - Rothe, A., Lake, B. M., & Gureckis, T. M. (2018). Do people ask good questions? *Computational Brain & Behavior, 1*(1), 69–89. https://doi.org/10.1007/s42113-018-0005-5
 - Schulz, E., Bertram, L., Hofer, M., & Nelson, J. D. (2019). Exploring the space of human exploration using Entropy Mastermind. *Proceedings of the 41st Annual Conference of the Cognitive Science Society*. https://escholarship.org/uc/item/3bb972t5
+- Xu, Y., Zhao, S., Song, J., Stewart, R., & Ermon, S. (2020). A theory of usable information under computational constraints. *International Conference on Learning Representations*. https://arxiv.org/abs/2002.10689
 
 **Language models as participants**
 
 - Binz, M., & Schulz, E. (2023). Using cognitive psychology to understand GPT-3. *Proceedings of the National Academy of Sciences, 120*(6), e2218523120. https://doi.org/10.1073/pnas.2218523120
 - Golde, J., Haller, P., Barth, F., & Akbik, A. (2025). MastermindEval: A simple but scalable reasoning benchmark. *ICLR 2025 Workshop on Reasoning and Planning for Large Language Models*. https://arxiv.org/abs/2503.05891
 - Grand, G., Pepe, V., Andreas, J., & Tenenbaum, J. B. (2024). Loose LIPS sink ships: Asking questions in Battleship with language-informed program sampling. *Proceedings of the 46th Annual Conference of the Cognitive Science Society*. https://escholarship.org/uc/item/6gx0t2wj
+- Grand, G., Pepe, V., Tenenbaum, J. B., & Andreas, J. (2026). Shoot first, ask questions later? Building rational agents that explore and act like people. *International Conference on Learning Representations*. https://openreview.net/forum?id=EQhUvWH78U
 - Liu, R., Geng, J., Wu, A. J., Sucholutsky, I., Lombrozo, T., & Griffiths, T. L. (2025). Mind your step (by step): Chain-of-thought can reduce performance on tasks where thinking makes humans worse. *Proceedings of the 42nd International Conference on Machine Learning*. https://arxiv.org/abs/2410.21333
+- Murthy, S. K., Zhao, R., Hu, J., Kakade, S., Wulfmeier, M., Qian, P., & Ullman, T. (2026). Cognitive models can reveal interpretable value trade-offs in language models. *International Conference on Learning Representations*. https://arxiv.org/abs/2506.20666
+- Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q. V., & Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. *Advances in Neural Information Processing Systems, 35*. https://arxiv.org/abs/2201.11903
+- Xiong, H.-D., Yan, X., Li, J.-A., Xue, J., Mattar, M. G., & Wilson, R. C. (2026). *Thinking under uncertainty: Evidence use and information-seeking in language models*. arXiv:2607.26845. https://arxiv.org/abs/2607.26845
 
 **Models and software** (exact versions in [configs/model_registry.json](configs/model_registry.json))
 
