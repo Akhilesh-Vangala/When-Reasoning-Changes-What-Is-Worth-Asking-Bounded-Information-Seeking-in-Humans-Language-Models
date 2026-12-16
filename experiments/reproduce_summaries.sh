@@ -49,6 +49,9 @@ for proc in greedy converged; do
 done
 # B1, post hoc: the controlled cost, every agent (reads b1_summary.json)
 run experiments/study_b/b1_controlled.py
+# Study A, post hoc: the same controlled regression on the saved simulations (checks people's value against
+# b1_controlled.json)
+run experiments/study_a/simulate_e1_controlled.py
 # B1 free play, post hoc descriptive: query structure with and without first guesses (reads b1_summary.json)
 run experiments/study_b/query_structure.py
 # Study A, post hoc: the fitted human models in free play, from the saved simulations (scored by the B1 free-play

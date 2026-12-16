@@ -84,7 +84,7 @@ fits in `e3_fits[_converged]/` (and `e3_fits_cacherep2_converged/` for its cache
 | `e3_fits_cacherep2[_converged]/` | sensitivity: the bounded model refitted with the independently rebuilt cache (`bounded_cache_v1_rep2`) | `e3_cache_seed[_converged].json` |
 | `e3_fits_converged_wide/` | sensitivity: converged fits of the three models with wider parameter limits | `e3_model_comparison_converged_wide.json` |
 | `e3_recovery[_converged]/` | recovery: each model simulates every person, and all three are refitted | `e3_recovery_summary[_converged].json` |
-| `e1_simulation[_converged].csv` (files) | post hoc: each person's fitted models continue the Experiment 1 positions, one row per simulated game | `e1_simulation[_converged].json` |
+| `e1_simulation[_converged].csv` (files) | post hoc: each person's fitted models continue the Experiment 1 positions, one row per simulated game | `e1_simulation[_converged].json` (raw cost), `e1_simulation_controlled.json` (controlled cost) |
 | `e3_simulation[_converged].csv` (files) | post hoc: each person's fitted models play that person's own Experiment 3 games, one row per simulated game | `e3_simulation[_converged].json` |
 
 ## Behavior
@@ -191,21 +191,42 @@ Raw cost (Max-EIG minus Simple), in guesses (95% CI). People: **1.29 [0.29, 2.28
 | … published search | | 0.973 / 0.982 | 0.99 / 0.99 | 0.927 / 0.916 |
 | Mean guesses with one code left after a Max-EIG history (ideal player: 1), converged / published search | 5.87 | 3.22 / 3.28 | 5.48 / 4.73 | 6.32 / 7.36 |
 
+**Controlled cost** (`e1_simulation_controlled.json`,
+[`simulate_e1_controlled.py`](../../experiments/study_a/simulate_e1_controlled.py)). Max-EIG histories leave fewer codes,
+which can hide a cost in the raw contrast. The regression that Study B uses for people and language models (number of
+supplied guesses and log2 of the codes left held fixed) was therefore applied to the same simulated games. This was
+chosen after the raw costs were known; the specification and the reading rules were fixed before the first run.
+Intervals are clustered by position; differences use a paired bootstrap over positions. People: **2.41 [1.21, 3.61]**.
+
+| Model | Converged fits (primary) | … minus people | Published search | … minus people |
+|---|---|---|---|---|
+| Unbounded | −0.53 [−0.77, −0.29] | −2.94 [−4.16, −1.55] | −0.57 [−0.76, −0.38] | −2.98 [−4.19, −1.65] |
+| Leaky | −0.22 [−0.33, −0.10] | −2.63 [−3.77, −1.31] | −0.34 [−0.47, −0.21] | −2.75 [−3.91, −1.45] |
+| Bounded | **0.19 [−0.06, 0.43]** | −2.22 [−3.41, −0.92] | **0.81 [0.22, 1.39]** | −1.61 [−2.86, −0.35] |
+| Bounded minus leaky | 0.40 [0.13, 0.65] | | 1.15 [0.54, 1.71] | |
+
+Seven alternative specifications (those of `b1_controlled.py`) keep the bounded model between 0.12 and 0.56 with
+converged fits and between 0.47 and 1.17 with the published search. With converged fits, six of the seven intervals
+include 0. The exception is the regression of Cheyette et al., which gives the bounded model 0.56 [0.39, 0.74] and the
+leaky model 0.18 [0.08, 0.29], against people's 2.31.
+
 **Reading.**
 - **Ordering.** The bounded model, which reads complex clues through simple approximations, should be the one most
-  slowed by Max-EIG histories. Of the three fitted models it has the largest point estimate in both procedures. The
-  exact and noisy models are faster after Max-EIG histories, as the ideal player is.
+  slowed by Max-EIG histories. It has the largest cost of the three fitted models in both measures and both
+  procedures, and its controlled cost is reliably above the leaky model's, as the account predicts. The exact and noisy
+  models are faster after Max-EIG histories, as the ideal player is.
 - **Size.**
-  - With converged fits (primary), the bounded model's raw cost is near zero and below people's.
-  - With the published search it shows part of people's cost, and its difference from people has an interval that
-    includes 0.
+  - With converged fits (primary), the bounded model's cost is near zero in both measures and below people's: its
+    controlled cost is 0.08 [−0.03, 0.22] of theirs.
+  - With the published search it shows part of people's cost. Its raw cost is not reliably below people's, but its
+    controlled cost is: 0.33 [0.09, 0.73] of theirs.
   - The fitted bounded model is also slow after Simple histories (7.40 guesses against people's 5.51), so it does not
     reproduce how much easier people find Simple histories.
 - **One code left.** After a Max-EIG history that leaves one code, the bounded and leaky models need about as many
   guesses as people; the exact model needs far fewer.
-- **Conclusion.** The bounded model's better fit to Experiment 3 choices does not carry over to a reliable raw cost in
-  Experiment 1, and the result depends on the fitting procedure, as the margin over the leaky model does (Model
-  comparison).
+- **Conclusion.** Reading clues through rules moves the cost in the predicted direction, but the bounded model's better
+  fit to Experiment 3 choices does not carry over to a cost of people's size in Experiment 1. Whether any cost is
+  reliable depends on the fitting procedure and, with converged fits, on the regression.
 
 ## Post hoc: the fitted models in free play (`e3_simulation[_converged].json`)
 
@@ -245,7 +266,7 @@ Cells give converged fits (primary) / the published search.
 - **Informativeness.** Every fitted model asks more informative queries than people, and fewer guesses that are still
   possible.
 - **Together with the Experiment 1 check.** With converged fits, the noisy models reproduce people's use of simple
-  queries but no fitted model reproduces their raw cost in Experiment 1. Neither result picks out the bounded model
+  queries but no fitted model reproduces the size of their cost in Experiment 1. Neither result picks out the bounded model
   over the leaky one, the pair that recovery also confuses (Model comparison).
 
 ## Discrepancies from the paper

@@ -49,9 +49,11 @@ from the plan: [Study A](results/study_a/README.md), [Study B](results/study_b/R
 - **The bounded model fits best, by a smaller margin.** It has the lowest AIC for 33 of 39 people and predicts held-out
   people better in total than the leaky model. Its mean AIC advantage over the leaky model is 27.8, against 72.3 in the
   original.
-- **The fitted bounded model shows at most part of the cost (post hoc).** Played on the same positions, it shows no
-  reliable raw cost with converged fits (−0.09 [−0.42, 0.24] guesses; people 1.29 [0.29, 2.28]) and part of it with the
-  published search (0.51 [0.05, 0.97]).
+- **The fitted bounded model shows at most part of the cost (post hoc).** Played on the same positions with converged
+  fits, it shows no reliable raw cost (−0.09 [−0.42, 0.24] guesses; people 1.29 [0.29, 2.28]) and no reliable
+  controlled cost (0.19 [−0.06, 0.43]; people 2.41 [1.21, 3.61]). With the published search it shows part of both (0.51
+  [0.05, 0.97] and 0.81 [0.22, 1.39]). Its controlled cost is above the leaky model's in both cases, as the account
+  predicts, but well below people's.
 - **Noise alone yields simple questions (post hoc).** After the first guess, the fitted leaky model asks single-color
   queries about as often as people do (0.153 against 0.149 of guesses, converged fits).
 
@@ -96,7 +98,7 @@ Summary files are in `results/` and scripts in `experiments/`, each in the folde
 | [Do the human findings reproduce?][a-beh] | reproduction | `e1_reproduction.json`, `e2_descriptive.json`, `e3_reproduction.json` | `e1_reproduction.py`, `e2_descriptive.py`, `e3_reproduction.py` |
 | [Which human model fits people best?][a-fit] | reproduction | `e3_model_comparison*.json`, `e3_heldout*.json` | `fit_human_models.py` |
 | [Can the fits tell the models apart?][a-fit] | check | `e3_recovery_summary*.json` | `recover_human_models.py` |
-| [Do the fitted models show the cost?][a-sim1] | post hoc | `e1_simulation*.json` | `simulate_e1.py` |
+| [Do the fitted models show the cost?][a-sim1] | post hoc | `e1_simulation*.json` | `simulate_e1.py`, `simulate_e1_controlled.py` |
 | [Do the fitted models play as people do?][a-sim3] | post hoc | `e3_simulation*.json` | `simulate_e3.py` |
 
 ### Study B
@@ -154,7 +156,7 @@ File names, data fields and the detailed write-ups use short labels. These table
 | Term | Meaning | Label |
 |---|---|---|
 | Raw cost | Extra guesses after Max-EIG histories compared with Simple ones (planned) | B1, `b1_summary` |
-| Controlled cost | The same with the number of supplied guesses and the codes left held fixed (post hoc) | B1, `b1_controlled` |
+| Controlled cost | The same with the number of supplied guesses and the codes left held fixed (post hoc) | B1, `b1_controlled`, `e1_simulation_controlled` |
 | Capable models | The models that solve at least half of their free-play games (the solve-rate rule): gpt-oss-120b, Claude Haiku 5.5 and Claude Opus 5.5. Only these are tested and fitted | `eligible_for_inference` |
 | Model fit | The human models fitted to a language model's free play. The advantage per guess is the AIC difference divided by the number of guesses | B1b, `dAIC_per_decision` |
 | Probes | Questions to Qwen3-32B, the "depth model", about which codes are still possible. Near misses are ruled out only by the newest clue, far misses by an earlier one | B2, `battery/` |

@@ -1,0 +1,540 @@
+{
+  "status": "post hoc (chosen after the raw costs of the simulated models were known); specification and reading rules fixed before the first run",
+  "specification": "OLS, guesses (unsolved = 16) ~ maxeig + n_supplied + log2_remaining; Simple and Max-EIG games; standard errors clustered by position; the specification of results/study_b/b1_controlled.json",
+  "games": "results/study_a/e1_simulation[_converged].csv, as stored; no new simulation",
+  "bootstrap": "positions resampled within condition (20000 resamples); every agent refitted on the same resampled positions",
+  "alternatives_note": "the seven specifications of b1_controlled.json -> gpt_oss_robustness; paper_specification is the regression of Cheyette et al. (2025): guesses as made ~ condition + initial entropy (nats)",
+  "humans": {
+    "estimate": 2.411,
+    "se": 0.612,
+    "ci95": [
+      1.211,
+      3.61
+    ],
+    "p": 8.197e-05,
+    "games": 286,
+    "positions": 113
+  },
+  "procedures": {
+    "converged": {
+      "models": {
+        "unbounded": {
+          "raw_maxeig_minus_simple": -1.14,
+          "controlled": {
+            "estimate": -0.53,
+            "se": 0.121,
+            "ci95": [
+              -0.766,
+              -0.294
+            ],
+            "p": 1.108e-05,
+            "games": 22035,
+            "positions": 113
+          },
+          "difference_from_humans": {
+            "estimate": -2.941,
+            "ci95": [
+              -4.156,
+              -1.552
+            ]
+          },
+          "share_of_humans": {
+            "estimate": -0.22,
+            "ci95": [
+              -0.502,
+              -0.11
+            ]
+          },
+          "alternatives": {
+            "unsolved_scored_20": {
+              "estimate": -0.539,
+              "ci95": [
+                -0.784,
+                -0.294
+              ]
+            },
+            "unsolved_scored_25": {
+              "estimate": -0.55,
+              "ci95": [
+                -0.808,
+                -0.292
+              ]
+            },
+            "paper_specification": {
+              "estimate": -0.426,
+              "ci95": [
+                -0.563,
+                -0.29
+              ]
+            },
+            "without_one_code_positions": {
+              "estimate": -0.327,
+              "ci95": [
+                -0.491,
+                -0.163
+              ]
+            },
+            "cubic_in_log2_remaining": {
+              "estimate": -0.405,
+              "ci95": [
+                -0.59,
+                -0.22
+              ]
+            },
+            "supplied_as_categories": {
+              "estimate": -0.477,
+              "ci95": [
+                -0.686,
+                -0.269
+              ]
+            },
+            "mixed_model": {
+              "estimate": -0.53,
+              "ci95": [
+                -0.725,
+                -0.335
+              ]
+            }
+          },
+          "range_over_alternatives": [
+            -0.55,
+            -0.327
+          ]
+        },
+        "leaky": {
+          "raw_maxeig_minus_simple": -0.48,
+          "controlled": {
+            "estimate": -0.216,
+            "se": 0.057,
+            "ci95": [
+              -0.329,
+              -0.104
+            ],
+            "p": 0.000168,
+            "games": 22035,
+            "positions": 113
+          },
+          "difference_from_humans": {
+            "estimate": -2.627,
+            "ci95": [
+              -3.765,
+              -1.308
+            ]
+          },
+          "share_of_humans": {
+            "estimate": -0.09,
+            "ci95": [
+              -0.242,
+              -0.035
+            ]
+          },
+          "alternatives": {
+            "unsolved_scored_20": {
+              "estimate": -0.215,
+              "ci95": [
+                -0.328,
+                -0.103
+              ]
+            },
+            "unsolved_scored_25": {
+              "estimate": -0.214,
+              "ci95": [
+                -0.327,
+                -0.101
+              ]
+            },
+            "paper_specification": {
+              "estimate": 0.183,
+              "ci95": [
+                0.08,
+                0.286
+              ]
+            },
+            "without_one_code_positions": {
+              "estimate": -0.14,
+              "ci95": [
+                -0.258,
+                -0.023
+              ]
+            },
+            "cubic_in_log2_remaining": {
+              "estimate": -0.146,
+              "ci95": [
+                -0.258,
+                -0.034
+              ]
+            },
+            "supplied_as_categories": {
+              "estimate": -0.204,
+              "ci95": [
+                -0.317,
+                -0.091
+              ]
+            },
+            "mixed_model": {
+              "estimate": -0.216,
+              "ci95": [
+                -0.33,
+                -0.102
+              ]
+            }
+          },
+          "range_over_alternatives": [
+            -0.216,
+            0.183
+          ]
+        },
+        "bounded": {
+          "raw_maxeig_minus_simple": -0.09,
+          "controlled": {
+            "estimate": 0.187,
+            "se": 0.125,
+            "ci95": [
+              -0.058,
+              0.432
+            ],
+            "p": 0.1345,
+            "games": 22035,
+            "positions": 113
+          },
+          "difference_from_humans": {
+            "estimate": -2.224,
+            "ci95": [
+              -3.409,
+              -0.918
+            ]
+          },
+          "share_of_humans": {
+            "estimate": 0.078,
+            "ci95": [
+              -0.031,
+              0.215
+            ]
+          },
+          "alternatives": {
+            "unsolved_scored_20": {
+              "estimate": 0.19,
+              "ci95": [
+                -0.093,
+                0.472
+              ]
+            },
+            "unsolved_scored_25": {
+              "estimate": 0.193,
+              "ci95": [
+                -0.143,
+                0.529
+              ]
+            },
+            "paper_specification": {
+              "estimate": 0.564,
+              "ci95": [
+                0.387,
+                0.742
+              ]
+            },
+            "without_one_code_positions": {
+              "estimate": 0.116,
+              "ci95": [
+                -0.09,
+                0.322
+              ]
+            },
+            "cubic_in_log2_remaining": {
+              "estimate": 0.209,
+              "ci95": [
+                -0.052,
+                0.469
+              ]
+            },
+            "supplied_as_categories": {
+              "estimate": 0.208,
+              "ci95": [
+                -0.04,
+                0.455
+              ]
+            },
+            "mixed_model": {
+              "estimate": 0.187,
+              "ci95": [
+                -0.04,
+                0.414
+              ]
+            }
+          },
+          "range_over_alternatives": [
+            0.116,
+            0.564
+          ]
+        }
+      },
+      "bounded_minus_leaky": {
+        "estimate": 0.403,
+        "ci95": [
+          0.132,
+          0.652
+        ]
+      }
+    },
+    "greedy": {
+      "models": {
+        "unbounded": {
+          "raw_maxeig_minus_simple": -1.09,
+          "controlled": {
+            "estimate": -0.57,
+            "se": 0.099,
+            "ci95": [
+              -0.764,
+              -0.377
+            ],
+            "p": 7.333e-09,
+            "games": 22035,
+            "positions": 113
+          },
+          "difference_from_humans": {
+            "estimate": -2.981,
+            "ci95": [
+              -4.193,
+              -1.648
+            ]
+          },
+          "share_of_humans": {
+            "estimate": -0.236,
+            "ci95": [
+              -0.55,
+              -0.135
+            ]
+          },
+          "alternatives": {
+            "unsolved_scored_20": {
+              "estimate": -0.597,
+              "ci95": [
+                -0.794,
+                -0.399
+              ]
+            },
+            "unsolved_scored_25": {
+              "estimate": -0.63,
+              "ci95": [
+                -0.836,
+                -0.424
+              ]
+            },
+            "paper_specification": {
+              "estimate": -0.404,
+              "ci95": [
+                -0.524,
+                -0.283
+              ]
+            },
+            "without_one_code_positions": {
+              "estimate": -0.352,
+              "ci95": [
+                -0.504,
+                -0.201
+              ]
+            },
+            "cubic_in_log2_remaining": {
+              "estimate": -0.423,
+              "ci95": [
+                -0.575,
+                -0.271
+              ]
+            },
+            "supplied_as_categories": {
+              "estimate": -0.54,
+              "ci95": [
+                -0.73,
+                -0.351
+              ]
+            },
+            "mixed_model": {
+              "estimate": -0.57,
+              "ci95": [
+                -0.755,
+                -0.385
+              ]
+            }
+          },
+          "range_over_alternatives": [
+            -0.63,
+            -0.352
+          ]
+        },
+        "leaky": {
+          "raw_maxeig_minus_simple": -0.73,
+          "controlled": {
+            "estimate": -0.34,
+            "se": 0.067,
+            "ci95": [
+              -0.471,
+              -0.208
+            ],
+            "p": 4.055e-07,
+            "games": 22035,
+            "positions": 113
+          },
+          "difference_from_humans": {
+            "estimate": -2.751,
+            "ci95": [
+              -3.907,
+              -1.451
+            ]
+          },
+          "share_of_humans": {
+            "estimate": -0.141,
+            "ci95": [
+              -0.354,
+              -0.068
+            ]
+          },
+          "alternatives": {
+            "unsolved_scored_20": {
+              "estimate": -0.344,
+              "ci95": [
+                -0.483,
+                -0.205
+              ]
+            },
+            "unsolved_scored_25": {
+              "estimate": -0.35,
+              "ci95": [
+                -0.501,
+                -0.2
+              ]
+            },
+            "paper_specification": {
+              "estimate": -0.082,
+              "ci95": [
+                -0.184,
+                0.021
+              ]
+            },
+            "without_one_code_positions": {
+              "estimate": -0.245,
+              "ci95": [
+                -0.383,
+                -0.107
+              ]
+            },
+            "cubic_in_log2_remaining": {
+              "estimate": -0.31,
+              "ci95": [
+                -0.44,
+                -0.179
+              ]
+            },
+            "supplied_as_categories": {
+              "estimate": -0.312,
+              "ci95": [
+                -0.437,
+                -0.187
+              ]
+            },
+            "mixed_model": {
+              "estimate": -0.34,
+              "ci95": [
+                -0.477,
+                -0.202
+              ]
+            }
+          },
+          "range_over_alternatives": [
+            -0.35,
+            -0.082
+          ]
+        },
+        "bounded": {
+          "raw_maxeig_minus_simple": 0.51,
+          "controlled": {
+            "estimate": 0.805,
+            "se": 0.296,
+            "ci95": [
+              0.224,
+              1.386
+            ],
+            "p": 0.006579,
+            "games": 22035,
+            "positions": 113
+          },
+          "difference_from_humans": {
+            "estimate": -1.606,
+            "ci95": [
+              -2.861,
+              -0.346
+            ]
+          },
+          "share_of_humans": {
+            "estimate": 0.334,
+            "ci95": [
+              0.093,
+              0.733
+            ]
+          },
+          "alternatives": {
+            "unsolved_scored_20": {
+              "estimate": 0.826,
+              "ci95": [
+                0.158,
+                1.495
+              ]
+            },
+            "unsolved_scored_25": {
+              "estimate": 0.852,
+              "ci95": [
+                0.065,
+                1.64
+              ]
+            },
+            "paper_specification": {
+              "estimate": 1.174,
+              "ci95": [
+                0.802,
+                1.546
+              ]
+            },
+            "without_one_code_positions": {
+              "estimate": 0.466,
+              "ci95": [
+                -0.025,
+                0.957
+              ]
+            },
+            "cubic_in_log2_remaining": {
+              "estimate": 0.838,
+              "ci95": [
+                0.186,
+                1.489
+              ]
+            },
+            "supplied_as_categories": {
+              "estimate": 0.821,
+              "ci95": [
+                0.234,
+                1.407
+              ]
+            },
+            "mixed_model": {
+              "estimate": 0.805,
+              "ci95": [
+                0.304,
+                1.306
+              ]
+            }
+          },
+          "range_over_alternatives": [
+            0.466,
+            1.174
+          ]
+        }
+      },
+      "bounded_minus_leaky": {
+        "estimate": 1.145,
+        "ci95": [
+          0.537,
+          1.71
+        ]
+      }
+    }
+  }
+}
