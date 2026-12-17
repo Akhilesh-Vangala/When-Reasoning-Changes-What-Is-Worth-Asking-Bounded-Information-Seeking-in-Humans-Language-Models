@@ -14,3 +14,6 @@ by Akhilesh Vangala.
 
 The original Git commit history therefore does not fully
 reflect the contributions of all project members.
+
+All four authors contributed to the collaborative
+research and development of this project.
