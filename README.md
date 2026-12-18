@@ -33,7 +33,8 @@ The game has 4 positions and 4 colors, so there are 256 codes and ideal inferenc
   follow that change.
 
 The account derives the cost, the preference for simple questions and the fit of the bounded model from one source.
-In these studies the three come apart.
+In these studies the three appear together only in people; in the simulated human models and the language models
+they come apart.
 
 ## Findings
 
@@ -44,8 +45,8 @@ from the plan: [Study A](results/study_a/README.md), [Study B](results/study_b/R
 ### Study A: people
 
 - **Behavior reproduces.** People need more guesses after informative but complex (Max-EIG) histories than after
-  Simple ones (2.31 in the published regression, against 2.29 in the original). In Experiment 2 they come to prefer the
-  simpler query (descriptive: the data of 33 of the 40 people are released).
+  Simple ones (2.31 with the original study's regression, against 2.29 published). In Experiment 2 they come to
+  prefer the simpler query (descriptive: the data of 33 of the 40 people are released).
 - **The bounded model fits best, by a smaller margin.** It has the lowest AIC for 33 of 39 people and predicts held-out
   people better in total than the leaky model. Its mean AIC advantage over the leaky model is 27.8, against 72.3 in the
   original.
@@ -81,10 +82,10 @@ from the plan: [Study A](results/study_a/README.md), [Study B](results/study_b/R
 - **The aid does not make reading more exact.** The share of random reading rises from 0.42 to 0.52 (difference 0.10
   [0.03, 0.17]). Finished replies name a possible code more often (0.34 against 0.24), but more replies are cut off
   (19% against 5%).
-- **Prediction test (preregistered): not supported.** The aid changes which of two queries is more useful beyond
-  sampling noise (post hoc), but the aid model predicts these changes no better than any of four simpler predictors
-  (all Holm p = 1.00). The realized power was about 0.50, not the planned 0.864 (post hoc). A post hoc check of
-  ordering alone, with power 0.98, finds no predictor of the planned strength.
+- **Prediction test (preregistered): not supported.** The aid's change in the relative usefulness of two queries
+  varies across pairs beyond sampling noise (post hoc), but the aid model predicts these changes no better than any
+  of four simpler predictors (all Holm p = 1.00). The realized power was about 0.50, not the planned 0.864 (post
+  hoc). A post hoc check of ordering alone, with power 0.98, finds no predictor of the planned strength.
 - **Choice test (preregistered): not supported.** Qwen3-32B's choices do not shift toward the queries that the aid makes
   more useful (slope −0.63 [−2.50, 1.32], p = 0.75). The change in usefulness is measured with low reliability, so a
   modest link cannot be excluded.

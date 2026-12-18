@@ -32,7 +32,7 @@ their commands are listed in [`experiments/hpc/README.md`](../experiments/hpc/RE
 | `study_b/usefulness_choice/`, `study_b/native_choice/` | Native question choice: records and analysis. Usefulness and choice records under T0 and T3 for Study C, on the calibration families and on the confirmation pairs (`*_c_confirmation*`) |
 | `study_b/battery/*_T[123]_*`, `study_b/process_fits/*_T[123]*` | Study C's other prompts: probe records, fits and family-bootstrap resamples |
 | `study_c/` | C-a aid effects (`ca_aid_effects.json`); reply-cap pilot; C-c calibration (`cc_calibration.json`), power analysis (`cc_power.json`) and preregistered score (`cc_score.json`); C-b choice shift on the confirmation pairs (preregistered) and on the calibration pairs (exploratory); post hoc design check (`cc_noise_check.json`), whether the H3 null is informative about order (`cc_null_informativeness.json`), and the reliability of Γ and the level of usefulness (`cc_usefulness_descriptives.json`; post hoc, descriptive) |
-| `primary_tests.json` | Holm correction across the three planned primary tests (below) |
+| `primary_tests.json` | Holm correction across the five primary tests: B1 in each capable model, B3 and C-b (below) |
 | `figures/` | four figures (design; people and language models; clue reading and the aid; the preregistered tests) and one supplementary figure (Study A). Captions are in `figures/README.md` |
 
 ## How files are named
